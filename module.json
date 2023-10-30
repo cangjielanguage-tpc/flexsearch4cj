@@ -1,0 +1,21 @@
+{
+    "cjc_version": "0.45.2",
+    "organization": "cangjie",
+    "name": "flexSearch4cj",
+    "description": "nothing here",
+    "version": "0.0.1",
+    "requires": {},
+    "package_requires": {
+        "package_option": {},
+        "path_option": []
+    },
+    "foreign_requires": {},
+    "output_type": "dynamic",
+    "command_option": "-O2",
+    "condition_option": {},
+    "link_option": "",
+    "package_configuration": {},
+    "cross_compile_configuration": {
+        "aarch64-linux-ohos": ""
+    }
+}
