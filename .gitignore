@@ -7,4 +7,8 @@ module-lock.json
 ci_test/
 default.cjo
 .cached/
+*.gcda
+*.gcno
 ci_lib/
+output/
+log/
