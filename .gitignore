@@ -1,3 +1,10 @@
 .git/
 .gitee/
 .vscode/
+.cjpm-history
+build/
+module-lock.json
+ci_test/
+default.cjo
+.cached/
+ci_lib/
