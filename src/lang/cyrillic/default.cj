@@ -24,6 +24,6 @@ public class LangCyrillic {
             split_c,
             false
         )
-        return (res as String).getOrThrow()
+        return res.toString()
     }
 }

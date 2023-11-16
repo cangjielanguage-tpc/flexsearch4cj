@@ -1,0 +1,44 @@
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from flexSearch4cj import flexsearch4cj.*
+from std import math.*
+from std import unittest.*
+from std import unittest.testmacro.*
+main() {
+    let test = CommonTest()
+    test.CommonTest1()
+    test.CommonTest2()
+    test.CommonTest3()
+    return 0
+}
+
+@Test
+public class CommonTest {
+
+    @TestCase
+    public func CommonTest1(): Unit {
+        var returnTag = false
+        try {
+            let src = Common.create_arrays(-100)
+        }catch(e: NegativeArraySizeException) {
+            returnTag = true
+        }
+        @Assert(returnTag, true)
+    }
+
+    @TestCase
+    public func CommonTest2(): Unit {
+        let src = Common.create_arrays(10000)
+        @Assert(src.size, 10000)
+    }
+
+    @TestCase
+    public func CommonTest3(): Unit {
+        let src = Common.create_arrays(0)
+        @Assert(src.size, 0)
+    }
+
+
+
+}

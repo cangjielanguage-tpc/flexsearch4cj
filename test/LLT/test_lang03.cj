@@ -1,0 +1,57 @@
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from flexSearch4cj import flexsearch4cj.*
+from std import unittest.*
+from std import collection.*
+from std import unittest.testmacro.*
+main() {
+    let test = LangTest()
+    test.LangTest1()
+    test.LangTest2()
+    test.LangTest3()
+    test.LangTest4()
+    return 0
+}
+
+@Test
+public class LangTest {
+
+    @TestCase
+    public func LangTest1(): Unit {
+        let data: HashMap<String, String> = HashMap<String, String>()
+        data.put("a","ads69")
+        let src = Index.init_stemmer_or_matcher(data,true)
+        @Assert(src.size, 0)
+    }
+
+    @TestCase
+    public func LangTest2(): Unit {
+        let data: HashMap<String, String> = HashMap<String, String>()
+        data.put("你好，中国","ads69")
+        data.put("你好，中国---++++","ads69++++")
+        let src = Index.init_stemmer_or_matcher(data,true)
+        @Assert(src.size, 0)
+    }
+
+    @TestCase
+    public func LangTest3(): Unit {
+        let data: HashMap<String, String> = HashMap<String, String>()
+        data.put("你好，中国","ads69")
+        data.put("你好，中国---++++","ads69++++")
+        let src = Index.init_stemmer_or_matcher(data,true)
+        @Assert(src.size, 0)
+    }
+    
+
+    @TestCase
+    public func LangTest4(): Unit {
+        let data: HashMap<String, String> = HashMap<String, String>()
+        data.put("你好，中国","ads69")
+        data.put("你好，中国---++++","ads69++++")
+        data.put("--*//++++++++","ads69++++")
+        let src = Index.init_stemmer_or_matcher(data,true)
+        @Assert(src.size, 0)
+    }
+    
+}

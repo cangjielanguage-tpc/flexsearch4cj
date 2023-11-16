@@ -21,7 +21,7 @@ public class CjkDefault {
                 "",
                 false
         )
-        return (res as String).getOrThrow()
+        return res.toString()
     }
 
 }

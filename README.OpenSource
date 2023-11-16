@@ -3,9 +3,9 @@
         "Name": "flexsearch",
         "License": "Apache License",
         "License File": " LICENSE ",
-        "Version Number": "0.7.2",
+        "Version Number": "1.0.1",
         "Owner": "pllab",
-        "Upstream URL": "https://github.com/nextapps-de/flexsearch/",
+        "Upstream URL": "https://gitee.com/openharmony-tpc/flexsearch-ohos",
         "Description": "Next-Generation full text search library for Browser and Node.js"
     }
 ]
