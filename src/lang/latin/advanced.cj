@@ -6,7 +6,7 @@ package lang.latin
 
 from std import collection.*
 from std import regex.*
-import flexsearch4cj.*
+import flexSearch4cj.*
 
 public class LangAdvanced {
 

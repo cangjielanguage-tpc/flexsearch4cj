@@ -6,7 +6,7 @@ package lang.cyrillic
 
 from std import collection.*
 from std import regex.*
-import flexsearch4cj.*
+import flexSearch4cj.*
 
 public class LangCyrillic {
     public let rtl: Bool = false
