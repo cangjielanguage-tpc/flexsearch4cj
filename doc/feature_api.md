@@ -279,7 +279,143 @@ public class Common {
 }
 ```
 
-#####  IndexInterface
+### 2 支持配置多种初始化选项
+
+前置条件：NA
+场景：
+支持配置多种初始化选项，如 Preset 预配置搜索选项等
+约束：NA 
+性能： NA
+可靠性： NA
+
+#### 2.1 主要接口
+
+#####  Preset 定义和应用预设的搜索选项
+
+```cangjie
+public class Preset {
+
+    /*
+     * 根据参数 options 来应用相应的预设选项
+     * @param options - 如果 options 是一个字符串，那么就直接从 preset 对象中找到对应的选项并返回；如果 options 是一个对象，那么就先检查是否有 preset 属性，如果有，就从 preset 对象中合并对应的选项，然后返回
+     *
+     * @return 返回设置后的预设搜索选项
+     * 
+     */
+    public static func apply_preset(options: Any): HashMap<String, Any>
+}
+```
+
+#### 2.2 其它接口
+
+##### Global 定义和注册全局的语言和字符集对象，以便在搜索选项中使用
+
+```cangjie
+public class Global {
+
+    /*
+     * 注册一个字符集对象到 global_charset 中
+     * @param name - 表示字符集的名称
+     * @param charset - 字符集对象，表示字符集的定义
+     * 
+     */
+    public static func registerCharset(name: String, charset: Any): Unit
+
+    /*
+     * 注册一个字符集对象到 global_lang 中
+     * @param name - 表示语言的名称
+     * @param charset - 语言对象，表示语言的定义
+     * 
+     */
+    public static func registerLanguage(name: String, lang: Any): Unit
+}
+```
+
+##### Intersect 实现数组的交集和交并集操作
+
+```cangjie
+public class Intersect {
+
+    /*
+     * 计算多个数组的交集，即同时出现在所有数组中的元素
+     * @param arrays - 三维动态数组，包含了多个要求交集的数组
+     * @param limit - 返回结果的最大长度
+     * @param offset - 返回结果的偏移量，用于分页
+     * @param suggest - 是否返回建议的结果，即出现在部分数组中的元素
+     * 
+     * @return 返回一个数组，包含了交集的元素，如果有 suggest 参数，还会包含建议的元素
+     */
+    public static func intersect(arrays: ArrayList<ArrayList<ArrayList<Int64>>>, limit: Int64, offset: Int64, suggest: Bool): ArrayList<Int64>
+
+    /*
+     * 计算一个数组和多个数组的交并集，即出现在第一个数组中，并且至少出现在一个其他数组中的元素
+     * @param mandatory - 表示必须出现的元素
+     * @param arrays - 包含了多个要求交并集的数组
+     *
+     * @return 返回一个数组，包含了交并集的元素
+     */
+    public static func intersect_union(mandatory: ArrayList<Int64>, arrays: ArrayList<ArrayList<Int64>>): ArrayList<Int64>
+}
+```
+
+### 3 支持 Index 索引、WorkerIndex 索引、Document 多字段索引搜索
+
+前置条件：NA
+场景：
+支持 Index 索引、WorkerIndex 索引、Document 多字段索引搜索
+约束：NA 
+性能： NA
+可靠性： NA
+
+#### 3.2 其它接口
+
+##### Serialize 用于实现索引和文档的导出和导入功能
+
+```cangjie
+public class Serialize {
+
+    /*
+     * 用于将索引的数据以 JSON 格式导出到一个回调函数中
+     * @param callback - 用于接收导出的数据
+     * @param self - 索引的实例
+     * @param field - 索引的字段名
+     * @param index_doc - 文档的索引
+     * @param index - 导出的步骤
+     * 
+     * @return 返回一个 Bool 值，表示是否导出成功
+     */
+    public func exportIndex(callback: CallBack, self: ?Object, field: String, index_doc: Int64, index: Int64): Bool
+
+    /*
+     * 用于将导入的数据以 JSON 格式解析并更新到索引中
+     * @param String - 导入的数据的类型
+     * @param data - 导入的数据
+     *
+     */
+    public func importIndex(key: String, data: ?Any): Unit
+
+    /*
+     * 用于将文档的数据以 JSON 格式导出到一个回调函数中
+     * @param callback - 用于接收导出的数据
+     * @param self - 文档的实例
+     * @param field - 文档的字段名
+     * @param index_doc - 文档的索引
+     * @param index - 导出的步骤
+     *
+     */
+    public func exportDocument(callback: CallBack, self: Object, field: String, index_doc: Int64, index: Int64): Unit
+
+    /*
+     * 用于将导入的数据以 JSON 格式解析并更新到文档中
+     * @param String - 导入的数据的类型
+     * @param data - 导入的数据
+     *
+     */
+    public func importDocument(key: String, data: ?Any): Unit
+}
+```
+
+#####  IndexInterface 索引接口
 
 ```cangjie
 public abstract class IndexInterface {
@@ -320,6 +456,79 @@ public abstract class IndexInterface {
      * 参数 id - 数据的对象
      */
     public func remove(id: Any): Unit
+
+    /*
+     * 用于将索引的数据以 JSON 格式导出到一个回调函数中
+     * @param callback - 用于接收导出的数据
+     * @param self - 索引的实例
+     * @param fieldKey - 索引的字段名
+     * @param index_doc - 文档的索引
+     * @param index - 导出的步骤
+     * 
+     * @return 返回一个 Bool 值，表示是否导出成功
+     */
+    public func export(callback: CallBack, self: Object, fieldKey: String, index_doc: Int64, index: Int64): Bool
+
+    /*
+     * 用于将导入的数据以 JSON 格式解析并更新到索引中
+     * @param String - 导入的数据的类型
+     * @param data - 导入的数据
+     *
+     */
+    public func importIndex(key: String, data: Any): Unit
+
+}
+```
+
+#####  DocumentInterface 文档接口
+
+```cangjie
+public abstract class DocumentInterface {
+    
+    /*
+     * 用于将文档的数据以 JSON 格式导出到一个回调函数中
+     * @param callback - 用于接收导出的数据
+     * @param self - 文档的实例
+     * @param field - 文档的字段名
+     * @param index_doc - 文档的索引
+     * @param index - 导出的步骤
+     * 
+     * @return 返回一个 Bool 值，表示是否导出成功
+     */
+    public func export(callback: CallBack, self: Object, field: String, index_doc: Int64, index: Int64): Bool
+
+}
+```
+
+#####  AsyncFuture 异步接口
+
+```cangjie
+public interface AsyncFuture {
+    
+    /*
+     * 如果线程是异步的，就等待操作完异步的事情，然后做另外的操作
+     * @param r - 函数类型
+     * 
+     * @return 返回一个 Bool 值，表示操作是否完成
+     */
+    func thenRun(r: () -> Unit): Bool
+
+}
+```
+
+#####  CallBack 回调函数接口
+
+```cangjie
+public interface CallBack {
+    
+    /*
+     * 回调函数的回调方法
+     * @param key - 传递的 String 字符串
+     * @data any - 传递给回调函数的内容
+     * 
+     * @return 返回一个异步的 AsyncFuture 接口
+     */
+    func callBack(key: String, data: Any): ?AsyncFuture
 
 }
 ```

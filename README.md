@@ -47,7 +47,11 @@ FlexSearch 是一个快速、零依赖的全文搜索库。 在原始搜索速�
 │       ├── en.cj               英国语言处理
 │       ├── us.cj               美国语言处理
 │   ├── common.cj               通用工具函数
+│   ├── global.cj               全局配置
+│   ├── intersect.cj            SearchOptions中suggest的处理逻辑
 │   ├── lang.cj                 语言处理的公共函数
+│   ├── preset.cj               Index中preset构造配置项的处理逻辑
+│   ├── serialize.cj            序列化处理逻辑，如导入和导出
 │   ├── type.cj                 类型注释
 └── test   
     ├── doc

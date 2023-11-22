@@ -12,3 +12,4 @@ default.cjo
 ci_lib/
 output/
 log/
+test/report/
