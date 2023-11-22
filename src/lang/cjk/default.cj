@@ -4,7 +4,7 @@
 
 package lang.cjk
 
-import flexsearch4cj.*
+import flexSearch4cj.*
 from std import regex.*
 
 public class CjkDefault {

@@ -1,7 +1,7 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from flexSearch4cj import flexsearch4cj.*
+from flexSearch4cj import flexSearch4cj.*
 from std import unittest.*
 from std import unittest.testmacro.*
 from flexSearch4cj import lang.*
@@ -29,10 +29,20 @@ public class IndexInterTest<: IndexInterface  {
     public func update(id: Any, content: String): Unit {}
 
     public func remove(id: Any): Unit {}
+
+    public func export(callback: CallBack, self: Object, fieldKey: String, index_doc: Int64, index: Int64): Bool {
+        return true
+    }
+
+    public func importIndex(key: String, data: Any): Unit {}
 }
 
 public class DocumentInterfaceTest<: DocumentInterface   {
     public init(){}
+
+    public func export(callback: CallBack, self: Object, field: String, index_doc: Int64, index: Int64): Bool {
+        return true
+    }
 }
 
 @Test

@@ -7,7 +7,7 @@ package lang.latin
 from std import collection.*
 from std import regex.*
 from std import format.*
-import flexsearch4cj.*
+import flexSearch4cj.*
 
 public class LangSimple {
     public let rtl: Bool = false

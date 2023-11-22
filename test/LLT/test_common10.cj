@@ -1,7 +1,7 @@
 // EXEC: cjc %import-path %L %l %f
 // EXEC: ./main
 
-from flexSearch4cj import flexsearch4cj.*
+from flexSearch4cj import flexSearch4cj.*
 from std import math.*
 from std import unittest.*
 from std import unittest.testmacro.*
