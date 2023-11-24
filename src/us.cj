@@ -2,11 +2,11 @@
  * @Copyright (c) Huawei Technologies Co., Ltd. 2023-2023. All rights reserved.
  */
 
-package lang
+package flexSearch4cj
 
 from std import collection.*
 
-public class Langen {
+public class Langus {
     public let filter: Array<String> = [
         "a",
         "about",

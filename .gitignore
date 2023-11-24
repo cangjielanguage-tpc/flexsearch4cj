@@ -13,3 +13,5 @@ ci_lib/
 output/
 log/
 test/report/
+main
+test.cj

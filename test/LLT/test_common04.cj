@@ -20,8 +20,8 @@ public class CommonTest {
     public func CommonTest1(): Unit {
         var returnTag = false
         try {
-            let src = Common.create_object_array(-100)
-        }catch(e: NegativeArraySizeException) {
+            let src = Common.createObjectArray(-100)
+        }catch(e: IllegalArgumentException) {
             returnTag = true
         }
         @Assert(returnTag, true)
@@ -29,13 +29,13 @@ public class CommonTest {
 
     @TestCase
     public func CommonTest2(): Unit {
-        let src = Common.create_object_array(10000)
+        let src = Common.createObjectArray(10000)
         @Assert(src.size, 10000)
     }
 
     @TestCase
     public func CommonTest3(): Unit {
-        let src = Common.create_object_array(0)
+        let src = Common.createObjectArray(0)
         @Assert(src.size, 0)
     }
 

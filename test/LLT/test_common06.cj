@@ -3,6 +3,7 @@
 
 from flexSearch4cj import flexSearch4cj.*
 from std import math.*
+from std import collection.*
 from std import unittest.*
 from std import unittest.testmacro.*
 main() {
@@ -18,21 +19,21 @@ public class CommonTest {
 
     @TestCase
     public func CommonTest1(): Unit {
-        let data = Array<Array<String>>(10, item: Array<String>())
+        let data = ArrayList<ArrayList<String>>(10)
         let src = Common.concat(data)
         @Assert(src.size, 0)
     }
 
     @TestCase
     public func CommonTest2(): Unit {
-        let data = Array<Array<String>>(1, item: Array<String>())
+        let data = ArrayList<ArrayList<String>>(1)
         let src = Common.concat(data)
         @Assert(src.size, 0)
     }
 
     @TestCase
     public func CommonTest3(): Unit {
-        let data = Array<Array<String>>(10000, item: Array<String>())
+        let data = ArrayList<ArrayList<String>>(10000)
         let src = Common.concat(data)
         @Assert(src.size, 0)
     }

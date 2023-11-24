@@ -2,6 +2,7 @@
 // EXEC: ./main
 
 from flexSearch4cj import flexSearch4cj.*
+from encoding import json.*
 from std import unittest.*
 from std import unittest.testmacro.*
 main() {
@@ -19,32 +20,72 @@ public class CommonTest {
 
     @TestCase
     public func CommonTest1(): Unit {
-        let src = Common.parse_option("sdfewqt", false)
-        @Assert((src as String).getOrThrow(), "sdfewqt")
+        let sc = ##"{
+  "memory": {
+    "charset": "latin:extra",
+    "resolution": 3,
+    "minlength": 4,
+    "fastupdate": false
+  }
+}"##
+        let src = Common.parseOption(JsonValue.fromStr(sc), false)
+        @Assert(sc, src)
     }
 
     @TestCase
     public func CommonTest2(): Unit {
-        let src = Common.parse_option("!@@$%^&*)))-----", false)
-        @Assert((src as String).getOrThrow(), "!@@$%^&*)))-----")
+        let sc = ##"{
+  "!@@$%^&*)))-----": {
+    "charset": "latin:extra",
+    "resolution": 3,
+    "minlength": 4,
+    "fastupdate": false
+  }
+}"##
+        let src = Common.parseOption(JsonValue.fromStr(sc), false)
+        @Assert(sc, src)
     }
 
     @TestCase
     public func CommonTest3(): Unit {
-        let src = Common.parse_option("你好中国", false)
-        @Assert((src as String).getOrThrow(), "你好中国")
+        let sc = ##"{
+  "你好中国": {
+    "charset": "latin:extra",
+    "resolution": 3,
+    "minlength": 4,
+    "fastupdate": false
+  }
+}"##
+        let src = Common.parseOption(JsonValue.fromStr(sc), false)
+        @Assert(sc, src)
     }
 
     @TestCase
     public func CommonTest4(): Unit {
-        let src = Common.parse_option("你好中国!@@$%^&*)))-----", true)
-        @Assert((src as String).getOrThrow(), "你好中国!@@$%^&*)))-----")
+        let sc = ##"{
+  "你好中国!@@$%^&*)))-----": {
+    "charset": "latin:extra",
+    "resolution": 3,
+    "minlength": 4,
+    "fastupdate": false
+  }
+}"##
+        let src = Common.parseOption(JsonValue.fromStr(sc), false)
+        @Assert(sc, src)
     }
 
     @TestCase
     public func CommonTest5(): Unit {
-        let src = Common.parse_option("", true)
-        @Assert((src as String).getOrThrow(), "")
+        let sc = ##"{
+  "": {
+    "charset": "latin:extra",
+    "resolution": 3,
+    "minlength": 4,
+    "fastupdate": false
+  }
+}"##
+        let src = Common.parseOption(JsonValue.fromStr(sc), false)
+        @Assert(sc, src)
     }
 
 }

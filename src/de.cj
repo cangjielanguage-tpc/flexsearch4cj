@@ -2,11 +2,11 @@
  * @Copyright (c) Huawei Technologies Co., Ltd. 2023-2023. All rights reserved.
  */
 
-package lang
+package flexSearch4cj
 
 from std import collection.*
 
-public class Langat {
+public class Langde {
     public let filter: Array<String> = [
         "aber",
         "als",
@@ -146,6 +146,8 @@ public class Langat {
             ("lich", ""),
             ("heit", ""),
             ("keit", ""),
+            ("ell", ""),
+            ("bar", ""),
             ("end", ""),
             ("ung", ""),
             ("est", ""),

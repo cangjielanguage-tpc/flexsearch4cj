@@ -5,47 +5,63 @@
 package flexSearch4cj
 
 public abstract class IndexInterface {
-    public static var cache: ?Any = Option<Any>.None
-    public static var matcher: ?Any = Option<Any>.None
-    public static var stemmer: ?Any = Option<Any>.None
-    public static var filter: ?Any = Option<Any>.None
+    public static var cache: ?HashMap<String, Object> = None
+    public static var matcher: ?ArrayList<Regex> = None
+    public static var stemmer: ?ArrayList<Regex> = None
+    public static var filter: ?HashMap<String, String> = None
     public static var fastupdate: Bool = false
     public static var optimize: Bool = false
-    public static var map: ?Any = Option<Any>.None
-    public static var ctx: ?Any = Option<Any>.None
-    public static var register: HashMap<String, Int64> = HashMap<String, Int64>()
+    public static var map: JsonObject = JsonObject()
+    public static var ctx: JsonObject = JsonObject()
+    public static var register: JsonObject = JsonObject()
 
-    public func add(id: Any, content: String): Unit
+    public func add(id: Int64, content: String): Unit
 
-    public func append(id: Any, content: String): Unit
+    public func add(id: String, content: String): Unit
 
-    public func search(query: Any, limit: Any, options: Any): Array<Any>
+    public func append(id: Int64, content: String): Unit
 
-    public func update(id: Any, content: String): Unit
+    public func append(id: String, content: String): Unit
 
-    public func remove(id: Any): Unit
+    public func search(query: String, limit: Int64, options: Any): Array<String>
 
-    public func export(callback: CallBack, self: Object, fieldKey: String, index_doc: Int64, index: Int64): Bool
+    public func search(query: String, limit: Any, options: Any): Array<String>
+
+    public func search(query: Any, limit: Int64, options: Any): Array<String>
+
+    public func search(query: Any, limit: Any, options: Any): Array<String>
+
+    public func update(id: Int64, content: String): Unit
+
+    public func update(id: String, content: String): Unit
+
+    public func remove(id: Int64): Unit
+
+    public func remove(id: String): Unit
+
+    public open func export(callback: CallBack, self: IndexInterface, fieldKey: String, index_doc: Int64, index: Int64): Bool {
+        return Serialize().exportIndex(callback, self, fieldKey, index_doc, index)
+    }
 
     public func importIndex(key: String, data: Any): Unit
 }
 
 public abstract class DocumentInterface {
 
-    public static var field: ?Any = Option<Any>.None
+    public static var field: ArrayList<String> = ArrayList<String>()
     public static var index: HashMap<String, IndexInterface> = HashMap<String, IndexInterface>()
-    public static var tagindex: ?Any = Option<Any>.None
-    public static var store: ?Any = Option<Any>.None
+    public static var tagindex: JsonObject = JsonObject()
+    public static var store: JsonObject = JsonObject()
     public static var fastupdate: Bool = false
-    public static var register: HashMap<String, Int64> = HashMap<String, Int64>()
+    public static var register: JsonObject = JsonObject()
 
-    public func export(callback: CallBack, self: Object, field: String, index_doc: Int64, index: Int64): Bool
-}
+    public open func export(callback: CallBack, self: DocumentInterface, field: String, index_doc: Int64, index: Int64): Unit {
+        Serialize().exportDocument(callback, self, field, index_doc, index)
+    }
 
-public interface AsyncFuture {
-    func thenRun(r: () -> Unit): Bool
+    public func importDocument(key: String, data: Any): Unit
 }
 
 public interface CallBack {
-    func callBack(key: String, data: Any): ?AsyncFuture
+    func callBack(key: String, data: JsonValue): ?JsonObject
 }

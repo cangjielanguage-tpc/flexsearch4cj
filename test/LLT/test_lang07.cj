@@ -4,10 +4,6 @@
 from flexSearch4cj import flexSearch4cj.*
 from std import unittest.*
 from std import unittest.testmacro.*
-from flexSearch4cj import lang.*
-from flexSearch4cj import lang.arabic.*
-from flexSearch4cj import lang.cjk.*
-from flexSearch4cj import lang.cyrillic.*
 main() {
     let test = CommonTest()
     test.CommonTest1()
@@ -18,31 +14,43 @@ main() {
 }
 
 public class IndexInterTest<: IndexInterface  {
-    public func add(id: Any, content: String): Unit{}
-    
-    public func append(id: Any, content: String): Unit {}
+    public func add(id: Int64, content: String): Unit{}
 
-    public func search(query: Any, limit: Any, options: Any): Array<Any> {
-        return Array<Any>()
+    public func add(id: String, content: String): Unit{}
+
+    public func append(id: Int64, content: String): Unit{}
+
+    public func append(id: String, content: String): Unit{}
+
+    public func search(query: String, limit: Int64, options: Any): Array<String>{return Array<String>()}
+
+    public func search(query: String, limit: Any, options: Any): Array<String>{return Array<String>()}
+
+    public func search(query: Any, limit: Int64, options: Any): Array<String>{return Array<String>()}
+
+    public func search(query: Any, limit: Any, options: Any): Array<String>{return Array<String>()}
+
+    public func update(id: Int64, content: String): Unit{}
+
+    public func update(id: String, content: String): Unit{}
+
+    public func remove(id: Int64): Unit{}
+
+    public func remove(id: String): Unit{}
+
+    public func export(callback: CallBack, self: IndexInterface, fieldKey: String, index_doc: Int64, index: Int64): Bool {
+        return Serialize().exportIndex(callback, self, fieldKey, index_doc, index)
     }
 
-    public func update(id: Any, content: String): Unit {}
-
-    public func remove(id: Any): Unit {}
-
-    public func export(callback: CallBack, self: Object, fieldKey: String, index_doc: Int64, index: Int64): Bool {
-        return true
-    }
-
-    public func importIndex(key: String, data: Any): Unit {}
+    public func importIndex(key: String, data: Any): Unit{}
 }
 
 public class DocumentInterfaceTest<: DocumentInterface   {
-    public init(){}
-
-    public func export(callback: CallBack, self: Object, field: String, index_doc: Int64, index: Int64): Bool {
-        return true
+    public open func export(callback: CallBack, self: DocumentInterface, field: String, index_doc: Int64, index: Int64): Unit {
+        Serialize().exportDocument(callback, self, field, index_doc, index)
     }
+
+    public func importDocument(key: String, data: Any): Unit {}
 }
 
 @Test

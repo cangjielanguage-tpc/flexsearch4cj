@@ -10,116 +10,255 @@ public class Index {
     public static let regex_whitespace: Regex = Regex("[CPSZp\\{\\}]+")
     public static let regex_normalize: Regex = Regex("[\\u0300-\\u036f]")
 
-    public static func pipeline(str: String, normalize: Any, split: Any, c: Bool): Array<String> {
+    private static func judgeValue(str: String, c: Bool): ArrayList<String> {
+        var arr: ArrayList<String> = ArrayList<String>()
         var s = str
-        if (!(s.isEmpty())) {
-            if (normalize is Bool) {
-                s = replace(s, normalize)
-            } else if (normalize is Array<String> && !(normalize as Array<String>).getOrThrow().isEmpty()) {
-                s = replace(s, normalize)
-            } else if (normalize is Array<Regex>  && !(normalize as Array<Regex>).getOrThrow().isEmpty()) {
-                s = replace(s, normalize)
-            }
-            if (IndexInterface.matcher.isSome()) {
-                s = replace(s, IndexInterface.matcher)
-            }
-            if (IndexInterface.stemmer.isSome()) {
-                if (s.size > 1) {
-                    s = replace(s, IndexInterface.stemmer)
-                }
-            }
-            if (c && (str.size > 1)) {
-                s = collapse(s)
-            }
-            if (split is Bool || split is String || split is Regex) {
-                var words: Array<String> 
-                if (split is Regex) {
-                    words = (split as Regex).getOrThrow().matcher(s).split()
-                } else {
-                    words = Array<String>([s])
-                }
-                if (IndexInterface.filter.isSome()) {
-                    return filter(words, (IndexInterface.filter as HashMap<String, String>).getOrThrow())
-                } else {
-                    return words
-                }
+        if (IndexInterface.matcher.isSome()) {
+            s = replace(s, IndexInterface.matcher)
+        }
+        if (IndexInterface.stemmer.isSome()) {
+            if (s.size > 1) {
+                s = replace(s, IndexInterface.stemmer)
             }
         }
-        return Array<String>([s])
+        if (c && (str.size > 1)) {
+            s = collapse(s)
+        }
+        arr.append(s)
+        return arr
+    }
+
+    private static func judgeSplitBool(result: ArrayList<String>, split: Bool): ArrayList<String> {
+        if (split) {
+            if (IndexInterface.filter.isSome()) {
+                return filter(result, IndexInterface.filter.getOrThrow())
+            } else {
+                return result
+            }
+        }
+        return result
+    }
+
+    private static func judgeSplitString(str: String, result: ArrayList<String>, split: String): ArrayList<String> {
+        if (split == "") {
+            let words: Array<String> = str.split(str)
+            var wordsArr: ArrayList<String> = ArrayList<String>(words)
+            if (IndexInterface.filter.isSome()) {
+                return filter(wordsArr, IndexInterface.filter.getOrThrow())
+            } else {
+                return wordsArr
+            }
+        }
+        return result
+    }
+
+    private static func judgeSplitRegex(str: String, result: ArrayList<String>, split: ?Regex): ArrayList<String> {
+        if (split.isSome()) {
+            let words: Array<String> = split.getOrThrow().matcher(str).split()
+            var wordsArr: ArrayList<String> = ArrayList<String>(words)
+            if (IndexInterface.filter.isSome()) {
+                return filter(wordsArr, IndexInterface.filter.getOrThrow())
+            } else {
+                return wordsArr
+            }
+        }
+        return result
+    }
+
+    public static func pipeline(str: String, _: Bool, split: Bool, c: Bool): ArrayList<String> {
+        let result = judgeValue(str, c)
+        return judgeSplitBool(result, split)
+    }
+
+    public static func pipeline(str: String, normalize: ?ArrayList<String>, split: Bool, c: Bool): ArrayList<String> {
+        var s: String = str
+        if (normalize.isSome()) {
+            s = replace(s, normalize)
+        }
+        let result = judgeValue(s, c)
+        return judgeSplitBool(result, split)
+    }
+
+    public static func pipeline(str: String, normalize: ?ArrayList<Regex>, split: Bool, c: Bool): ArrayList<String> {
+        var s: String = str
+        if (normalize.isSome()) {
+            s = replace(s, normalize)
+        }
+        let result = judgeValue(s, c)
+        return judgeSplitBool(result, split)
+    }
+
+    public static func pipeline(str: String, _: Bool, split: String, c: Bool): ArrayList<String> {
+        let result = judgeValue(str, c)
+        return judgeSplitString(str, result, split)
+    }
+
+    public static func pipeline(str: String, normalize: ?ArrayList<String>, split: String, c: Bool): ArrayList<String> {
+        var s: String = str
+        if (normalize.isSome()) {
+            s = replace(s, normalize)
+        }
+        let result = judgeValue(s, c)
+        return judgeSplitString(s, result, split)
+    }
+
+    public static func pipeline(str: String, normalize: ?ArrayList<Regex>, split: String, c: Bool): ArrayList<String> {
+        var s: String = str
+        if (normalize.isSome()) {
+            s = replace(s, normalize)
+        }
+        let result = judgeValue(s, c)
+        return judgeSplitString(str, result, split)
+    }
+
+    public static func pipeline(str: String, _: Bool, split: Regex, c: Bool): ArrayList<String> {
+        let result = judgeValue(str, c)
+        return judgeSplitRegex(str, result, split)
+    }
+
+    public static func pipeline(str: String, normalize: ?ArrayList<String>, split: Regex, c: Bool): ArrayList<String> {
+        var s: String = str
+        if (normalize.isSome()) {
+            s = replace(s, normalize)
+        }
+        let result = judgeValue(s, c)
+        return judgeSplitRegex(s, result, split)
+    }
+
+    public static func pipeline(str: String, normalize: ?ArrayList<Regex>, split: Regex, c: Bool): ArrayList<String> {
+        var s: String = str
+        if (normalize.isSome()) {
+            s = replace(s, normalize)
+        }
+        let result = judgeValue(s, c)
+        return judgeSplitRegex(str, result, split)
     }
 
     public static func normalize(s: String): String {
-        var s2 = s
+        var res = ""
         if (!s.isEmpty()) {
-            s2 = s.replace(regex_normalize.string(), "")
+            res = regex_normalize.matcher(s).replaceAll("")
         }
-        return s2
+        return res
     }
 
-    public static func init_filter(words: Array<String>): Any {
-        var filter: HashMap<String, Int64> = HashMap<String, Int64>()
+    public static func init_filter(words: ArrayList<String>): JsonObject {
+        var filter: JsonObject = Common.createObject()
         for (i in 0..words.size) {
-            filter.put(words[i], 1)
+            filter.put(words[i], JsonValue.fromStr("1"))
         }
         return filter
     }
 
-    public static func init_stemmer_or_matcher(obj: HashMap<String, String>, is_stemmer: Bool): Array<String> {
-        var keys: Array<String> = Common.get_keys(obj)
-        let length: Int64 = keys.size
-        var finalList: ArrayList<String> = ArrayList<String>()
+    public static func initStemmerOrMatcher(obj: HashMap<String, String>, is_stemmer: Bool): ArrayList<Any> {
+        var keys: Array<String> = obj.keys().toArray()
+        var finalList: ArrayList<Any> = ArrayList<Any>()
         var removal: String = ""
-        for (i in 0..length) {
-            let key: String = keys[i]
-            let tmp: String = match(obj.get(key)) {
-                case Some(v) => v
-                case None => ""
-            }
-            if (!tmp.isEmpty()) {
-                if (regex("${is_stemmer}").string().size > 0) {
-                    finalList.append("(?!\\b)" + key + "(\\b|_)")
+        var count = 0
+        for (key in keys) {
+            var tmp: ?String = obj.get(key)
+            if (tmp.isSome()) {
+                var reg: String
+                if (is_stemmer) {
+                    reg = "(?!\\b)" + key + "(\\b|_)"
                 } else {
-                    finalList.append(key)
+                    reg = key
                 }
-                finalList.append(tmp)
+                finalList.insert(count, regex(reg))
+                count++
+                finalList.insert(count, tmp)
+                count++
             } else {
                 if (removal.isEmpty()) {
-                    removal += "" + key
-                } else {
+                    removal += ""
+                } else{
                     removal += "|" + key
                 }
             }
         }
         if (!removal.isEmpty()) {
-            if (regex("${is_stemmer}").string().size > 0) {
-                finalList.append("(?!\\b)(" + removal + ")(\\b|_)")
+            var reg: String
+            if (is_stemmer) {
+                reg = "(?!\\b)(" + removal + ")(\\b|_)"
             } else {
-                finalList.append("(" + removal + ")")
+                reg = "(" + removal + ")"
             }
-            finalList.append("")
+            finalList.insert(count, regex(reg))
+            count++
+            finalList.insert(count, "")
         }
-        return finalList.toArray()
+        return finalList
     }
 
-    public static func replace(str: String, regexp: Array<Any>): String {
+    public static func replace(str: String, regexp: ?ArrayList<String>): String {
         var s = str
-        var i = 0
-        var len = regexp.size
-        if (regexp[0] is Bool) {
-            return s
+        match (regexp) {
+            case Some(v) =>
+                let len = v.size
+                var i = 0
+                while (i < len) {
+                    match (v.get(i + 1)) {
+                        case Some(_) => s = s.replace(v[i], v[i + 1])
+                        case None => break
+                    }
+                    i = i + 2
+                }
+                return s
+            case None => return s
         }
+    }
+
+    public static func replace(str: String, regexp: ?ArrayList<Regex>): String {
+        var s = str
+        match (regexp) {
+            case Some(v) =>
+                let len = v.size
+                var i = 0
+                while (i < len) {
+                    match (v.get(i + 1)) {
+                        case Some(_) => 
+                            let array1: ArrayList<String> = ArrayList<String>()
+                            let array2: ArrayList<String> = ArrayList<String>()
+                            try {
+                                for(a1 in v[i].matcher(s).findAll().getOrThrow()) {
+                                    array1.append(a1.matchStr())
+                                }
+                                for(a2 in v[i + 1].matcher(s).findAll().getOrThrow()) {
+                                    array1.append(a2.matchStr())
+                                }
+                            } catch (e: NoneValueException) {
+                                break
+                            }
+                            var i1 = 0
+                            while (true) {
+                                if (!array1.contains(array1[i1]) || !array1.contains(array2[i1])) {
+                                    break
+                                }
+                                s = s.replace(array1[i1], array2[i1])
+                                i1 = i1 + 1
+                            }
+                        case None => break
+                    }
+                    i = i + 2
+                }
+                return s
+            case None => return s
+        }
+    }
+
+    public static func replace(str: String, regex: ArrayList<Regex>, regexString: ArrayList<String>): String {
+        var s = str
+        let len = regex.size
+        var i = 0
         while (i < len) {
-            s = s.replace((regexp[i] as (Regex, String)).getOrThrow()[0].string(), (regexp[i + 1] as (Regex, String)).getOrThrow()[0].string())
-            if (s.isEmpty()) {
-                break
-            }
-            i = i + 2
+            s = regex[i].matcher(s).replaceAll(regexString[i])
+            i = i + 1
         }
         return s
     }
 
     public static func regex(str: String): Regex {
-        return Regex(str, RegexOption().multiLine())
+        return Regex(str, RegexOption())
     }
 
     public static func collapse(str: String): String {
@@ -136,7 +275,7 @@ public class Index {
     }
 
     // TODO using fast-swap
-    public static func filter(words: Array<String>, map: HashMap<String, String>): Array<String> {
+    public static func filter(words: ArrayList<String>, map: HashMap<String, String>): ArrayList<String> {
         let length: Int64 = words.size
         var filtered: ArrayList<String> = ArrayList<String>()
         for (i in 0..length) {
@@ -145,6 +284,6 @@ public class Index {
                 filtered.append(word)
             }
         }
-        return filtered.toArray()
+        return filtered
     }
 }

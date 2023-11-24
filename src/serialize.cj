@@ -8,54 +8,57 @@ from encoding import json.*
 
 public class Serialize {
 
-    private static func asyncIndex(callback: CallBack, self: IndexInterface, key: String, index_doc: Int64, index: Int64, data: Any): Unit {
-        spawn {
-            let res = callback.callBack(key, data)
-            if (res.isSome()) {
-                res.getOrThrow().thenRun({ => 
+    private static func asyncIndex(callback: CallBack, self: IndexInterface, key: String, index_doc: Int64, index: Int64, data: JsonValue): Unit {
+        let res: ?JsonObject = callback.callBack(key, data)
+        if (res.isSome()) {
+            match (res.getOrThrow().get("then")) {
+                case Some(_) => spawn {
                     self.export(callback, self, key, index_doc, index + 1)
-                })
-            } else {
-                self.export(callback, self, key, index_doc, index + 1)
+                }
+                case None => ()
             }
+        } else {
+            self.export(callback, self, key, index_doc, index + 1)
         }
     }
 
-    private static func asyncDocument(callback: CallBack, self: DocumentInterface, key: String, index_doc: Int64, index: Int64, data: Any): Unit {
-        spawn {
-            let res = callback.callBack(key, data)
-            if (res.isSome()) {
-                res.getOrThrow().thenRun({ =>
+    private static func asyncDocument(callback: CallBack, self: DocumentInterface, key: String, index_doc: Int64, index: Int64, data: JsonValue): Unit {
+        let res: ?JsonObject = callback.callBack(key, data)
+        if (res.isSome()) {
+            match (res.getOrThrow().get("then")) {
+                case Some(_) => spawn {
                     self.export(callback, self, key, index_doc, index + 1)
-                })
-            } else {
-                self.export(callback, self, key, index_doc, index + 1)
+                }
+                case None => ()
             }
+        } else {
+            self.export(callback, self, key, index_doc, index + 1)
         }
     }
 
-    public func exportIndex(callback: CallBack, self: ?Object, field: String, index_doc: Int64, index: Int64): Bool {
-        var key: String
-        var data: Any
+    public func exportIndex(callback: CallBack, self: IndexInterface, field: String, index_doc: Int64, index: Int64): Bool {
+        var key: String = ""
+        var data: JsonObject = JsonObject()
         match (index) {
             case 0 =>
                 key = "reg"
                 if (IndexInterface.fastupdate) {
-                    data = Common.create_object()
-                    for (k in IndexInterface.register.keys()) {
-                        (data as HashMap<String, Int64>).getOrThrow().put(k, 1)
+                    data = Common.createObject()
+                    let ks = IndexInterface.register.getFields().keys()
+                    for (k in ks) {
+                        data.put(k, JsonValue.fromStr("1"))
                     }
                 } else {
                     data = IndexInterface.register
                 }
             case 1 =>
                 key = "cfg"
-                data = Common.create_object()
-                (data as HashMap<String, Int64>).getOrThrow().put("doc", 0)
+                data = Common.createObject()
+                data.put("doc", JsonValue.fromStr("0"))
                 if (IndexInterface.optimize) {
-                    (data as HashMap<String, Int64>).getOrThrow().put("opt", 1)
+                    data.put("opt", JsonValue.fromStr("1"))
                 } else {
-                    (data as HashMap<String, Int64>).getOrThrow().put("opt", 0)
+                    data.put("opt", JsonValue.fromStr("0"))
                 }
             case 2 =>
                 key = "map"
@@ -63,30 +66,22 @@ public class Serialize {
             case 3 =>
                 key = "ctx"
                 data = IndexInterface.ctx
-            case _ =>
-                return false
+            case _ => ()
         }
-        if (self.isSome() && self.getOrThrow() is IndexInterface) {
-            asyncIndex(callback, (self.getOrThrow() as IndexInterface).getOrThrow(), field + "." + key, index_doc, index, data)
-        }
-        asyncDocument(callback, (self.getOrThrow() as DocumentInterface).getOrThrow(), field + "." + key, index_doc, index, data)
+        asyncIndex(callback, self, field + "." + key, index_doc, index, data)
         return true
     }
 
-    public func importIndex(key: String, data: ?Any): Unit {
-        var d = data
+    public func importIndex(key: String, data: ?JsonObject): Unit {
         var k = key
         if (data.isNone()) {
             return
         }
-        if (Common.is_string(d)) {
-            d = JsonString((d.getOrThrow() as String).getOrThrow())
-        }
-        var keys: Array<String> = key.split(".")
+        let keys: Array<String> = k.split(".")
         k = keys[keys.size - 1]
         match (k) {
             case "cfg" =>
-                let value = (d.getOrThrow() as JsonObject).getOrThrow().get("opt")
+                let value = data.getOrThrow().get("opt")
                 match (value) {
                     case Some(v) => 
                         if (v.asInt().getValue() != 0) {
@@ -99,16 +94,16 @@ public class Serialize {
                 }
             case "reg" =>
                 IndexInterface.fastupdate = false
-                IndexInterface.register = (d.getOrThrow() as HashMap<String, Int64>).getOrThrow()
+                IndexInterface.register = data.getOrThrow()
             case "map" =>
-                IndexInterface.map = d
+                IndexInterface.map = data.getOrThrow()
             case "ctx" =>
-                IndexInterface.ctx = d
+                IndexInterface.ctx = data.getOrThrow()
             case _ => ()
         }
     }
 
-    public func exportDocument(callback: CallBack, self: Object, field: String, index_doc: Int64, index: Int64): Unit {
+    public func exportDocument(callback: CallBack, self: DocumentInterface, field: String, index_doc: Int64, index: Int64): Unit {
         var ind = 0
         var indd = 0
         if (index != 0) {
@@ -117,30 +112,20 @@ public class Serialize {
         if (index_doc != 0) {
             indd = index_doc
         }
-        if (indd < (DocumentInterface.field.getOrThrow() as ArrayList<String>).getOrThrow().size) {
-            var f: String = (DocumentInterface.field.getOrThrow() as ArrayList<String>).getOrThrow()[indd]
+        if (indd < DocumentInterface.field.size) {
+            let f: String = DocumentInterface.field[indd]
             let idx: IndexInterface = DocumentInterface.index.get(f).getOrThrow()
-            spawn {
-                var i = index
-                var id = index_doc
-                var fieldKey: String
-                if (index != 0) {
-                    fieldKey = field.replace(":", "-")
-                } else {
-                    fieldKey = ""
-                }
-                var exportResult: Bool = idx.export(callback, self, fieldKey, index_doc, index)
-                i++
-                if (!exportResult) {
-                    id++
-                    i = 1
-                    var se = (self as DocumentInterface).getOrThrow()
-                    se.export(callback, se, field, index_doc, index)
+            ind++
+            if (!idx.export(callback, idx, field.replace(":", "-"), indd, ind)) {
+                indd++
+                ind = 1
+                if (indd < DocumentInterface.field.size) {
+                    self.export(callback, self, field, indd, ind)
                 }
             }
         } else {
-            var key: String
-            var data: Any
+            var key: String = ""
+            var data: JsonObject = JsonObject()
             match (ind) {
                 case 1 =>
                     key = "tag"
@@ -148,39 +133,31 @@ public class Serialize {
                 case 2 =>
                     key = "store"
                     data = DocumentInterface.store
-                case _ =>
-                    return
+                case _ => return
             }
-            if (self is IndexInterface) {
-                asyncIndex(callback, (self as IndexInterface).getOrThrow(), key, index_doc, index, data)
-            } else {
-                asyncDocument(callback, (self as DocumentInterface).getOrThrow(), key, index_doc, index, data)
-            }
+            asyncDocument(callback, self, key, indd, ind, data)
         }
     }
 
-    public func importDocument(key: String, data: ?Any): Unit {
-        var d = data
+    public func importDocument(key: String, data: ?JsonObject): Unit {
         var k = key
         if (data.isNone()) {
             return
         }
-        if (Common.is_string(d)) {
-            d = JsonString((d.getOrThrow() as String).getOrThrow())
-        }
         match (k) {
             case "tag" =>
-                DocumentInterface.tagindex = d
+                DocumentInterface.tagindex = data.getOrThrow()
             case "reg" =>
                 DocumentInterface.fastupdate = false
-                DocumentInterface.register = (d.getOrThrow() as HashMap<String, Int64>).getOrThrow()
-                for (i in 0..(DocumentInterface.field.getOrThrow() as ArrayList<String>).getOrThrow().size) {
-                    var _: IndexInterface = DocumentInterface.index.get((DocumentInterface.field.getOrThrow() as ArrayList<String>).getOrThrow()[i]).getOrThrow()
-                    IndexInterface.register = (d.getOrThrow() as HashMap<String, Int64>).getOrThrow()
+                DocumentInterface.register = data.getOrThrow()
+                var index: IndexInterface
+                for (i in 0..DocumentInterface.field.size) {
+                    index = DocumentInterface.index.get(DocumentInterface.field[i]).getOrThrow()
+                    IndexInterface.register = data.getOrThrow()
                     IndexInterface.fastupdate = false
                 }
             case "store" =>
-                DocumentInterface.store = d
+                DocumentInterface.store = data.getOrThrow()
             case _ =>
                 let keys: Array<String> = k.split(".")
                 let field: String = keys[0]

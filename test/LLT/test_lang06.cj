@@ -4,7 +4,6 @@
 from flexSearch4cj import flexSearch4cj.*
 from std import unittest.*
 from std import unittest.testmacro.*
-from flexSearch4cj import lang.*
 main() {
     let test = CommonTest()
     test.CommonTest1()

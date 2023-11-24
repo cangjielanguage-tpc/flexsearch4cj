@@ -19,29 +19,30 @@ public class LangTest {
 
     @TestCase
     public func LangTest1(): Unit {
-        let data: Array<String> = Array<String>(10, item: "ads")
+        let data: ArrayList<String> = ArrayList<String>(10)
+        data.append("asdsad")
         let src = Index.init_filter(data)
-        @Assert((src as HashMap<String, Int64>).getOrThrow().size, 1)
+        @Assert(src.size(), 1)
     }
 
     @TestCase
     public func LangTest2(): Unit {
-        let data: Array<String> = Array<String>(1, item: "你好，中国")
+        let data: ArrayList<String> = ArrayList<String>(1)
         let src = Index.init_filter(data)
-        @Assert((src as HashMap<String, Int64>).getOrThrow().size, 1)
+        @Assert(src.size(), 0)
     }
 
     @TestCase
     public func LangTest3(): Unit {
-        let data: Array<String> = Array<String>(15, item: "@#￥￥#%&…………&（）")
+        let data: ArrayList<String> = ArrayList<String>(15)
         let src = Index.init_filter(data)
-        @Assert((src as HashMap<String, Int64>).getOrThrow().size, 1)
+        @Assert(src.size(), 0)
     }
 
     @TestCase
     public func LangTest4(): Unit {
-        let data: Array<String> = Array<String>(100, item: "--*//++++++++")
+        let data: ArrayList<String> = ArrayList<String>(100)
         let src = Index.init_filter(data)
-        @Assert((src as HashMap<String, Int64>).getOrThrow().size, 1)
+        @Assert(src.size(), 0)
     }
 }

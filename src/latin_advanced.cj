@@ -2,11 +2,10 @@
  * @Copyright (c) Huawei Technologies Co., Ltd. 2023-2023. All rights reserved.
  */
 
-package lang.latin
+package flexSearch4cj
 
 from std import collection.*
 from std import regex.*
-import flexSearch4cj.*
 
 public class LangAdvanced {
 
@@ -30,13 +29,35 @@ public class LangAdvanced {
         (Regex("(?!^[aeo])h(?!^[aeo])"), "")
     ])
 
+    private var pairs1: ArrayList<Regex> = ArrayList<Regex>([
+        (regex_ae),
+        (regex_oe),
+        (regex_sh),
+        (regex_th),
+        (regex_ph),
+        (regex_pf),
+        (Regex("(?![aeo])h(?![aeo])")),
+        (Regex("(?!^[aeo])h(?!^[aeo])"))
+    ])
+
+    private var pairs2: ArrayList<String> = ArrayList<String>([
+        ("a"),
+        ("o"),
+        ("s"),
+        ("t"),
+        ("f"),
+        ("f"),
+        (""),
+        ("")
+    ])
+
     public func encode(str1: String, _skip_postprocessing: Bool): String {
         var res = str1
         if(!res.isEmpty()){
             var arr = LangBalance().encode(str1)
-            res = String.join(arr, delimiter: " ")
+            res = String.join(arr.toArray(), delimiter: " ")
             if(res.size > 2){
-                res = Index.replace(res, pairs)
+                res = Index.replace(res, pairs1, pairs2)
             }
             if(!_skip_postprocessing){
                 if(res.size > 1){

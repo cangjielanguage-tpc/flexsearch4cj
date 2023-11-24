@@ -116,7 +116,7 @@ public class Intersect {
         return result
     }
 
-    public static func intersect_union(mandatory: ArrayList<Int64>, arrays: ArrayList<ArrayList<Int64>>): ArrayList<Int64> {
+    public static func intersectUnion(mandatory: ArrayList<Int64>, arrays: ArrayList<ArrayList<Int64>>): ArrayList<Int64> {
         var check: HashMap<Int64, Int64> = HashMap<Int64, Int64>()
         var union: HashMap<Int64, Int64> = HashMap<Int64, Int64>()
         var result: ArrayList<Int64> = ArrayList<Int64>()

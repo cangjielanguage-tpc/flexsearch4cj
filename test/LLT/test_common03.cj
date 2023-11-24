@@ -15,10 +15,8 @@ public class CommonTest {
 
     @TestCase
     public func CommonTest1(): Unit {
-        let src = (Common.create_object() as Object).getOrThrow()
-        let src1 = (Common.create_object() as Object).getOrThrow()
+        let src = Common.createObjectArray(100)
+        let src1 = Common.createObjectArray(10)
         @Assert(refEq(src, src1), false)
     }
-
-    
 }

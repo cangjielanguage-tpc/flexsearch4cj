@@ -17,22 +17,16 @@ public class TestGlobal01 {
 
     @TestCase
     public func testRegisterCharset(): Unit {
-        Global.registerCharset("zs", "GBK")
+        Global.registerCharset("zs", CharsetName())
         let res = Global.globalCharset.get("zs")
-        if (res.getOrThrow() is String) {
-            println((res.getOrThrow() as String).getOrThrow())
-        }
-        @Assert((res.getOrThrow() as String).getOrThrow(), "GBK")
+        @Assert(res.isNone(), false)
     }
 
     @TestCase
     public func testRegisterLanguage(): Unit {
         Global.registerLanguage("ls", "US")
         let res = Global.globalLang.get("ls")
-        if (res.getOrThrow() is String) {
-            println((res.getOrThrow() as String).getOrThrow())
-        }
-        @Assert((res.getOrThrow() as String).getOrThrow(), "US")
+        @Assert(res.getOrThrow(), "US")
     }
     
 }

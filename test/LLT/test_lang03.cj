@@ -21,8 +21,8 @@ public class LangTest {
     public func LangTest1(): Unit {
         let data: HashMap<String, String> = HashMap<String, String>()
         data.put("a","ads69")
-        let src = Index.init_stemmer_or_matcher(data,true)
-        @Assert(src.size, 0)
+        let src = Index.initStemmerOrMatcher(data,true)
+        @Assert(src.size, 2)
     }
 
     @TestCase
@@ -30,8 +30,8 @@ public class LangTest {
         let data: HashMap<String, String> = HashMap<String, String>()
         data.put("你好，中国","ads69")
         data.put("你好，中国---++++","ads69++++")
-        let src = Index.init_stemmer_or_matcher(data,true)
-        @Assert(src.size, 0)
+        let src = Index.initStemmerOrMatcher(data,true)
+        @Assert(src.size, 4)
     }
 
     @TestCase
@@ -39,8 +39,8 @@ public class LangTest {
         let data: HashMap<String, String> = HashMap<String, String>()
         data.put("你好，中国","ads69")
         data.put("你好，中国---++++","ads69++++")
-        let src = Index.init_stemmer_or_matcher(data,true)
-        @Assert(src.size, 0)
+        let src = Index.initStemmerOrMatcher(data,true)
+        @Assert(src.size, 4)
     }
     
 
@@ -50,8 +50,8 @@ public class LangTest {
         data.put("你好，中国","ads69")
         data.put("你好，中国---++++","ads69++++")
         data.put("--*//++++++++","ads69++++")
-        let src = Index.init_stemmer_or_matcher(data,true)
-        @Assert(src.size, 0)
+        let src = Index.initStemmerOrMatcher(data,true)
+        @Assert(src.size, 6)
     }
     
 }

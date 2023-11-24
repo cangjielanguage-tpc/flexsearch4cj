@@ -2,11 +2,10 @@
  * @Copyright (c) Huawei Technologies Co., Ltd. 2023-2023. All rights reserved.
  */
 
-package lang.cyrillic
+package flexSearch4cj
 
 from std import collection.*
 from std import regex.*
-import flexSearch4cj.*
 
 public class LangCyrillic {
     public let rtl: Bool = false
