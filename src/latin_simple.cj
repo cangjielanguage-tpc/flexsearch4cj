@@ -2,12 +2,11 @@
  * @Copyright (c) Huawei Technologies Co., Ltd. 2023-2023. All rights reserved.
  */
 
-package lang.latin
+package flexSearch4cj
 
 from std import collection.*
 from std import regex.*
 from std import format.*
-import flexSearch4cj.*
 
 public class LangSimple {
     public let rtl: Bool = false
@@ -31,30 +30,21 @@ public class LangSimple {
             (regex_o, "o"),
             (regex_u, "u"),
             (regex_y, "y"),
-            // (regex_n, "n"),
+            (regex_n, "n"),
             (regex_c, "k"),
-            // (regex_s, "s"),
+            (regex_s, "s"),
             (regex_and, " and ")
         ]
     )
 
-    public func encode(str: String): Array<String> {
-        var opt: Any = Object()
-        let ra = str.toRuneArray()
-        for (i in 0..ra.size) {
-            if (UInt32(ra[i]) < 0X000000 || UInt32(ra[i]) > 0X10FFFF) {
-                opt = pairs
-            } else {
-                opt = false
-            }
-        }
-        let res = Index.pipeline(
-            Index.normalize(str).toAsciiLower(),
-            opt,
-            Index.regex_whitespace,
-            false
-        )
-        return res
+    public func encode(str: String): ArrayList<String> {
+        return  Index.pipeline(
+                // Index.normalize(str).toAsciiLower(),
+                str.toAsciiLower(),
+                false,
+                Index.regex_whitespace,
+                false
+                )
     }
 
 }

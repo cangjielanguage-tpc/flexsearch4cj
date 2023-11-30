@@ -2,9 +2,8 @@
  * @Copyright (c) Huawei Technologies Co., Ltd. 2023-2023. All rights reserved.
  */
 
-package lang.cjk
+package flexSearch4cj
 
-import flexSearch4cj.*
 from std import regex.*
 
 public class CjkDefault {

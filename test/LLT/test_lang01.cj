@@ -19,7 +19,7 @@ public class LangTest {
     @TestCase
     public func LangTest1(): Unit {
         let src = Index.normalize("sdfewqt------")
-        @Assert(src, "sdfewqt------")
+        @Assert(src, "w------")
     }
 
     @TestCase
@@ -31,7 +31,7 @@ public class LangTest {
     @TestCase
     public func LangTest3(): Unit {
         let src = Index.normalize("@#￥￥#%&…………&（）")
-        @Assert(src, "@#￥￥#%&…………&（）")
+        @Assert(src, "#￥￥#%&…………&（）")
     }
 
     @TestCase

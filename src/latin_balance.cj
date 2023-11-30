@@ -2,7 +2,7 @@
  * @Copyright (c) Huawei Technologies Co., Ltd. 2023-2023. All rights reserved.
  */
 
-package lang.latin
+package flexSearch4cj
 
 from std import collection.*
 from std import regex.*
@@ -35,10 +35,10 @@ public class LangBalance {
         ("u", "o")
     ])
 
-    public func encode(str1: String): Array<String> {
+    public func encode(str1: String): ArrayList<String> {
         var res = str1
         var arr = LangSimple().encode(str1)
-        res = String.join(arr, delimiter: " ")
+        res = String.join(arr.toArray(), delimiter: " ")
         var result: ArrayList<String> = ArrayList<String>()
         if(!res.isEmpty()){
             var words: Array<String> = regex_strip.matcher(res).split()
@@ -78,6 +78,6 @@ public class LangBalance {
                 i++
             }
         }
-        return result.toArray()
+        return result
     }
 }

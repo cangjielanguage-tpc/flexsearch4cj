@@ -2,11 +2,10 @@
  * @Copyright (c) Huawei Technologies Co., Ltd. 2023-2023. All rights reserved.
  */
 
-package lang.latin
+package flexSearch4cj
 
 from std import collection.*
 from std import regex.*
-import flexSearch4cj.*
 
 public class LangExtra {
 
@@ -14,10 +13,6 @@ public class LangExtra {
     public var tokenize: String = ""
     public var prefix: String = "(?!\\b)"
     private let regex_vowel: Regex = Regex(prefix + "[aeo]")
-
-    private var pairs: Array<Any> = Array<Any>(
-        [(regex_vowel, "")]
-    )
 
     public func encode(str1: String): String {
         var str = str1

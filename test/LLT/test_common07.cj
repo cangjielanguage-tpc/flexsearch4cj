@@ -20,7 +20,7 @@ public class CommonTest {
     public func CommonTest1(): Unit {
         let data = Array<Any>(105, item: unsafe { zeroValue<Any>() })
         let data1 = Array<Any>(10, item: unsafe { zeroValue<Any>() })
-        let src = Common.sort_by_length_down(data,data1)
+        let src = Common.sortByLengthDown(data,data1)
         @Assert(src, -95)
     }
 
@@ -28,7 +28,7 @@ public class CommonTest {
     public func CommonTest2(): Unit {
         let data = Array<Any>(0, item: unsafe { zeroValue<Any>() })
         let data1 = Array<Any>(6, item: unsafe { zeroValue<Any>() })
-        let src = Common.sort_by_length_down(data,data1)
+        let src = Common.sortByLengthDown(data,data1)
         @Assert(src, 6)
     }
 
@@ -36,7 +36,7 @@ public class CommonTest {
     public func CommonTest3(): Unit {
         let data = Array<Any>(10, item: unsafe { zeroValue<Any>() })
         let data1 = Array<Any>(10, item: unsafe { zeroValue<Any>() })
-        let src = Common.sort_by_length_down(data,data1)
+        let src = Common.sortByLengthDown(data,data1)
         @Assert(src, 0)
     }
 

@@ -37,7 +37,7 @@ public class TestIntersect01 {
         arr.append(112421)
         arr_1.append(123)
         arr2.append(arr_1)
-        let res = Intersect.intersect_union(arr, arr2)
+        let res = Intersect.intersectUnion(arr, arr2)
         @Assert(res.toArray(), [])
     }
     
