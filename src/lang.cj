@@ -142,7 +142,7 @@ public class Index {
         return res
     }
 
-    public static func init_filter(words: ArrayList<String>): JsonObject {
+    public static func initFilter(words: ArrayList<String>): JsonObject {
         var filter: JsonObject = Common.createObject()
         for (i in 0..words.size) {
             filter.put(words[i], JsonValue.fromStr("1"))

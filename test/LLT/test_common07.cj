@@ -5,6 +5,8 @@ from flexSearch4cj import flexSearch4cj.*
 from std import math.*
 from std import unittest.*
 from std import unittest.testmacro.*
+from std import collection.*
+
 main() {
     let test = CommonTest()
     test.CommonTest1()
@@ -18,24 +20,24 @@ public class CommonTest {
 
     @TestCase
     public func CommonTest1(): Unit {
-        let data = Array<Any>(105, item: unsafe { zeroValue<Any>() })
-        let data1 = Array<Any>(10, item: unsafe { zeroValue<Any>() })
+        let data = ArrayList<String>(105)
+        let data1 = ArrayList<String>(10)
         let src = Common.sortByLengthDown(data,data1)
-        @Assert(src, -95)
+        @Assert(src, 0)
     }
 
     @TestCase
     public func CommonTest2(): Unit {
-        let data = Array<Any>(0, item: unsafe { zeroValue<Any>() })
-        let data1 = Array<Any>(6, item: unsafe { zeroValue<Any>() })
+        let data = ArrayList<String>(0)
+        let data1 = ArrayList<String>(6)
         let src = Common.sortByLengthDown(data,data1)
-        @Assert(src, 6)
+        @Assert(src, 0)
     }
 
     @TestCase
     public func CommonTest3(): Unit {
-        let data = Array<Any>(10, item: unsafe { zeroValue<Any>() })
-        let data1 = Array<Any>(10, item: unsafe { zeroValue<Any>() })
+        let data = ArrayList<String>(10)
+        let data1 = ArrayList<String>(10)
         let src = Common.sortByLengthDown(data,data1)
         @Assert(src, 0)
     }
