@@ -4,6 +4,9 @@
 from flexSearch4cj import flexSearch4cj.*
 from std import unittest.*
 from std import unittest.testmacro.*
+from std import collection.*
+from encoding import json.*
+
 main() {
     let test = CommonTest()
     test.CommonTest1()
@@ -22,13 +25,21 @@ public class IndexInterTest<: IndexInterface  {
 
     public func append(id: String, content: String): Unit{}
 
-    public func search(query: String, limit: Int64, options: Any): Array<String>{return Array<String>()}
+    public func search(query: String, limit: Int64, options: JsonObject): ArrayList<String> {
+        return ArrayList<String>()
+    }
 
-    public func search(query: String, limit: Any, options: Any): Array<String>{return Array<String>()}
+    public func search(query: String, limit: JsonObject, options: JsonObject): ArrayList<String> {
+        return ArrayList<String>()
+    }
 
-    public func search(query: Any, limit: Int64, options: Any): Array<String>{return Array<String>()}
+    public func search(query: JsonValue, limit: Int64, options: JsonObject): ArrayList<String> {
+        return ArrayList<String>()
+    }
 
-    public func search(query: Any, limit: Any, options: Any): Array<String>{return Array<String>()}
+    public func search(query: JsonValue, limit: JsonObject, options: JsonObject): ArrayList<String> {
+        return ArrayList<String>()
+    }
 
     public func update(id: Int64, content: String): Unit{}
 
@@ -45,7 +56,7 @@ public class IndexInterTest<: IndexInterface  {
     public func importIndex(key: String, data: Any): Unit{}
 }
 
-public class DocumentInterfaceTest<: DocumentInterface   {
+public class DocumentInterfaceTest<: DocumentInterface {
     public open func export(callback: CallBack, self: DocumentInterface, field: String, index_doc: Int64, index: Int64): Unit {
         Serialize().exportDocument(callback, self, field, index_doc, index)
     }

@@ -6,7 +6,7 @@
 <img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.45.2-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjcov-97.2%25-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjcov-90.4%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
 
@@ -29,30 +29,25 @@ FlexSearch 是一个快速、零依赖的全文搜索库。 在原始搜索速�
 │   ├── assets
 │   ├── feature_api.md
 ├── src                         库源码目录
-│   ├── lang                    内置语言和字符集处理目录
-│       ├── arabic              阿拉伯字符集处理目录
-│           ├── default.cj      
-│       ├── cjk                 中日韩字符集处理目录
-│           ├── default.cj
-│       ├── cyrillic            西里尔字符集处理目录
-│           ├── default.cj
-│       ├── latin               拉丁字符集处理目录
-│           ├── advanced.cj
-│           ├── balance.cj
-│           ├── default.cj
-│           ├── extra.cj
-│           ├── simple.cj
-│       ├── at.cj               奥地利语言处理
-│       ├── de.cj               德国语言处理
-│       ├── en.cj               英国语言处理
-│       ├── us.cj               美国语言处理
+│   ├── arabic_default.cj       阿拉伯字符集处理目录
+│   ├── at.cj                   奥地利语言处理
+│   ├── cjk_default.cj          中日韩字符集处理目录
 │   ├── common.cj               通用工具函数
+│   ├── cyrillic_default.cj     西里尔字符集处理目录
+│   ├── de.cj                   德国语言处理
+│   ├── en.cj                   英国语言处理
 │   ├── global.cj               全局配置
 │   ├── intersect.cj            SearchOptions中suggest的处理逻辑
 │   ├── lang.cj                 语言处理的公共函数
+│   ├── latin_advanced.cj       拉丁字符集处理目录
+│   ├── latin_balance.cj        拉丁字符集处理目录
+│   ├── latin_default.cj        拉丁字符集处理目录
+│   ├── latin_extra.cj          拉丁字符集处理目录
+│   ├── latin_simple.cj         拉丁字符集处理目录
 │   ├── preset.cj               Index中preset构造配置项的处理逻辑
 │   ├── serialize.cj            序列化处理逻辑，如导入和导出
 │   ├── type.cj                 类型注释
+│   ├── us.cj               美国语言处理
 └── test   
     ├── doc
     ├── FUZZ

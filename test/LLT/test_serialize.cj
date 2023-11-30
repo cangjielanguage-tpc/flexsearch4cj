@@ -203,20 +203,20 @@ class IndexImpl <: IndexInterface  {
 
     public func append(id: String, content: String): Unit {}
 
-    public func search(query: String, limit: Int64, options: Any): Array<String> {
-        return Array<String>()
+    public func search(query: String, limit: Int64, options: JsonObject): ArrayList<String> {
+        return ArrayList<String>()
     }
 
-    public func search(query: String, limit: Any, options: Any): Array<String> {
-        return Array<String>()
+    public func search(query: String, limit: JsonObject, options: JsonObject): ArrayList<String> {
+        return ArrayList<String>()
     }
 
-    public func search(query: Any, limit: Int64, options: Any): Array<String> {
-        return Array<String>()
+    public func search(query: JsonValue, limit: Int64, options: JsonObject): ArrayList<String> {
+        return ArrayList<String>()
     }
 
-    public func search(query: Any, limit: Any, options: Any): Array<String> {
-        return Array<String>()
+    public func search(query: JsonValue, limit: JsonObject, options: JsonObject): ArrayList<String> {
+        return ArrayList<String>()
     }
 
     public func update(id: Int64, content: String): Unit {}

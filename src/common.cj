@@ -50,7 +50,7 @@ public class Common {
         return result
     }
 
-    public static func sortByLengthDown(a: Array<Any>, b: Array<Any>): Int64 {
+    public static func sortByLengthDown(a: ArrayList<String>, b: ArrayList<String>): Int64 {
         return b.size - a.size
     }
 }
