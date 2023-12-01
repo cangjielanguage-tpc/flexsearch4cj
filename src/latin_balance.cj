@@ -9,10 +9,10 @@ from std import regex.*
 
 public class LangBalance {
 
-    public let rtl: Bool = false
-    public var tokenize: String = ""
-    private let regex_strip: Regex = Regex("[^a-z0-9]+")
-    private var soundex: HashMap<String, String> = HashMap<String, String>([
+    public static var rtl: Bool = false
+    public static var tokenize: String = ""
+    private static let regex_strip: Regex = Regex("[^a-z0-9]+")
+    private static var soundex: HashMap<String, String> = HashMap<String, String>([
         ("b", "p"),
         ("v", "f"),
         ("w", "f"),
@@ -35,9 +35,9 @@ public class LangBalance {
         ("u", "o")
     ])
 
-    public func encode(str1: String): ArrayList<String> {
+    public static func encode(str1: String): ArrayList<String> {
         var res = str1
-        var arr = LangSimple().encode(str1)
+        var arr = LangSimple.encode(str1)
         res = String.join(arr.toArray(), delimiter: " ")
         var result: ArrayList<String> = ArrayList<String>()
         if(!res.isEmpty()){

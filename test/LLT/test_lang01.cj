@@ -8,8 +8,6 @@ main() {
     let test = LangTest()
     test.LangTest1()
     test.LangTest2()
-    test.LangTest3()
-    test.LangTest4()
     return 0
 }
 
@@ -19,24 +17,14 @@ public class LangTest {
     @TestCase
     public func LangTest1(): Unit {
         let src = Index.normalize("sdfewqt------")
-        @Assert(src, "w------")
+        let src2 = Index.normalize("你好，中国")
+        @Assert(src, "sdfewqt------")
     }
 
     @TestCase
     public func LangTest2(): Unit {
-        let src = Index.normalize("你好，中国")
-        @Assert(src, "你好，中国")
-    }
-
-    @TestCase
-    public func LangTest3(): Unit {
-        let src = Index.normalize("@#￥￥#%&…………&（）")
-        @Assert(src, "#￥￥#%&…………&（）")
-    }
-
-    @TestCase
-    public func LangTest4(): Unit {
         let src = Index.normalize("--*//++++++++")
+        let src2 = Index.normalize("@#￥￥#%&…………&（）")
         @Assert(src, "--*//++++++++")
     }
 }

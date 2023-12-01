@@ -8,20 +8,20 @@ from std import regex.*
 
 public class ArabicDefault {
     
-    public static let rtl: Bool = true
-    public static let tokenize: String = ""
+    public static var rtl: Bool = true
+    public static var tokenize: String = ""
     public static let ec: ArabicDefault = ArabicDefault()
     public static let regex: Regex = Regex("[\\x00-\\x7F]+")
     public static let split: String = "\\s+"
 
-    public func encode(str: String): String {
+    public static func encode(str: String): ArrayList<String> {
         let res =  Index.pipeline(
                 regex.matcher(str).replaceAll(" "),
                 false,
                 split,
                 false
         )
-        return res.toString()
+        return res
     }
 
 }

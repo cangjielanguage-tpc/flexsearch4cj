@@ -9,15 +9,15 @@ from std import regex.*
 
 public class LangExtra {
 
-    public let rtl: Bool = false
-    public var tokenize: String = ""
-    public var prefix: String = "(?!\\b)"
-    private let regex_vowel: Regex = Regex(prefix + "[aeo]")
+    public static var rtl: Bool = false
+    public static var tokenize: String = ""
+    public static var prefix: String = "(?!\\b)"
+    private static let regex_vowel: Regex = Regex(prefix + "[aeo]")
 
-    public func encode(str1: String): String {
+    public static func encode(str1: String): ArrayList<String> {
         var str = str1
         if (!str.isEmpty()) {
-            str = LangAdvanced().encode(str, true)
+            str = LangAdvanced.encode(str, true).toString()
             if (str.size > 1) {
                 str = regex_vowel.matcher(str).replaceAll("")
             }
@@ -28,6 +28,7 @@ public class LangExtra {
                 str = str.split(" ", removeEmpty: true).toString()
             }
         }
-        return str
+        return ArrayList<String>(str)
     }
 }
+

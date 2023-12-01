@@ -5,14 +5,15 @@
 package flexSearch4cj
 
 from std import collection.*
+from encoding import json.*
 
 public class Common {
 
-    public static func parseOption(value: ?JsonValue, default_value: Bool): String {
+    public static func parseOption(value: ?Bool, default_value: Bool): Bool {
         if (let Some(v) <- value) {
-            return v.toJsonString()
+            return v
         } else {
-            return "${default_value}"
+            return default_value
         }
     }
 

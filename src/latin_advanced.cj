@@ -9,14 +9,14 @@ from std import regex.*
 
 public class LangAdvanced {
 
-    public let rtl: Bool = false
-    public var tokenize: String = ""
-    private let regex_ae: Regex = Regex("ae")
-    private let regex_oe: Regex = Regex("oe")
-    private let regex_sh: Regex = Regex("sh")
-    private let regex_th: Regex = Regex("th")
-    private let regex_ph: Regex = Regex("ph")
-    private let regex_pf: Regex = Regex("pf")
+    public static var rtl: Bool = false
+    public static var tokenize: String = ""
+    private static let regex_ae: Regex = Regex("ae")
+    private static let regex_oe: Regex = Regex("oe")
+    private static let regex_sh: Regex = Regex("sh")
+    private static let regex_th: Regex = Regex("th")
+    private static let regex_ph: Regex = Regex("ph")
+    private static let regex_pf: Regex = Regex("pf")
 
     private var pairs: Array<Any> = Array<Any>([
         (regex_ae, "a"),
@@ -29,7 +29,7 @@ public class LangAdvanced {
         (Regex("(?!^[aeo])h(?!^[aeo])"), "")
     ])
 
-    private var pairs1: ArrayList<Regex> = ArrayList<Regex>([
+    private static var pairs1: ArrayList<Regex> = ArrayList<Regex>([
         (regex_ae),
         (regex_oe),
         (regex_sh),
@@ -40,7 +40,7 @@ public class LangAdvanced {
         (Regex("(?!^[aeo])h(?!^[aeo])"))
     ])
 
-    private var pairs2: ArrayList<String> = ArrayList<String>([
+    private static var pairs2: ArrayList<String> = ArrayList<String>([
         ("a"),
         ("o"),
         ("s"),
@@ -51,23 +51,27 @@ public class LangAdvanced {
         ("")
     ])
 
-    public func encode(str1: String, _skip_postprocessing: Bool): String {
+    public static func encode(str1: String, _skip_postprocessing: Bool): ArrayList<String> {
         var res = str1
+        var result: ArrayList<String> = ArrayList<String>()
         if(!res.isEmpty()){
-            var arr = LangBalance().encode(str1)
+            var arr = LangBalance.encode(str1)
             res = String.join(arr.toArray(), delimiter: " ")
+            result = ArrayList<String>(res)
             if(res.size > 2){
                 res = Index.replace(res, pairs1, pairs2)
+                result = ArrayList<String>(res)
             }
             if(!_skip_postprocessing){
                 if(res.size > 1){
                     res = Index.collapse(res)
+                    result = ArrayList<String>(res)
                 }
                 if(!res.isEmpty()){
-                    res = res.split(" ", removeEmpty: true).toString()
+                    result = ArrayList<String>(res.split(" ", removeEmpty: true))
                 }
             }
         }
-        return res
+        return result
     }
 }
