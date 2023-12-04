@@ -8,7 +8,7 @@ from std import regex.*
 public class Index {
 
     public static let regex_whitespace: Regex = Regex("[CPSZp\\{\\}]+")
-    public static let regex_normalize: Regex = Regex("[\\u0300-\\u036f]")
+    public static let regex_normalize: Regex = Regex("[\u{0300}-\u{036f}]")
 
     private static func judgeValue(str: String, c: Bool): ArrayList<String> {
         var arr: ArrayList<String> = ArrayList<String>()
