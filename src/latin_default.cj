@@ -9,10 +9,10 @@ from std import regex.*
 
 public class LangDefault {
 
-    public let rtl: Bool = false
-    public var tokenize: String = ""
+    public static var rtl: Bool = false
+    public static var tokenize: String = ""
 
-    public func encode(str: String): ArrayList<String> {
+    public static func encode(str: String): ArrayList<String> {
         let res = Index.pipeline(
             ("" + str).toAsciiLower(),
             false,

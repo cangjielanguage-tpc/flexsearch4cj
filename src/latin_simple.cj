@@ -9,20 +9,20 @@ from std import regex.*
 from std import format.*
 
 public class LangSimple {
-    public let rtl: Bool = false
-    public var tokenize: String = ""
-    private let regex_a: Regex = Regex("[àáâãäå]")
-    private let regex_e: Regex = Regex("[èéêë]")
-    private let regex_i: Regex = Regex("[ìíîï]")
-    private let regex_o: Regex = Regex("[òóôõöő]")
-    private let regex_u: Regex = Regex("[ùúûüű]")
-    private let regex_y: Regex = Regex("[ýŷÿ]")
-    private let regex_n: Regex = Regex("ñ")
-    private let regex_c: Regex = Regex("[çc]")
-    private let regex_s: Regex = Regex("ß")
-    private let regex_and: Regex = Regex(" & ")
+    public static var rtl: Bool = false
+    public static var tokenize: String = ""
+    private static let regex_a: Regex = Regex("[àáâãäå]")
+    private static let regex_e: Regex = Regex("[èéêë]")
+    private static let regex_i: Regex = Regex("[ìíîï]")
+    private static let regex_o: Regex = Regex("[òóôõöő]")
+    private static let regex_u: Regex = Regex("[ùúûüű]")
+    private static let regex_y: Regex = Regex("[ýŷÿ]")
+    private static let regex_n: Regex = Regex("ñ")
+    private static let regex_c: Regex = Regex("[çc]")
+    private static let regex_s: Regex = Regex("ß")
+    private static let regex_and: Regex = Regex(" & ")
 
-    private var pairs: Array<Any> = Array<Any>(
+    private static var pairs: Array<Any> = Array<Any>(
         [
             (regex_a, "a"),
             (regex_e, "e"),
@@ -37,9 +37,8 @@ public class LangSimple {
         ]
     )
 
-    public func encode(str: String): ArrayList<String> {
+    public static func encode(str: String): ArrayList<String> {
         return  Index.pipeline(
-                // Index.normalize(str).toAsciiLower(),
                 str.toAsciiLower(),
                 false,
                 Index.regex_whitespace,

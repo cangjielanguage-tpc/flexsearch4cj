@@ -18,27 +18,29 @@ public class TestIntersect01 {
 
     @TestCase
     public func testIntersect01(): Unit {
-        let arr3 = ArrayList<ArrayList<ArrayList<Int64>>>()
-        let arr2 = ArrayList<ArrayList<Int64>>()
-        let arr = ArrayList<Int64>()
-        arr.append(112421)
-        arr.append(3332)
+        let arr3 = ArrayList<ArrayList<ArrayList<String>>>()
+        let arr2 = ArrayList<ArrayList<String>>()
+        let arr = ArrayList<String>()
+        arr.append("112421")
+        arr.append("3332")
         arr2.append(arr)
         arr3.append(arr2)
-        let res = Intersect.intersect(arr3, 10, 2, false)
-        @Assert(res.toArray(), [])
+        let res = Intersect.intersect(arr3, 10, 2, suggest:false)
+        @Assert(res.size, 0)
     }
 
     @TestCase
     public func testIntersectUnion01(): Unit {
-        let arr = ArrayList<Int64>()
-        let arr_1 = ArrayList<Int64>()
-        let arr2 = ArrayList<ArrayList<Int64>>()
-        arr.append(112421)
-        arr_1.append(123)
+        let arr = ArrayList<String>()
+        let arr_1 = ArrayList<String>()
+        let arr2 = ArrayList<ArrayList<String>>()
+        let arr3 = ArrayList<ArrayList<ArrayList<String>>>()
+        arr.append("112421")
+        arr_1.append("123")
         arr2.append(arr_1)
-        let res = Intersect.intersectUnion(arr, arr2)
-        @Assert(res.toArray(), [])
+        arr3.append(arr2)
+        let res = Intersect.intersectUnion(arr, arr3)
+        @Assert(res.size, 0)
     }
     
 }
