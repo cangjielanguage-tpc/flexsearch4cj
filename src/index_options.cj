@@ -230,7 +230,27 @@ public enum Preset {
     }
 }
 
+public class IndexOptionsForDocumentSearch <: IndexOptions {
+    var _worker: ?Bool = None
+    public mut prop worker: ?Bool {
+        get() {
+            _worker
+        }
+        set(v) {
+            this._worker = v
+        }
+    }
 
+    var _document: ?DocumentOptions = None
+    public mut prop document: ?DocumentOptions {
+        get() {
+            _document
+        }
+        set(v) {
+            this._document = v
+        }
+    }
+}
 
 public type IndexArraySearchResult = Array<IndexResultSet>
 public class IndexResultSet {
