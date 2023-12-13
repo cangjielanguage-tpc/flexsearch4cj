@@ -13,11 +13,10 @@ public class Intersect {
         for (x in 0..mandatory.size) {
             check[mandatory[x]] = 1
         }
-        var len: Int64
         for (y in 0..arrays.size) {
             var arr: ArrayList<ArrayList<String>> = arrays[y]
             for (z in 0..arr.size) {
-                var id: String = arr[y].toString()
+                var id: String = arr[z].toString()
                 if (check.contains(id)) {
                     if (!union.contains(id)) {
                         union.put(id, 1)

@@ -29,7 +29,7 @@ extend Content {
     }
     func putStoreData(content: JsonValue, keys: Array<String>, data: JsonObject): Unit {
         let k = keys[0]
-        if (content.asObject().containsKey(k)) {
+        if (content.asObject().containsKey(k.split("[")[0])) {
             // 假设 content 开头一定是 {} 开头，也就是 JsonObject 作为最外层
             // 这里说明 key 是 obj key
             if (!k.contains("[]")) {
@@ -83,17 +83,13 @@ extend Content {
      * 支持 key 或 key1:key2:key3 或 key1[]:key2 取嵌套value
      */
     func deepGetString(key: String): Array<String> {
-        let res = ArrayList<String>()
-        deepGet(this, key.split(":"), res, jv2str)
-        return res.toArray()
-    }
-    /**
-     * 支持 key 或 key1:key2:key3 或 key1[]:key2 取嵌套value
-     */
-    func deepGet(key: String): Array<JsonValue> {
-        let res = ArrayList<JsonValue>()
-        deepGet(this, key.split(":"), res, jv2jv)
-        return res.toArray()
+        if (!key.isEmpty()) {
+            let res = ArrayList<String>()
+            deepGet(this, key.split(":"), res, jv2str)
+            return res.toArray()
+        } else {
+            return Array<String>()
+        }
     }
     func deepGet<T>(value: JsonValue, keys: Array<String>, res: ArrayList<T>, trans: (JsonValue) -> T): Unit {
         let arr = keys[0].split("[")
@@ -128,26 +124,6 @@ extend Content {
         }
     }
 }
-func jv2jv(v: JsonValue): JsonValue {
-    v
-}
 func jv2str(v: JsonValue): String {
     v.asString().getValue()
-}
-
-extend JsonValue{
-    func find(key:String):JsonValue{
-        let obj:JsonValue = this.asObject().get(key) ?? JsonObject()
-        this.asObject().put(key,obj)
-        obj
-    }
-    func find(index:Int64):JsonValue{
-        this.asArray()[index]
-    }
-    func set(key:String, value:JsonValue):Unit{
-        this.asObject().put(key,value)
-    }
-    func append(value:JsonValue):Unit{
-        this.asArray().add(value)
-    }
 }
