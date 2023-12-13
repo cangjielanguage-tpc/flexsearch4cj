@@ -6,7 +6,6 @@ package flexSearch4cj
 public class SearchOptions <: IndexSearchOptions {
 
     var _pluck: ?ArrayList<String> = None
-
     public mut prop pluck: ?ArrayList<String> {
         get() {
             _pluck

@@ -68,9 +68,7 @@ public class TestIndex {
         sc1.append("dsa")
         var sc2 = ArrayList<ArrayList<String>>()
         sc2.append(sc1)
-        var sc3 = ArrayList<ArrayList<ArrayList<String>>>()
-        sc3.append(sc2)
-        let res = Intersect.intersectUnion(ArrayList<String>("dsa"),sc3)
-        @Assert(res.toString(), "[]")
+        let res = Intersect.intersectUnion(ArrayList<String>("dsa"),sc2)
+        @Assert(res.toString(), "[dsa]")
     }
 }

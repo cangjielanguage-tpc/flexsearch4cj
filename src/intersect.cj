@@ -6,7 +6,7 @@ package flexSearch4cj
 
 public class Intersect {
 
-    public static func intersectUnion(mandatory: ArrayList<String>, arrays: ArrayList<ArrayList<ArrayList<String>>>): ArrayList<String> {
+    public static func intersectUnion(mandatory: ArrayList<String>, arrays: ArrayList<ArrayList<String>>): ArrayList<String> {
         var check: HashMap<String, Int64> = HashMap<String, Int64>()
         var union: HashMap<String, Int64> = HashMap<String, Int64>()
         var result: ArrayList<String> = ArrayList<String>()
@@ -14,9 +14,9 @@ public class Intersect {
             check[mandatory[x]] = 1
         }
         for (y in 0..arrays.size) {
-            var arr: ArrayList<ArrayList<String>> = arrays[y]
+            var arr: ArrayList<String> = arrays[y]
             for (z in 0..arr.size) {
-                var id: String = arr[z].toString()
+                var id: String = arr[z]
                 if (check.contains(id)) {
                     if (!union.contains(id)) {
                         union.put(id, 1)

@@ -6,15 +6,6 @@ package flexSearch4cj
 from encoding import json.*
 
 public open class IndexOptions {
-    var _charset: CharsetName = CharsetName.Default
-    public mut prop charset: CharsetName {
-        get() {
-            _charset
-        }
-        set(v) {
-            this._charset = v
-        }
-    }
 
     var _cache: CacheClass = CacheClass(-1)
     public mut prop cache: CacheClass {
@@ -25,7 +16,6 @@ public open class IndexOptions {
             this._cache = v
         }
     }
-
 
     var _rtl: Bool = CharsetName.Default.tortl()
     public mut prop rtl: Bool {
@@ -146,36 +136,20 @@ public open class IndexOptions {
             this._boost = v
         }
     }
-
-    func clone(): IndexOptions {
-        let opt = IndexOptions()
-        opt.charset = charset
-        opt.fastupdate = fastupdate
-        opt.minlength = minlength
-        opt.optimize = optimize
-        opt.resolution = resolution
-        opt.tokenize = tokenize
-        opt.field = field
-        opt.contextDepth = contextDepth
-        opt.contextResolution = contextResolution
-        opt.contextBidirectional = contextBidirectional
-        opt
-    }
 }
 
-let memoryOption: IndexOptions = {
+let memoryOption: IndexOptionsForDocumentSearch = {
      =>
-    let opt = IndexOptions()
-    opt.charset = CharsetName.Extra
+    let opt = IndexOptionsForDocumentSearch()
     opt.resolution = 3
     opt.minlength = 4
     opt.fastupdate = false
     opt
 }()
 
-let performanceOption: IndexOptions = {
+let performanceOption: IndexOptionsForDocumentSearch = {
      =>
-    let opt = IndexOptions()
+    let opt = IndexOptionsForDocumentSearch()
     opt.resolution = 3
     opt.minlength = 3
     opt.optimize = false
@@ -184,18 +158,16 @@ let performanceOption: IndexOptions = {
     opt
 }()
 
-let matchOption: IndexOptions = {
+let matchOption: IndexOptionsForDocumentSearch = {
      =>
-    let opt = IndexOptions()
-    opt.charset = CharsetName.Extra
+    let opt = IndexOptionsForDocumentSearch()
     opt.tokenize = "reverse"
     opt
 }()
 
-let scoreOption: IndexOptions = {
+let scoreOption: IndexOptionsForDocumentSearch = {
      =>
-    let opt = IndexOptions()
-    opt.charset = CharsetName.Advanced
+    let opt = IndexOptionsForDocumentSearch()
     opt.resolution = 20
     opt.minlength = 3
     opt.contextDepth = 3
@@ -203,14 +175,24 @@ let scoreOption: IndexOptions = {
     opt
 }()
 
-let defaultOption: IndexOptions = {
-     => IndexOptions()
+let defaultOption: IndexOptionsForDocumentSearch = {
+     => IndexOptionsForDocumentSearch()
 }()
 
 public enum Preset {
     MEMORY | PERFORMANCE | MATCH | SCORE | DEFAULT
 
-    public func get(): IndexOptions {
+    public func getIndexOptions(): IndexOptions {
+        match (this) {
+            case MEMORY => (memoryOption.clone() as IndexOptions).getOrThrow()
+            case PERFORMANCE => (performanceOption.clone() as IndexOptions).getOrThrow()
+            case MATCH => (matchOption.clone() as IndexOptions).getOrThrow()
+            case SCORE => (scoreOption.clone() as IndexOptions).getOrThrow()
+            case DEFAULT => (defaultOption.clone() as IndexOptions).getOrThrow()
+        }
+    }
+
+    public func getDocumentOptions(): IndexOptionsForDocumentSearch {
         match (this) {
             case MEMORY => memoryOption.clone()
             case PERFORMANCE => performanceOption.clone()
@@ -241,6 +223,20 @@ public class IndexOptionsForDocumentSearch <: IndexOptions {
             this._document = v
         }
     }
+
+    func clone(): IndexOptionsForDocumentSearch {
+        let opt = IndexOptionsForDocumentSearch()
+        opt.fastupdate = fastupdate
+        opt.minlength = minlength
+        opt.optimize = optimize
+        opt.resolution = resolution
+        opt.tokenize = tokenize
+        opt.field = field
+        opt.contextDepth = contextDepth
+        opt.contextResolution = contextResolution
+        opt.contextBidirectional = contextBidirectional
+        opt
+    }
 }
 
 public type IndexArraySearchResult = Array<IndexResultSet>
@@ -261,7 +257,6 @@ public class IndexResultUnit {
         this.doc = doc
     }
 }
-
 
 public open class IndexSearchOptions {
 
@@ -308,3 +303,5 @@ public open class IndexSearchOptions {
 
 public type encodefunc = (String)->ArrayList<String>
 public type boostfunc = (ArrayList<String>, String, Int64) -> Int64
+
+

@@ -107,7 +107,7 @@ public class Document {
         var position = pos
         var k = key
         if (cont.isSome()) {
-            if (pos == (tree.size - 1)) {
+            if (position == (tree.size - 1)) {
                 if (cont.getOrThrow() is JsonArray) {
                     var jArray = cont.getOrThrow().asArray()
                     for (i in 0..jArray.size()) {
@@ -115,7 +115,7 @@ public class Document {
                     }
                     return
                 }
-                index.add(id, cont.getOrThrow(),  _append,  true)
+                index.add(id, cont.getOrThrow(), _append, true)
             } else {
                 if (cont.getOrThrow() is JsonArray) {
                     var jArray = cont.getOrThrow().asArray()
@@ -199,142 +199,138 @@ public class Document {
     }
 
     public func update(content: Content, id!: ?String = None): Document {
-        return this.remove(id).add(content, id: id)
+        if (id.isNone()) {
+            return this.add(content, id: id)
+        }
+        return this.remove(id.getOrThrow()).add(content, id: id)
     }
 
-    public func remove(idd: ?String): Document {
-        if (idd.isSome()) {
-            var id = idd.getOrThrow()
-            if (this.register.contains(id)) {
-                for (i in 0..this.field.size) {
-                    this.index[this.field[i]].remove(id, _skip_deletion: this.worker.isNone())
-                    if (this.fastupdate) {
-                        break
-                    }
+    public func remove(id: String): Document {
+        if (this.register.contains(id)) {
+            for (i in 0..this.field.size) {
+                this.index[this.field[i]].remove(id, _skip_deletion: this.worker.isNone())
+                if (this.fastupdate) {
+                    break
                 }
-                if (ConfigClass.SUPPORT_TAGS) {
-                    if (!this.fastupdate) {
-                        for ((k, v) in this.tagindex) {
-                            var pos: ?Int64 = v.toString().indexOf(id)
-                            if (pos.isSome() && pos.getOrThrow() != -1) {
-                                if (v.size > 1) {
-                                    v.remove(pos.getOrThrow())
-                                } else {
-                                    this.tagindex.remove(k)
-                                }
+            }
+            if (ConfigClass.SUPPORT_TAGS) {
+                if (!this.fastupdate) {
+                    for ((k, v) in this.tagindex) {
+                        var pos: ?Int64 = v.toString().indexOf(id)
+                        if (pos.isSome() && pos.getOrThrow() != -1) {
+                            if (v.size > 1) {
+                                v.remove(pos.getOrThrow())
+                            } else {
+                                this.tagindex.remove(k)
                             }
                         }
                     }
                 }
-                if (ConfigClass.SUPPORT_STORE) {
-                    this.store.getOrThrow().remove(id)
-                }
-
-                this.register.remove(id)
             }
+            if (ConfigClass.SUPPORT_STORE) {
+                this.store.getOrThrow().remove(id)
+            }
+            this.register.remove(id)
         }
         return this
     }
 
+    public func search(query!: String = "", options!: SearchOptions = SearchOptions()): ArrayList<ArrayList<String>> {
+        return search(HashMap<Int64, ArrayList<String>>(), query, options)
+    }
 
-    public func search(query: String, limit!: Int64 = 100, options!: SearchOptions, _resolve!: ?HashMap<Int64, ArrayList<String>> = None): ArrayList<String> {
-        var limits = limit
-        var result: ArrayList<String> = ArrayList<String>()
-        var result_field: ArrayList<String> = ArrayList<String>()
-        var pluck: ?ArrayList<String> = None
-        var enrich: ?Bool = None
-        var field: ?ArrayList<String> = None
-        var tag: ?Array<String> = None
-        var bool: ?Bool = None
-        var offset: Int64 = 0
+    private func search(_resolve: HashMap<Int64, ArrayList<String>>, query: String, options: SearchOptions): ArrayList<ArrayList<String>> {
+        var limit = options.limit
+        var pluck: ?ArrayList<String> = options.pluck
+        var enrich: Bool = options.enrich
+        var field: ?ArrayList<String> = options.field
+        var tag: ?Array<String> = options.tag
+        var bool: Bool = if (options.bool == "and") { true } else { false }
+        var offset: Int64 = options.offset
         var count: Int64 = 0
-        pluck = options.pluck
+        var result: ArrayList<ArrayList<String>> = ArrayList<ArrayList<String>>()
+        var result_field: ArrayList<String> = ArrayList<String>()
+        var result_empty: ArrayList<ArrayList<String>> = ArrayList<ArrayList<String>>()
         if (pluck.isSome()) {
-            field = pluck.getOrThrow()
-        } else if (options.index.isSome()) {
-            field = options.index.getOrThrow()
-        } else if (options.field.isSome()) {
-            field = options.field.getOrThrow()
-        }
-        if (ConfigClass.SUPPORT_TAGS && options.tag.isSome()) {
-            tag = options.tag.getOrThrow()
-        }
-        if (ConfigClass.SUPPORT_STORE && this.store.isSome()) {
-            enrich = true
-        }
-        if (options.bool == "and") {
-            bool = true
+            if (field.isNone()) {
+                field = options.pluck
+            }
         } else {
-            bool = false
-        }
-        if (tag.isSome()) {
-            if (query == "") {
-                var res = ""
-                for (i in 0..tag.getOrThrow().size) {
-                    res = getTag(tag.getOrThrow()[i], limits, offset, enrich)
-                    result.insert(result.size, res)
-                    count++
-                }
-
-                if (res != "") {
-                    if (count > 0) {
-                        return result
-                    } else {
-                        return ArrayList<String>()
-                    }
+            if (options.index.isSome()) {
+                if (field.isNone()) {
+                    field = options.index
                 }
             }
         }
-
+        if (ConfigClass.SUPPORT_STORE && this.store.isSome() && options.enrich == true) {
+            enrich = true
+        }
+        if (tag.isSome()) {
+            var tagValue = tag.getOrThrow()
+            if (query == "") {
+                var res = ""
+                for (i in 0..tagValue.size) {
+                    res = getTag(tagValue[i], limit, offset, enrich)
+                    if (!res.isEmpty()) {
+                        result.insert(result.size, ArrayList<String>(res))
+                        count++
+                    }
+                }
+                if (count > 0) {
+                    return result
+                } else {
+                    return result_empty
+                }
+            }
+        }
         if (field.isNone()) {
             field = this.field
         }
-
-        if (bool.isSome() && ((field.getOrThrow().size > 1 || (tag.isSome() && (tag.getOrThrow().size > 1))))) {
-            bool = true
+        if (bool == true) {
+            if (((field.getOrThrow().size > 1 || (tag.isSome() && (tag.getOrThrow().size > 1))))) {
+                bool = true
+            }
         }
-
         for (i in 0..field.getOrThrow().size) {
             var len: Int64
             var res = ArrayList<String>()
             var key: String = field.getOrThrow()[i]
-            if (_resolve.isSome()) {
-                res = _resolve.getOrThrow()[i]
+            if (!_resolve.isEmpty()) {
+                res = _resolve[i]
             } else {
-                res = this.index[key].search(querys:query, limits:limits, options:options)
+                res = this.index[key].search(querys: query, limits: limit, options: options)
             }
-
             len = res.size
             if (tag.isSome() && len > 0) {
-                var opt = ArrayList<ArrayList<String>>()
-                opt.append(res)
-                var arr: ArrayList<ArrayList<ArrayList<String>>> = ArrayList<ArrayList<ArrayList<String>>>()
+                var tagV = tag.getOrThrow()
+                var arrThree: ArrayList<ArrayList<ArrayList<String>>> = ArrayList<ArrayList<ArrayList<String>>>()
+                var arrTwo: ArrayList<ArrayList<String>> = ArrayList<ArrayList<String>>()
                 var count: Int64 = 0
-                if (bool.isSome()) {
-                    arr.insert(0, opt)
+                if (bool == true) {
+                    var opt = ArrayList<ArrayList<String>>()
+                    opt.append(res)
+                    arrThree.insert(0, opt)
                 }
-                for (y in 0..tag.getOrThrow().size) {
-                    var kk: String
-                    var rr: ?ArrayList<String>
-                    kk = tag.getOrThrow()[y]
-                    rr = this.tagindex.get(kk)
-                    len = rr.getOrThrow().size
+                for (y in 0..tagV.size) {
+                    var kk: String = tagV[y]
+                    var rr: ArrayList<String> = this.tagindex[kk]
+                    len = rr.size
                     if (len > 0) {
                         count++
-                        if (bool.isSome()) {
-                            arr.insert(arr.size, opt)
+                        if (bool == true) {
+                            var opt = ArrayList<ArrayList<String>>()
+                            opt.append(rr)
+                            arrThree.insert(arrThree.size, opt)
+                        } else {
+                            arrTwo.insert(arrTwo.size, rr)
                         }
                     }
                 }
                 if (count > 0) {
-                    if (bool.isSome()) {
-                        if (limits != 0 && offset != 0) {
-                            res = Intersect.intersect(arr, limits, offset)
-                        } else {
-                            res = Intersect.intersect(arr, 100, 0)
-                        }
+                    if (bool == true) {
+                        res = Intersect.intersect(arrThree, limit, offset)
                     } else {
-                        res = Intersect.intersectUnion(res, arr)
+                        res = Intersect.intersectUnion(res, arrTwo)
                     }
                     len = res.size
                 }
@@ -342,39 +338,44 @@ public class Document {
 
             if (len > 0) {
                 result_field.insert(count, key)
-                result.insert(count, res.toString())
+                result.insert(count, res)
                 count++
-            } else if (bool.isSome()) {
-                return ArrayList<String>()
+            } else if (bool == true) {
+                return result_empty
             }
         }
-
         if (count == 0) {
-            return ArrayList<String>()
+            return result_empty
         }
-        if (pluck.isSome() && (enrich.isNone() || this.store.isNone())) {
-            return ArrayList<String>(result[0])
+        if (pluck.isSome() && (enrich == false || this.store.isNone())) {
+            var opt: ArrayList<ArrayList<String>> = result_empty
+            opt.append(result[0])
+            return opt
         }
         for (w in 0..result_field.size) {
-            var rres: String = result[w]
+            var rres: ArrayList<String> = result[w]
             if (rres.size > 0) {
-                if (enrich.isSome()) {
-                    rres = applyEnrich(ArrayList<String>(rres)).toString()
+                if (enrich == true) {
+                    rres = applyEnrich(rres)
                 }
             }
             if (pluck.isSome()) {
-                return ArrayList<String>(rres)
+                var opt: ArrayList<ArrayList<String>> = result_empty
+                opt.append(rres)
+                return opt
             }
             var str = ##"{
                 "field": "## + result_field[w] + ##",
-                "result": "## + rres + ##"
+                "result": "## + rres.toString() + ##"
             }"##
-            result.insert(w, str)
+            var optArr = ArrayList<String>()
+            optArr.append(str)
+            result.set(w, optArr)
         }
         return result
     }
 
-    private func getTag(key: String, limit: Int64, offset: Int64, enrich: ?Bool): String {
+    private func getTag(key: String, limit: Int64, offset: Int64, enrich: Bool): String {
         var res: ?ArrayList<String> = this.tagindex.get(key)
         var len: Int64
         if (let Some(v) <- res) {
@@ -383,16 +384,16 @@ public class Document {
             len = 0
         }
         if (len > 0) {
+            var rres = res.getOrThrow()
             if (len > limit || offset > 0) {
-                res = res.getOrThrow()[offset..(offset + limit)]
+                rres = rres[offset..(offset + limit)]
             }
-            if (enrich.isSome()) {
-                res = applyEnrich(res.getOrThrow())
+            if (enrich == true) {
+                rres = applyEnrich(rres)
             }
-
             return ##"{
             "tag": "## + key + ##",
-            "result": "## + res.getOrThrow().toString() + ##"
+            "result": "## + rres.toString() + ##"
             }"##
         }
         return ""
