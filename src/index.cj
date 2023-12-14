@@ -67,7 +67,7 @@ public class Indexs <: IndexInterface{
         this.boost = options.boost
 
         if(this.optimize) {
-            this.map = Boxdata(resolution){i =>Boxdata("")}
+            this.map = Boxdata(resolution){_ =>Boxdata("")}
         }else {
             this.map = Boxdata()
         }

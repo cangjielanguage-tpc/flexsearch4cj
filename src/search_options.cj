@@ -46,8 +46,8 @@ public class SearchOptions <: IndexSearchOptions {
         }
     }
 
-    var _enrich: ?Bool = None
-    public mut prop enrich: ?Bool {
+    var _enrich: Bool = false
+    public mut prop enrich: Bool {
         get() {
             _enrich
         }
@@ -56,8 +56,8 @@ public class SearchOptions <: IndexSearchOptions {
         }
     }
 
-    var _bool: ?String = None
-    public mut prop bool: ?String {
+    var _bool: String = "or"
+    public mut prop bool: String {
         get() {
             _bool
         }

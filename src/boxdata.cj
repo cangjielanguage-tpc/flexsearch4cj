@@ -36,12 +36,6 @@ public class Boxdata <: ToString {
         this.isstr = true
     }
     /*
-     * 获取arr[range]
-     */
-    operator func [](range: Range<Int64>): ArrayList<Boxdata> {
-        arr[range]
-    }
-    /*
      * 移除arr[fromIndex..fromIndex+size]
      */
     func splice(fromIndex: Int64, size: Int64): ArrayList<Boxdata> {
@@ -64,22 +58,10 @@ public class Boxdata <: ToString {
         return arr[index]
     }
     /*
-     * 设置BoxArr[index]
-     */
-    operator func [](index: Int64, value!: Boxdata): Unit {
-        arr[index] = value
-    }
-    /*
      * 获取BoxMap.key
      */
     operator func [](key: String): Boxdata {
         return map[key]
-    }
-    /*
-     * 设置BoxMap.key
-     */
-    operator func [](key: String, value!: Boxdata): Unit {
-        map[key] = value
     }
     /*
      * 判断BoxMap.key
@@ -122,9 +104,6 @@ public class Boxdata <: ToString {
     func get(): String {
         return str
     }
-    func isMap(): Bool {
-        return ismap
-    }
     func isArr(): Bool {
         return isarr
     }
@@ -165,7 +144,6 @@ class ArrayListindex{
     static func indexOf(str: String, arrs: ArrayList<String>): Int64{
         for (i in 0..arrs.size) {
             if(str == arrs[i]) {
-                println(i)
                 return i
             }
         }

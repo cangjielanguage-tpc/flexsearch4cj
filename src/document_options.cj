@@ -17,8 +17,8 @@ public class DocumentOptions {
     }
 
     // content中作为tag的字段
-    var _tag: ?String = None
-    public mut prop tag: ?String {
+    var _tag: String = "tag[]"
+    public mut prop tag: String {
         get() {
             _tag
         }
@@ -55,7 +55,7 @@ public class DocumentOptions {
             _field
         }
         set(v) {
-            this.field = v
+            this._field = v
         }
     }
 }

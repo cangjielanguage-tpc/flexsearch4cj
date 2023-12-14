@@ -11,10 +11,10 @@ public class Document {
     private var register: HashMap<String, ArrayList<ArrayList<String>>>
     private var fastupdate: Bool = false
     private var key: String = ""
-    private var tag: ?String = None
+    private var tag: String = ""
     private var tagindex: HashMap<String, ArrayList<String>> = HashMap<String, ArrayList<String>>()
     private var storetree: ?HashMap<Int64, ArrayList<String>> = None
-    private var store: ?HashMap<String, JsonValue> = None
+    private var store: ?HashMap<String, ArrayList<JsonValue>> = None
     private var cache: ?CacheClass = None
     private var worker: ?Bool = None
     private var async: ?Bool = None
@@ -34,7 +34,7 @@ public class Document {
             var opt: ?Array<String> = document.store
             if (opt.isSome() && opt != []) {
                 this.storetree = HashMap<Int64, ArrayList<String>>()
-                this.store = HashMap<String, JsonValue>()
+                this.store = HashMap<String, ArrayList<JsonValue>>()
             }
         }
 
@@ -64,13 +64,18 @@ public class Document {
         var index: HashMap<String, Indexs> = HashMap<String, Indexs>()
         var field: Array<String>
         if (document.field.isSome()) {
-            field = document.field.getOrThrow()
-        } else if (document.index.isSome()) {
-            field = document.index.getOrThrow()
+            if (document.index.isSome()) {
+                field = document.index.getOrThrow()
+            } else {
+                field = document.field.getOrThrow()
+            }
         } else {
-            field = Array<String>()
+            if (document.index.isSome()) {
+                field = document.index.getOrThrow()
+            } else {
+                field = Array<String>()
+            }
         }
-
         for (i in 0..field.size) {
             var key = field[i]
             index.put(key, Indexs(options, _register: this.register))
@@ -83,7 +88,6 @@ public class Document {
             this.tree.insert(i, realKey)
             this.field.insert(i, key)
         }
-
         if (ConfigClass.SUPPORT_STORE && this.storetree.isSome()) {
             var store: Array<String> = document.store.getOrThrow()
             for (i in 0..store.size) {
@@ -104,7 +108,7 @@ public class Document {
         var k = key
         if (cont.isSome()) {
             if (pos == (tree.size - 1)) {
-                if (cont.getOrThrow().kind() is JsonArray) {
+                if (cont.getOrThrow() is JsonArray) {
                     var jArray = cont.getOrThrow().asArray()
                     for (i in 0..jArray.size()) {
                         index.add(id, jArray[i])
@@ -113,7 +117,7 @@ public class Document {
                 }
                 index.add(id, cont.getOrThrow(), _append: _append, _skip_update: true)
             } else {
-                if (cont.getOrThrow().kind() is JsonArray) {
+                if (cont.getOrThrow() is JsonArray) {
                     var jArray = cont.getOrThrow().asArray()
                     for (i in 0..jArray.size()) {
                         addIndex(jArray, tree, pos, index, id, i.toString(), _append)
@@ -127,24 +131,33 @@ public class Document {
         }
     }
 
-    public func add(content: ?Content, id!: ?String = content.getOrThrow().asObject()[this.key].asString().getValue(), _append!: ?Bool = None): Document {
-        if (content.isSome() && (id.isSome() || id.getOrThrow() == "")) {
-            var cont = content.getOrThrow()
-            var idd = id.getOrThrow()
-            if (_append.isNone() && this.register.contains(idd)) {
-                return this.update(cont, idd)
+    public func add(content: Content, id!: ?String = None): Document {
+        return add(content, id, false)
+    }
+
+    private func add(content: Content, id: ?String, _append: Bool): Document {
+        var idx: ?String = id
+        if (idx.isNone()) {
+            if (let Some(v) <- content.asObject().get(this.key)) {
+                idx = v.asString().getValue()
+            }
+        }
+        if (idx.isSome() && idx.getOrThrow().size > 0) {
+            var idd = idx.getOrThrow()
+            if (this.register.contains(idd)) {
+                return this.update(content, idd)
             }
             for (i in 0..this.field.size) {
                 var field: String = this.field[i]
                 var tree: String = this.tree[i]
                 var treeArr = ArrayList<String>(tree)
-                addIndex(cont, treeArr, 0, this.index[field], idd, treeArr[0], _append)
+                addIndex(content, treeArr, 0, this.index[field], idd, treeArr[0], _append)
             }
-            if (ConfigClass.SUPPORT_TAGS && this.tag.isSome()) {
-                var tagArray: Array<String> = cont.deepGetString(this.tag.getOrThrow())
+            if (ConfigClass.SUPPORT_TAGS) {
+                var tagArray: Array<String> = content.deepGetString(this.tag)
                 var dupes: HashMap<String, Int64> = HashMap<String, Int64>()
                 for (i in 0..tagArray.size) {
-                    var tagindexMapValue = ArrayList<String>()
+                    var tagindexMapValue: ArrayList<String>
                     var tagKey: String = tagArray[i]
                     if (!dupes.contains(tagKey)) {
                         dupes[tagKey] = 1
@@ -152,9 +165,10 @@ public class Document {
                             case Some(v) =>
                                 tagindexMapValue = v
                             case None =>
-                                this.tagindex[tagKey] = ArrayList<String>([])
+                                this.tagindex[tagKey] = ArrayList<String>(idd)
+                                tagindexMapValue = ArrayList<String>(idd)
                         }
-                        if (_append.isNone() || (!tagindexMapValue.contains(idd))) {
+                        if (!tagindexMapValue.contains(idd)) {
                             tagindexMapValue.append(idd)
                             if (this.fastupdate) {
                                 var tmp = this.register.get(idd)
@@ -168,22 +182,24 @@ public class Document {
                     }
                 }
             }
-            if (ConfigClass.SUPPORT_STORE && this.store.isSome() && (_append.isNone() || !this.store.getOrThrow().contains(idd))) {
+            if (ConfigClass.SUPPORT_STORE && this.store.isSome() && !this.store.getOrThrow().contains(idd)) {
+                var optJv: ArrayList<JsonValue> = ArrayList<JsonValue>()
                 for (i in 0..this.storetree.getOrThrow().size) {
-                    var tree: ArrayList<String> = this.storetree.getOrThrow()[i]
-                    this.store.getOrThrow().put(i.toString(), cont.getStoreData(cont, tree))
+                    var tree = this.storetree.getOrThrow()[i]
+                    optJv.append(content.getStoreData(content, tree))
                 }
+                this.store.getOrThrow().put(idd, optJv)
             }
         }
         return this
     }
     
-    public func append(content: ?Content, id: String): Document {
-        return this.add(content, id: id, _append: true)
+    public func append(content: Content, id: String): Document {
+        return this.add(content, id: id)
     }
 
-    public func update(content: ?Content, id: String): Document {
-        return this.remove(id).add(content, id: id, _append: true)
+    public func update(content: Content, id: String): Document {
+        return this.remove(id).add(content, id: id)
     }
 
     public func remove(id: String): Document {
@@ -195,7 +211,7 @@ public class Document {
                 }
             }
 
-            if (ConfigClass.SUPPORT_TAGS && this.tag.isSome()) {
+            if (ConfigClass.SUPPORT_TAGS) {
                 if (!this.fastupdate) {
                     for ((k, v) in this.tagindex) {
                         var pos: ?Int64 = v.toString().indexOf(id)
@@ -241,10 +257,10 @@ public class Document {
         if (ConfigClass.SUPPORT_TAGS && options.tag.isSome()) {
             tag = options.tag.getOrThrow()
         }
-        if (ConfigClass.SUPPORT_STORE && this.store.isSome() && options.enrich.isSome()) {
+        if (ConfigClass.SUPPORT_STORE && this.store.isSome()) {
             enrich = true
         }
-        if (options.bool.isSome() && options.bool.getOrThrow() == "and") {
+        if (options.bool == "and") {
             bool = true
         } else {
             bool = false
@@ -396,11 +412,11 @@ public class Document {
         return this.register.contains(id)
     }
 
-    protected func get(id: String): JsonValue {
+    protected func get(id: String): ArrayList<JsonValue> {
         return this.store.getOrThrow()[id]
     }
 
-    protected func set(id: String, data: JsonValue): Document {
+    protected func set(id: String, data: ArrayList<JsonValue>): Document {
         this.store.getOrThrow().put(id, data)
         return this
     }
