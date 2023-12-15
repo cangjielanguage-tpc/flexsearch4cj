@@ -21,13 +21,13 @@ public class TestPreset01 {
     public func testApplyPreset01(): Unit {
         let res = Preset.MEMORY
         var sc = res.get()
-        @Assert(sc.rtl,None)
+        @Assert(sc.rtl,false)
     }
     
     @TestCase
     public func testApplyPreset02(): Unit {
         let res = Preset.PERFORMANCE
         var sc = res.get()
-        @Assert(sc.optimize,Some(false))
+        @Assert(sc.optimize,false)
     }
 }

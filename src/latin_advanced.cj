@@ -18,16 +18,6 @@ public class LangAdvanced {
     private static let regex_ph: Regex = Regex("ph")
     private static let regex_pf: Regex = Regex("pf")
 
-    private var pairs: Array<Any> = Array<Any>([
-        (regex_ae, "a"),
-        (regex_oe, "o"),
-        (regex_sh, "s"),
-        (regex_th, "t"),
-        (regex_ph, "f"),
-        (regex_pf, "f"),
-        (Regex("(?![aeo])h(?![aeo])"), ""),
-        (Regex("(?!^[aeo])h(?!^[aeo])"), "")
-    ])
 
     private static var pairs1: ArrayList<Regex> = ArrayList<Regex>([
         (regex_ae),

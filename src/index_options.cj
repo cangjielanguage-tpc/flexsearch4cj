@@ -6,8 +6,8 @@ package flexSearch4cj
 from encoding import json.*
 
 public open class IndexOptions {
-    var _charset: ?CharsetName = None
-    public mut prop charset: ?CharsetName {
+    var _charset: CharsetName = CharsetName.Default
+    public mut prop charset: CharsetName {
         get() {
             _charset
         }
@@ -16,8 +16,8 @@ public open class IndexOptions {
         }
     }
 
-    var _cache: ?CacheClass = None
-    public mut prop cache: ?CacheClass {
+    var _cache: CacheClass = CacheClass(-1)
+    public mut prop cache: CacheClass {
         get() {
             _cache
         }
@@ -26,18 +26,9 @@ public open class IndexOptions {
         }
     }
 
-    var _lang: ?String = None
-    public mut prop lang: ?String {
-        get() {
-            _lang
-        }
-        set(v) {
-            this._lang = v
-        }
-    }
 
-    var _rtl: ?Bool = None
-    public mut prop rtl: ?Bool {
+    var _rtl: Bool = CharsetName.Default.tortl()
+    public mut prop rtl: Bool {
         get() {
             _rtl
         }
@@ -46,8 +37,8 @@ public open class IndexOptions {
         }
     }
 
-    var _encode: ?encodefunc = None
-    public mut prop encode: ?encodefunc {
+    var _encode: encodefunc = LangDefault.encode
+    public mut prop encode: encodefunc {
         get() {
             _encode
         }
@@ -56,8 +47,8 @@ public open class IndexOptions {
         }
     }
 
-    var _fastupdate: ?Bool = None
-    public mut prop fastupdate: ?Bool {
+    var _fastupdate: Bool = true
+    public mut prop fastupdate: Bool {
         get() {
             _fastupdate
         }
@@ -66,8 +57,8 @@ public open class IndexOptions {
         }
     }
 
-    var _minlength: ?Int64 = None
-    public mut prop minlength: ?Int64 {
+    var _minlength: Int64 = 1
+    public mut prop minlength: Int64 {
         get() {
             _minlength
         }
@@ -76,8 +67,8 @@ public open class IndexOptions {
         }
     }
 
-    var _optimize: ?Bool = None
-    public mut prop optimize: ?Bool {
+    var _optimize: Bool = true
+    public mut prop optimize: Bool {
         get() {
             _optimize
         }
@@ -86,8 +77,8 @@ public open class IndexOptions {
         }
     }
 
-    var _resolution: ?Int64 = None
-    public mut prop resolution: ?Int64 {
+    var _resolution: Int64 = 9
+    public mut prop resolution: Int64 {
         get() {
             _resolution
         }
@@ -96,8 +87,8 @@ public open class IndexOptions {
         }
     }
 
-    var _tokenize: ?String = None
-    public mut prop tokenize: ?String {
+    var _tokenize: String = "strict"
+    public mut prop tokenize: String {
         get() {
             _tokenize
         }
@@ -116,8 +107,8 @@ public open class IndexOptions {
         }
     }
 
-    var _contextDepth: ?Int64 = None
-    public mut prop contextDepth: ?Int64 {
+    var _contextDepth: Int64 = 1
+    public mut prop contextDepth: Int64 {
         get() {
             _contextDepth
         }
@@ -126,8 +117,8 @@ public open class IndexOptions {
         }
     }
 
-    var _contextResolution: ?Int64 = None
-    public mut prop contextResolution: ?Int64 {
+    var _contextResolution: Int64 = 1
+    public mut prop contextResolution: Int64 {
         get() {
             _contextResolution
         }
@@ -136,8 +127,8 @@ public open class IndexOptions {
         }
     }
 
-    var _contextBidirectional: ?Bool = None
-    public mut prop contextBidirectional: ?Bool {
+    var _contextBidirectional: Bool = true
+    public mut prop contextBidirectional: Bool {
         get() {
             _contextBidirectional
         }
@@ -274,17 +265,8 @@ public class IndexResultUnit {
 
 public open class IndexSearchOptions {
 
-    var _query: ?String = None
-    public mut prop query: ?String {
-        get() {
-            _query
-        }
-        set(v) {
-            this._query = v
-        }
-    }
-    var _limit: ?Int64 = None
-    public mut prop limit: ?Int64 {
+    var _limit: Int64 = 100
+    public mut prop limit: Int64 {
         get() {
             _limit
         }
@@ -293,8 +275,8 @@ public open class IndexSearchOptions {
         }
     }
 
-    var _offset: ?Int64 = None
-    public mut prop offset: ?Int64 {
+    var _offset: Int64 = 0
+    public mut prop offset: Int64 {
         get() {
             _offset
         }
@@ -303,8 +285,8 @@ public open class IndexSearchOptions {
         }
     }
 
-    var _suggest: ?Bool = None
-    public mut prop suggest: ?Bool {
+    var _suggest: Bool = false
+    public mut prop suggest: Bool {
         get() {
             _suggest
         }
@@ -313,8 +295,8 @@ public open class IndexSearchOptions {
         }
     }
 
-    var _context: ?Bool = None
-    public mut prop context: ?Bool {
+    var _context: Bool = false
+    public mut prop context: Bool {
         get() {
             _context
         }

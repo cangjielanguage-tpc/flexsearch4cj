@@ -16,8 +16,12 @@ public class LangExtra {
 
     public static func encode(str1: String): ArrayList<String> {
         var str = str1
+        var buffer = StringBuilder()
         if (!str.isEmpty()) {
-            str = LangAdvanced.encode(str, true).toString()
+            for (i in LangAdvanced.encode(str, true)) {
+                buffer.append(i)
+            }
+            str = buffer.toString()
             if (str.size > 1) {
                 str = regex_vowel.matcher(str).replaceAll("")
             }
@@ -25,7 +29,7 @@ public class LangExtra {
                 str = Index.collapse(str)
             }
             if (!str.isEmpty()) {
-                str = str.split(" ", removeEmpty: true).toString()
+                return ArrayList<String>(str.split(" ", removeEmpty: true))
             }
         }
         return ArrayList<String>(str)

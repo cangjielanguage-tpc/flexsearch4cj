@@ -1,0 +1,97 @@
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from flexSearch4cj import flexSearch4cj.*
+from std import unittest.*
+from std import collection.*
+from encoding import json.*
+from std import unittest.testmacro.*
+
+main(): Int64 {
+    let testIndexs01 = TestIndexs() 
+    testIndexs01.testIndexOptions01()
+    testIndexs01.testIndexOptions02()
+    testIndexs01.testIndexOptions03()
+    testIndexs01.testIndexOptions04()
+    testIndexs01.testIndexOptions05()
+    testIndexs01.testIndexOptions06()
+    testIndexs01.testIndexOptions07()
+    testIndexs01.testIndexOptions08()
+    return 0
+}
+@Test
+public class TestIndexs {
+    @TestCase
+    public func testIndexOptions01(): Unit {
+        var Searchs = IndexOptions()
+        var cha1 = CacheClass(100)
+        cha1.set("dsad","564654")
+        Searchs.cache=cha1
+        @Assert(Searchs.cache.get("dsad"), "564654")
+    }
+
+    @TestCase
+    public func testIndexOptions02(): Unit {
+        var Searchs = IndexOptions()
+        Searchs.tokenize="cha1666"
+        @Assert(Searchs.tokenize, "cha1666")
+    }
+
+    @TestCase
+    public func testIndexOptions03(): Unit {
+        var Searchs = IndexOptions()
+        Searchs.rtl=true
+        @Assert(Searchs.rtl, true)
+    }
+
+    @TestCase
+    public func testIndexOptions04(): Unit {
+        var Searchs = IndexOptions()
+        Searchs.encode=encodes
+        var sc = Searchs.encode("dasd").size
+        @Assert(sc, 1)
+    }
+
+    @TestCase
+    public func testIndexOptions05(): Unit {
+        var Searchs = IndexOptions()
+        Searchs.boost=boosts
+        var sc = Searchs.boost.getOrThrow()(ArrayList<String>(),"dasd",100)
+        @Assert(sc, 100)
+    }
+
+    @TestCase
+    public func testIndexOptions06(): Unit {
+        var sc1 = Preset.MATCH.get()
+        @Assert(sc1.tokenize, "reverse")
+    }
+
+    @TestCase
+    public func testIndexOptions07(): Unit {
+       var sc1 = Preset.SCORE.get()
+        @Assert(sc1.minlength, 3)
+    }
+    @TestCase
+    public func testIndexOptions08(): Unit {
+        var sc1 = Preset.DEFAULT.get()
+        @Assert(sc1.minlength, 1)
+    }
+
+    @TestCase
+    public func testIndexOptions09(): Unit {
+       var sc1 = Preset.MEMORY.get()
+        @Assert(sc1.resolution, 3)
+    }
+    @TestCase
+    public func testIndexOptions10(): Unit {
+        var sc1 = Preset.PERFORMANCE.get()
+        @Assert(sc1.contextDepth, 2)
+    }
+}
+public func encodes(str1: String): ArrayList<String> {
+    return ArrayList<String>("asda")
+}
+
+public func boosts(str1: ArrayList<String>, str2: String, sc: Int64): Int64 {
+    return sc
+}
