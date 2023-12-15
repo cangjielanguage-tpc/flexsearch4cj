@@ -145,7 +145,7 @@ public class Document {
         if (idx.isSome() && idx.getOrThrow().size > 0) {
             var idd = idx.getOrThrow()
             if (this.register.contains(idd)) {
-                return this.update(content, idd)
+                return this.update(content, id: idd)
             }
             for (i in 0..this.field.size) {
                 var field: String = this.field[i]
@@ -157,26 +157,26 @@ public class Document {
                 var tagArray: Array<String> = content.deepGetString(this.tag)
                 var dupes: HashMap<String, Int64> = HashMap<String, Int64>()
                 for (i in 0..tagArray.size) {
-                    var tagindexMapValue: ArrayList<String>
                     var tagKey: String = tagArray[i]
                     if (!dupes.contains(tagKey)) {
+                        var arr: ArrayList<String>
                         dupes[tagKey] = 1
                         match (this.tagindex.get(tagKey)) {
                             case Some(v) =>
-                                tagindexMapValue = v
+                                arr = v
                             case None =>
-                                this.tagindex[tagKey] = ArrayList<String>(idd)
-                                tagindexMapValue = ArrayList<String>(idd)
+                                this.tagindex[tagKey] = ArrayList<String>()
+                                arr = this.tagindex[tagKey]
                         }
-                        if (!tagindexMapValue.contains(idd)) {
-                            tagindexMapValue.append(idd)
+                        if (_append == false && !arr.contains(idd)) {
+                            arr.append(idd)
                             if (this.fastupdate) {
                                 var tmp = this.register.get(idd)
-                                if (tmp.isSome()) {
-                                    this.register.put(idd, tmp.getOrThrow())
-                                } else {
-                                    this.register.put(idd, ArrayList<ArrayList<String>>([]))
+                                if (tmp.isNone()) {
+                                    this.register[idd] = ArrayList<ArrayList<String>>()
+                                    tmp = this.register[idd]
                                 }
+                                tmp.getOrThrow().append(arr)
                             }
                         }
                     }
@@ -194,42 +194,44 @@ public class Document {
         return this
     }
     
-    public func append(content: Content, id: String): Document {
+    public func append(content: Content, id!: ?String = None): Document {
         return this.add(content, id: id)
     }
 
-    public func update(content: Content, id: String): Document {
+    public func update(content: Content, id!: ?String = None): Document {
         return this.remove(id).add(content, id: id)
     }
 
-    public func remove(id: String): Document {
-        if (this.register.contains(id)) {
-            for (i in 0..this.field.size) {
-                this.index[this.field[i]].remove(id, _skip_deletion: this.worker.isNone())
-                if (this.fastupdate) {
-                    break
+    public func remove(idd: ?String): Document {
+        if (idd.isSome()) {
+            var id = idd.getOrThrow()
+            if (this.register.contains(id)) {
+                for (i in 0..this.field.size) {
+                    this.index[this.field[i]].remove(id, _skip_deletion: this.worker.isNone())
+                    if (this.fastupdate) {
+                        break
+                    }
                 }
-            }
-
-            if (ConfigClass.SUPPORT_TAGS) {
-                if (!this.fastupdate) {
-                    for ((k, v) in this.tagindex) {
-                        var pos: ?Int64 = v.toString().indexOf(id)
-                        if (pos.isSome() && pos.getOrThrow() != -1) {
-                            if (v.size > 1) {
-                                v.remove(pos.getOrThrow())
-                            } else {
-                                this.tagindex.remove(k)
+                if (ConfigClass.SUPPORT_TAGS) {
+                    if (!this.fastupdate) {
+                        for ((k, v) in this.tagindex) {
+                            var pos: ?Int64 = v.toString().indexOf(id)
+                            if (pos.isSome() && pos.getOrThrow() != -1) {
+                                if (v.size > 1) {
+                                    v.remove(pos.getOrThrow())
+                                } else {
+                                    this.tagindex.remove(k)
+                                }
                             }
                         }
                     }
                 }
-            }
-            if (ConfigClass.SUPPORT_STORE) {
-                this.store.getOrThrow().remove(id)
-            }
+                if (ConfigClass.SUPPORT_STORE) {
+                    this.store.getOrThrow().remove(id)
+                }
 
-            this.register.remove(id)
+                this.register.remove(id)
+            }
         }
         return this
     }
