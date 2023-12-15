@@ -115,7 +115,7 @@ public class Document {
                     }
                     return
                 }
-                index.add(id, cont.getOrThrow(), _append: _append, _skip_update: true)
+                index.add(id, cont.getOrThrow(),  _append,  true)
             } else {
                 if (cont.getOrThrow() is JsonArray) {
                     var jArray = cont.getOrThrow().asArray()
@@ -301,7 +301,7 @@ public class Document {
             if (_resolve.isSome()) {
                 res = _resolve.getOrThrow()[i]
             } else {
-                res = this.index[key].search(query, limits, options)
+                res = this.index[key].search(querys:query, limits:limits, options:options)
             }
 
             len = res.size

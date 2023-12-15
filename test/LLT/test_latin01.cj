@@ -72,7 +72,7 @@ public class TestLatin01 {
     @TestCase
     public func testExtra(): Unit {
         let res = LangExtra.encode("adj,@`1n4,132!~~fjlkasnf华为仓颉 1 ")
-        @Assert(res.toString(), "[[[atk, 1m4, 132, fklksmf, 1, ]]]")
+        @Assert(res.toString(), "[atk, 1m4, 132, fklksmf, 1]")
     }
 
     @TestCase
@@ -102,7 +102,7 @@ public class TestLatin01 {
     @TestCase
     public func testExtra02(): Unit {
         let res = LangExtra.encode("~!@#$%^&*()_+{}|:[]';/.,")
-        @Assert(res.toString(), "[[[, ]]]")
+        @Assert(res.toString(), "[]")
     }
 
     @TestCase
@@ -132,7 +132,7 @@ public class TestLatin01 {
     @TestCase
     public func testExtra03(): Unit {
         let res = LangExtra.encode("華爲倉頡666 ~")
-        @Assert(res.toString(), "[[[, 6, ]]]")
+        @Assert(res.toString(), "[6]")
     }
 
     @TestCase
@@ -162,7 +162,7 @@ public class TestLatin01 {
     @TestCase
     public func testExtra04(): Unit {
         let res = LangExtra.encode("a123")
-        @Assert(res.toString(), "[[[a123]]]")
+        @Assert(res.toString(), "[a123]")
     }
 
     @TestCase
@@ -192,7 +192,7 @@ public class TestLatin01 {
     @TestCase
     public func testExtra05(): Unit {
         let res = LangExtra.encode("tarzan二等兵精忠报国")
-        @Assert(res.toString(), "[[[trsm, ]]]")
+        @Assert(res.toString(), "[trsm]")
     }
 
     @TestCase
@@ -222,7 +222,7 @@ public class TestLatin01 {
     @TestCase
     public func testExtra06(): Unit {
         let res = LangExtra.encode("scout二等兵盗圣盗走fmvp")
-        @Assert(res.toString(), "[[[skt, fmf, ]]]")
+        @Assert(res.toString(), "[skt, fmf]")
     }
 
     @TestCase

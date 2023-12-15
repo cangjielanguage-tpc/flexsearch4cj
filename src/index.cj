@@ -21,97 +21,56 @@ public class Indexs <: IndexInterface{
 
     public init(option: ?IndexOptions,_register!: HashMap<String, ArrayList<ArrayList<String>>> = HashMap<String, ArrayList<ArrayList<String>>>()) {
         var options :IndexOptions=option??IndexOptions()
-        var charset: ?CharsetName = options.charset
         var tmp: String
         var resolutions: Int64
 
         var optimize: Bool
-
-        match (options.encode) {
-            case Some(v) => 
-                this.encode= v
-            case None => 
-                if (charset.isSome()) {
-                    this.encode= charset.getOrThrow().charset()
-                }
-                this.encode= CharsetName.Default.charset()
-        }
+    
+        this.encode= options.encode
+    
         this.register=_register
-        match (options.resolution) {
-            case Some(v) => 
-                resolutions = v
-            case None => 
-                resolutions=9
-        }
+        resolutions=options.resolution
         this.resolution = resolutions
-        if (charset.isSome()) {
-            tmp= charset.getOrThrow().totokenize()
-        } else if(options.tokenize.isSome()) {
-            tmp = options.tokenize.getOrThrow()
-        } else {
-            tmp = "strict"
-        }
+        tmp=options.tokenize
         this.tokenize = tmp
-        this.depth = (tmp == "strict") && options.contextDepth.isSome()
-        this.bidirectional = Common.parseOption(options.contextBidirectional, true)
-        this.optimize = Common.parseOption(options.optimize, true)
+        this.depth = (tmp == "strict") && options.contextDepth > 0
+        this.bidirectional = options.contextBidirectional
+        this.optimize = options.optimize
         optimize = this.optimize
-        this.fastupdate = Common.parseOption(options.fastupdate, true)
-        match (options.minlength) {
-            case Some(v) => 
-                this.minlength = v
-            case None => 
-                this.minlength=1
-        }
+        this.fastupdate = options.fastupdate
+        this.minlength = options.minlength
 
         this.boost = options.boost
-
         if(this.optimize) {
             this.map = Boxdata(resolution){_ =>Boxdata("")}
         }else {
             this.map = Boxdata()
         }
-        match (options.contextResolution) {
-            case Some(v) => 
-                resolution = v
-                this.resolution_ctx = v
-            case None => 
-                resolution = 1
-                this.resolution_ctx=1
-        }
+        resolution=options.contextResolution
+        this.resolution_ctx = options.contextResolution
+
         if(this.optimize) {
             this.ctx = Boxdata(resolution){_ =>Boxdata("")}
         }else {
             this.ctx = Boxdata()
         }
-        if (charset.isSome()) {
-            this.rtl= charset.getOrThrow().tortl()
-        } else {
-            if (options.rtl.isSome()) {
-                this.rtl = options.rtl.getOrThrow()
-            }
-        }
+        this.rtl=options.rtl
         if(ConfigClass.SUPPORT_CACHE){
-
-            match (options.cache) {
-            case Some(v) => 
-                this.cache= v
-            case None => 
-                this.cache= CacheClass(tmp.size)
-            }
+            this.cache =options.cache
         }
     } 
 
     public func append(id: String, content: Content): Indexs {
 
-        return this.add(id, content, _append:true, _skip_update:false)
+        return this.add(id, content, true, false)
     }
-
-    public func add(id: String, content: Content, _append!: Option<Bool>=None, _skip_update!:  Option<Bool>=None): Indexs {
-        
+    public func add(id: String, content: Content): Indexs {
+        return this.add(id, content,false,false)
+    }
+    protected func add(id: String, content: Content, _append: ?Bool, _skip_update: ?Bool): Indexs {
         if(!(content.kind() is JsonNull) && !(id.isEmpty())){
-            if(_skip_update.isNone() && !_append.isNone() && this.register.contains(id)){
-
+            if(!_skip_update.getOrThrow() && !_append.getOrThrow() && this.register.contains(id)){
+                
                 return this.update(id, content)
             }
 
@@ -240,7 +199,7 @@ public class Indexs <: IndexInterface{
                     }
                 }
                 if(!this.fastupdate){
-                    this.register.put(id, ArrayList<ArrayList<String>>())
+                    this.register.put(id, ArrayList<ArrayList<String>>(ArrayList<String>("")))
                 }
             }
         }
@@ -277,7 +236,7 @@ public class Indexs <: IndexInterface{
     }
 
 
-    private func push_index(dupese: HashMap<String, HashMap<String,Int64>>, value: String, scores: Int64, id: String, append!: Option<Bool>= None, keyword!: Option<String> = None) { 
+    private func push_index(dupese: HashMap<String, HashMap<String,Int64>>, value: String, scores: Int64, id: String, append!: ?Bool= false, keyword!: Option<String> = None) { 
         var keywords = keyword ?? ""
         var dupes = dupese
         var arrs: Boxdata
@@ -315,7 +274,7 @@ public class Indexs <: IndexInterface{
             if(!this.optimize){
                 arr = arr.getOrDefault(scores){=>Boxdata("")}
             }
-            if(append.isNone() || (!arr.contains(id))){
+            if(!append.getOrThrow() || (!arr.contains(id))){
                 arr.append(Boxdata(id))
                 if(this.fastupdate){
                     if(!this.register.contains(id)) {
@@ -328,29 +287,19 @@ public class Indexs <: IndexInterface{
         }
     }
 
-    public func search(querys: String, limits: Int64, options: Option<IndexSearchOptions>): ArrayList<String> {
+    public func search(querys!: String = "", limits!: Int64 = 100,options!: IndexSearchOptions = IndexSearchOptions()): ArrayList<String> {
         var result = ArrayList<ArrayList<ArrayList<String>>>()
         var length: Int64 = 0
         var limit: Int64 =limits
-        var context: Bool = false
-        var suggest: Bool = false
-        var offset: Int64 = 0
+        var context: Bool 
+        var suggest: Bool 
+        var offset: Int64
+        var option = options
+        limit = option.limit
+        offset = option.offset
+        context = option.context
+        suggest =  ConfigClass.SUPPORT_SUGGESTION && option.suggest
 
-        if(options.isSome()){
-            var option = options.getOrThrow()
-            limit = option.limit ?? 0
-            if (option.offset.isSome()) {
-                offset = option.offset.getOrThrow()
-            }else {
-                offset =  0
-            }
-            context = option.context ?? false
-            if (option.suggest.isSome()) {
-                suggest =  ConfigClass.SUPPORT_SUGGESTION && option.suggest.getOrThrow()
-            }else {
-                suggest =  ConfigClass.SUPPORT_SUGGESTION && false
-            }
-        }
         var query =ArrayList<String>(querys)
         if(!querys.isEmpty()){
             query = this.encode(querys)
@@ -624,23 +573,23 @@ public class Indexs <: IndexInterface{
         return this
     }
 
-    private func remove_index(map: Boxdata, id: String,res: Int64,optimize: Bool, resolution!: Option<Int64> = None): Int64 {
+    private func remove_index(maps: Boxdata, id: String,res: Int64,optimize: Bool, resolution!: Option<Int64> = None): Int64 {
         var resolutions = 0
         var count = 0
+        var map = maps 
         if(map.isArr()){
             if(resolution.isNone()){
-                resolutions = min(map.arr.size, res)
+                resolutions = min(map.size, res)
 
                 var arr: Boxdata
                 for(x in 0..resolutions) {
-                    arr = map.arr[x]
-                    if(!arr.get().isEmpty()){
-
+                    arr = map[x]
+                    if(arr.size > 0){
                         count = remove_index(arr, id, res, optimize, resolution: resolution)
 
-                        if(!optimize && !count < 0){
+                        if(!optimize && count == 0){
 
-                            map.arr.remove(x)
+                            map.remove(x)
                         }
                     }
                 }
@@ -654,7 +603,7 @@ public class Indexs <: IndexInterface{
 
                 // fast path, when length is 1 or lower then the whole field gets deleted
 
-                    if(map.arr.size > 1){
+                    if(map.size > 1){
 
                         map.splice(pos, 1)
                         count++
@@ -664,14 +613,16 @@ public class Indexs <: IndexInterface{
                 }
             }
         } else {
-                for(key in map.map.keys()){
+                let scc: HashMapIterator<String, Boxdata> = HashMapIterator(map.map)
+                for((key,_) in scc){
 
-                count = remove_index(map[key], id, res, optimize, resolution: resolution)
-                if(count < 0){
+                    count = remove_index(map[key], id, res, optimize, resolution: resolution)
+                    if(count == 0){
 
-                    map.map.remove(key)
+                        scc.remove()
+                    }
                 }
-            }
+
         }
         return count
     }

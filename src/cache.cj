@@ -21,7 +21,7 @@ public class CacheClass {
         let caches = indexs.cache.getOrThrow().get(query)
         var cache = ArrayList<String>()
         if(!caches.isEmpty()) {
-                cache = indexs.search(query, limit, options)
+                cache = indexs.search(querys:query, limits:limit, options:options)
                 indexs.cache.getOrThrow().set(query, caches)
         }
         return cache
@@ -39,16 +39,14 @@ public class CacheClass {
 
                 queuelength++
             }
-
-            for(i in 0..(queuelength - 1)){
-
-                this.queue[queuelength-1-i] = this.queue[queuelength-1-i - 1]
-            }
             for(i in 0..(queuelength - 1)){
                 this.queue[queuelength-1-i] = this.queue[queuelength-1-i - 1]
             }
-
-            this.queue[0] = key
+            if (this.queue.size >0 ) {
+                this.queue[0] = key
+            }else {
+                this.queue.append(key)
+            }
         }
         this.cache[key] = value
     }

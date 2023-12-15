@@ -129,6 +129,19 @@ public class Boxdata <: ToString {
         }
     }
 
+    public func remove(str: String): Unit {
+        if (ismap) {
+            map.remove(str)
+        }
+    }
+
+
+    public func remove(str: Int64): Unit {
+        if (ismap) {
+            arr.remove(str)
+        }
+    }
+
     public func getsize(): Int64 {
         if (ismap) {
             return map.size
