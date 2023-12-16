@@ -16,8 +16,6 @@ public class Document {
     private var storetree: ?HashMap<Int64, ArrayList<String>> = None
     private var store: ?HashMap<String, ArrayList<JsonValue>> = None
     private var cache: ?CacheClass = None
-    private var worker: ?Bool = None
-    private var async: ?Bool = None
     private var index: HashMap<String, Indexs> = HashMap<String, Indexs>()
 
     public init(options: IndexOptionsForDocumentSearch) {
@@ -47,14 +45,6 @@ public class Document {
             if (opt.isSome()) {
                 this.cache = opt
             }
-        }
-
-        if (ConfigClass.SUPPORT_WORKER) {
-            this.worker = options.worker
-        }
-
-        if (ConfigClass.SUPPORT_ASYNC) {
-            this.async = false
         }
 
         this.index = parseDescriptor(options, document)
@@ -208,7 +198,7 @@ public class Document {
     public func remove(id: String): Document {
         if (this.register.contains(id)) {
             for (i in 0..this.field.size) {
-                this.index[this.field[i]].remove(id, _skip_deletion: this.worker.isNone())
+                this.index[this.field[i]].remove(id)
                 if (this.fastupdate) {
                     break
                 }
@@ -364,10 +354,7 @@ public class Document {
                 opt.append(rres)
                 return opt
             }
-            var str = ##"{
-                "field": "## + result_field[w] + ##",
-                "result": "## + rres.toString() + ##"
-            }"##
+            var str = ##"{"field":""##+ result_field[w] + ##"","result": "## + rres.toString() + ##"}"##
             var optArr = ArrayList<String>()
             optArr.append(str)
             result.set(w, optArr)
@@ -391,10 +378,7 @@ public class Document {
             if (enrich == true) {
                 rres = applyEnrich(rres)
             }
-            return ##"{
-            "tag": "## + key + ##",
-            "result": "## + rres.toString() + ##"
-            }"##
+            return ##"{"tag": ""## + key + ##"","result": "## + rres.toString() + ##"}"##
         }
         return ""
     }
@@ -403,10 +387,7 @@ public class Document {
         var arr = res
         for (x in 0..arr.size) {
             var id = res[x]
-            arr[x] = ##"{
-                "id":"## + id.toString() + ##"
-                "doc": "## + this.store.getOrThrow()[id.toString()].toString() + ##"
-            }"##
+            arr[x] = ##"{"id":""## + id.toString() + ##"" "doc": "## + this.store.getOrThrow()[id.toString()].toString() + ##"}"##
         }
         return arr
     }
@@ -423,4 +404,26 @@ public class Document {
         this.store.getOrThrow().put(id, data)
         return this
     }
+
+    public func addASync(content: Content, callback: CallbackFunc, id!: ?String = None): Unit {
+        spawn { callback(this.add(content, id: id)) }
+    }
+
+    public func appendASync(content: Content, callback: CallbackFunc, id!: ?String = None): Unit {
+        spawn { callback(this.append(content, id: id)) }
+    }
+
+    public func updateASync(content: Content, callback: CallbackFunc, id!: ?String = None): Unit {
+        spawn { callback(this.update(content, id: id)) }
+    }
+
+    public func removeASync(id: String, callback: CallbackFunc): Unit {
+        spawn { callback(this.remove(id)) }
+    }
+
+    public func searchASync(callback: CallbackSearchFunc, query!: String = "", options!: SearchOptions = SearchOptions()): Unit {
+        spawn { callback(this.search(query: query, options: options)) }
+    }
 }
+public type CallbackFunc = (Document) -> Unit
+public type CallbackSearchFunc = (ArrayList<ArrayList<String>>) -> Unit
