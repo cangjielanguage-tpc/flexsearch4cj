@@ -62,29 +62,29 @@ public class TestIndexs {
 
     @TestCase
     public func testIndexOptions06(): Unit {
-        var sc1 = Preset.MATCH.get()
+        var sc1 = Preset.MATCH.getIndexOptions()
         @Assert(sc1.tokenize, "reverse")
     }
 
     @TestCase
     public func testIndexOptions07(): Unit {
-       var sc1 = Preset.SCORE.get()
+       var sc1 = Preset.SCORE.getIndexOptions()
         @Assert(sc1.minlength, 3)
     }
     @TestCase
     public func testIndexOptions08(): Unit {
-        var sc1 = Preset.DEFAULT.get()
+        var sc1 = Preset.DEFAULT.getIndexOptions()
         @Assert(sc1.minlength, 1)
     }
 
     @TestCase
     public func testIndexOptions09(): Unit {
-       var sc1 = Preset.MEMORY.get()
+       var sc1 = Preset.MEMORY.getIndexOptions()
         @Assert(sc1.resolution, 3)
     }
     @TestCase
     public func testIndexOptions10(): Unit {
-        var sc1 = Preset.PERFORMANCE.get()
+        var sc1 = Preset.PERFORMANCE.getIndexOptions()
         @Assert(sc1.contextDepth, 2)
     }
 }

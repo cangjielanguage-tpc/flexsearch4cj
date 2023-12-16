@@ -41,7 +41,7 @@ public class Index {
 
     private static func judgeSplitString(str: String, result: ArrayList<String>, split: String): ArrayList<String> {
         if (split == "") {
-            let words: Array<String> = str.split(str)
+            let words: Array<String> = str.split(split)
             var wordsArr: ArrayList<String> = ArrayList<String>(words)
             if (IndexInterface.filter.isSome()) {
                 return filter(wordsArr, IndexInterface.filter.getOrThrow())

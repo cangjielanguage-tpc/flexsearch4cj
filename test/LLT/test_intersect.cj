@@ -34,12 +34,10 @@ public class TestIntersect01 {
         let arr = ArrayList<String>()
         let arr_1 = ArrayList<String>()
         let arr2 = ArrayList<ArrayList<String>>()
-        let arr3 = ArrayList<ArrayList<ArrayList<String>>>()
         arr.append("112421")
         arr_1.append("123")
         arr2.append(arr_1)
-        arr3.append(arr2)
-        let res = Intersect.intersectUnion(arr, arr3)
+        let res = Intersect.intersectUnion(arr, arr2)
         @Assert(res.size, 0)
     }
     

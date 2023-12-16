@@ -20,14 +20,14 @@ public class TestPreset01 {
     @TestCase
     public func testApplyPreset01(): Unit {
         let res = Preset.MEMORY
-        var sc = res.get()
+        var sc = res.getIndexOptions()
         @Assert(sc.rtl,false)
     }
     
     @TestCase
     public func testApplyPreset02(): Unit {
         let res = Preset.PERFORMANCE
-        var sc = res.get()
+        var sc = res.getIndexOptions()
         @Assert(sc.optimize,false)
     }
 }
