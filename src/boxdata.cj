@@ -6,7 +6,7 @@ package flexSearch4cj
 
 
 let EMPTY_STR = ""
-public class Boxdata <: ToString {
+public class Boxdata  {
     public var map: HashMap<String, Boxdata> =  HashMap<String, Boxdata>()
     public var arr: ArrayList<Boxdata> = ArrayList<Boxdata>()
     public var str: String = EMPTY_STR
@@ -107,15 +107,6 @@ public class Boxdata <: ToString {
     func isArr(): Bool {
         return isarr
     }
-    public func toString(): String {
-        if (ismap) {
-            return map.toString()
-        }
-        if (isarr) {
-            return arr.toString()
-        }
-        return str
-    }
 
     public prop size: Int64 {
         get() {
@@ -129,12 +120,6 @@ public class Boxdata <: ToString {
         }
     }
 
-    public func remove(str: String): Unit {
-        if (ismap) {
-            map.remove(str)
-        }
-    }
-
 
     public func remove(str: Int64): Unit {
         if (ismap) {
@@ -142,15 +127,6 @@ public class Boxdata <: ToString {
         }
     }
 
-    public func getsize(): Int64 {
-        if (ismap) {
-            return map.size
-        }
-        if (isarr) {
-            return arr.size
-        }
-        return 0
-    }
 }
 class ArrayListindex{
 

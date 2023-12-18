@@ -20,7 +20,7 @@ FlexSearch 是一个快速、零依赖的全文搜索库。 在原始搜索速�
 
 - 🚀 支持多种语系编码场景
 - 🚀 支持配置多种初始化选项
-- 🚀 支持 Index 索引、WorkerIndex 索引、Document 多字段索引搜索
+- 🚀 支持 Index 索引、Document 多字段索引搜索
 
 ### 源码目录
 
@@ -557,6 +557,210 @@ public func getDocData():Array<JsonObject>{
 执行结果如下：
 ```shell
 [ PASSED ] CASE: testDocumentSearch01
+```
+
+#### Index 搜索索引
+
+##### Index add 添加数据功能示例
+
+```cangjie
+from flexSearch4cj import flexSearch4cj.*
+from std import unittest.*
+from std import unittest.testmacro.*
+from std import collection.*
+from encoding import json.*
+
+main() {
+    var doc = IndexTestAddReadme()
+    doc.testIndexAdd01()
+    return 0
+}
+
+@Test
+public class IndexTestAddReadme {
+    @TestCase
+    public func testIndexAdd01(): Unit {
+        var flag = 0
+        var Indexs11 = IndexOptions()
+        Indexs11.fastupdate = false
+        let res = Indexs(Indexs11)
+        try {
+          res.add("1",JsonString("a aa aaa"))
+        } catch(e: Exception) {
+          flag = 1
+        }
+        println(res.contain("1"))
+        @Assert(flag, 0)
+    }
+}
+
+```
+
+执行结果如下：
+```shell
+true
+```
+
+##### Index append 追加数据功能示例
+
+```cangjie
+from flexSearch4cj import flexSearch4cj.*
+from std import unittest.*
+from std import unittest.testmacro.*
+from std import collection.*
+from encoding import json.*
+
+main() {
+    var doc = IndexTestappendReadme()
+    doc.testIndexappend01()
+    return 0
+}
+
+@Test
+public class IndexTestappendReadme {
+    @TestCase
+    public func testIndexappend01(): Unit {
+        var flag = 0
+        var Indexs11 = IndexOptions()
+        Indexs11.fastupdate = false
+        let res = Indexs(Indexs11)
+        try {
+          res.append("外卖",JsonString("外卖小房地产哥7万元小城买房"))
+        } catch(e: Exception) {
+          flag = 1
+        }
+        println(res.contain("外卖"))
+        @Assert(flag, 0)
+    }
+}
+
+```
+
+执行结果如下：
+```shell
+true
+```
+
+##### Index update 更新数据功能示例
+
+```cangjie
+from flexSearch4cj import flexSearch4cj.*
+from std import unittest.*
+from std import unittest.testmacro.*
+from std import collection.*
+from encoding import json.*
+
+main() {
+    var doc = IndexTestupdateReadme()
+    doc.testIndexupdate01()
+    return 0
+}
+
+@Test
+public class IndexTestupdateReadme {
+    @TestCase
+    public func testIndexupdate01(): Unit {
+        var flag = 0
+        var Indexs11 = IndexOptions()
+        Indexs11.fastupdate = false
+        let res = Indexs(Indexs11)
+        res.append("1",JsonString("a aa"))
+        try {
+          res.update("1",JsonString("udpateIndex"))
+        } catch(e: Exception) {
+          flag = 1
+        }
+        println(res.contain("1"))
+        @Assert(flag, 0)
+    }
+}
+```
+
+执行结果如下：
+```shell
+true
+```
+
+##### Index remove 删除数据功能示例
+
+```cangjie
+from flexSearch4cj import flexSearch4cj.*
+from std import unittest.*
+from std import unittest.testmacro.*
+from std import collection.*
+from encoding import json.*
+
+main() {
+    var doc = IndexTestremoveReadme()
+    doc.testIndexremove01()
+    return 0
+}
+
+@Test
+public class IndexTestremoveReadme {
+    @TestCase
+    public func testIndexremove01(): Unit {
+        var flag = 0
+        var Indexs11 = IndexOptions()
+        Indexs11.fastupdate = false
+        let res = Indexs(Indexs11)
+        res.add("1",JsonString("a aa aaa"))
+        try {
+          res.remove("1")
+        } catch(e: Exception) {
+          flag = 1
+        }
+        println(res.contain("1"))
+        @Assert(flag, 0)
+    }
+}
+
+```
+
+执行结果如下：
+```shell
+false
+```
+
+##### Index search 搜索数据功能示例
+
+```cangjie
+from flexSearch4cj import flexSearch4cj.*
+from std import unittest.*
+from std import unittest.testmacro.*
+from std import collection.*
+from encoding import json.*
+
+main() {
+    var doc = IndexTestsearchReadme()
+    doc.testIndexsearch01()
+    return 0
+}
+
+@Test
+public class IndexTestsearchReadme {
+    @TestCase
+    public func testIndexsearch01(): Unit {
+        var flag = 0
+        var Indexs11 = IndexOptions()
+        Indexs11.fastupdate = false
+        let res = Indexs(Indexs11)
+        res.append("外卖",JsonString("外卖小房地产哥7万元小城买房"))
+        try {
+            res.search(querys:"外卖")
+        } catch(e: Exception) {
+            flag = 1
+        }
+        println(res.contain("外卖"))
+        @Assert(flag, 0)
+    }
+}
+
+```
+
+执行结果如下：
+```shell
+true
 ```
 
 ## 开源协议

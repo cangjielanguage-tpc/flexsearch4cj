@@ -19,8 +19,7 @@ public class Indexs <: IndexInterface{
     private var rtl: Bool = false
 
 
-    public init(option: ?IndexOptions,_register!: HashMap<String, ArrayList<ArrayList<String>>> = HashMap<String, ArrayList<ArrayList<String>>>()) {
-        var options :IndexOptions=option??IndexOptions()
+    public init(options: IndexOptions,_register!: HashMap<String, ArrayList<ArrayList<String>>> = HashMap<String, ArrayList<ArrayList<String>>>()) {
         var tmp: String
         var resolutions: Int64
 
@@ -96,9 +95,7 @@ public class Indexs <: IndexInterface{
                         var token = ""
                         for (_ in 0..1) {
                             if(this.tokenize == "full") {
-                               if(term_length > 3){
-
-                                
+                                if(term_length > 3){
                                     for(x in 0..term_length) {
                                         var y = term_length
                                         while (y > x) {
@@ -628,6 +625,43 @@ public class Indexs <: IndexInterface{
         return count
     }
 
+    public func addAsync(id: String, content: Content, callback:callbackfunc): Unit {
+        spawn {
+            callback(this.add(id,content))
+        }
+    }
 
+    public func appendAsync(id: String, content: Content, callback:callbackfunc): Unit {
+        spawn {
+            callback(this.append(id,content))
+        }
+    }
+
+    public func containAsync(id: String, callback:callbackcontainfunc): Unit {
+        spawn {
+            callback(this.contain(id))
+        }
+    }
+
+    public func updateAsync(id: String, content: Content, callback:callbackfunc): Unit {
+        spawn {
+            callback(this.update(id,content))
+        }
+    }
+
+    public func removeAsync(callback:callbackfunc, id: String, _skip_deletion!: Option<Bool> = None): Unit {
+        spawn {
+            callback(this.remove(id,_skip_deletion:_skip_deletion))
+        }
+    }
+
+    public func searchAsync(callback:callbacksearchfunc, querys!: String = "", limits!: Int64 = 100,options!: IndexSearchOptions = IndexSearchOptions()): Unit {
+        spawn {
+            callback(this.search(querys:querys,limits:limits,options:options))
+        }
+    }
 
 }
+public type callbackfunc = (Indexs)->Unit
+public type callbackcontainfunc = (Bool)->Unit
+public type callbacksearchfunc = (ArrayList<String>)->Unit

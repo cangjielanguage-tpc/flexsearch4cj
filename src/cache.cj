@@ -22,7 +22,7 @@ public class CacheClass {
         var cache = ArrayList<String>()
         if(!caches.isEmpty()) {
                 cache = indexs.search(querys:query, limits:limit, options:options)
-                indexs.cache.getOrThrow().set(query, caches)
+                indexs.cache.getOrThrow().set(query, cache.toString())
         }
         return cache
     }
@@ -30,17 +30,16 @@ public class CacheClass {
     public func set(key: String,value: String) {
         if(!this.cache.contains(key)){
             var queuelength = this.queue.size
-
             if(queuelength == this.limit){
-
                 this.cache.remove(this.queue[queuelength - 1])
             }
             else{
-
                 queuelength++
             }
-            for(i in 0..(queuelength - 1)){
-                this.queue[queuelength-1-i] = this.queue[queuelength-1-i - 1]
+            var x = queuelength - 1
+            while (x > 0) {
+                this.queue.append(this.queue[x - 1])
+                x--
             }
             if (this.queue.size >0 ) {
                 this.queue[0] = key
@@ -52,13 +51,10 @@ public class CacheClass {
     }
 
     public func get(key: String): String {
-
-        var cache1 = this.cache[key]
-
-        if((this.limit > 0) && cache1.isEmpty()){
-            var pos = 1    
+        var cache1 = this.cache.get(key) ?? ""
+        if((this.limit > 0) && !cache1.isEmpty()){
+            var pos = ArrayListindex.indexOf(key,this.queue)  
             if(pos> 0){
-
                 var tmp = this.queue[pos - 1]
                 this.queue[pos - 1] = this.queue[pos]
                 this.queue[pos] = tmp
@@ -69,24 +65,10 @@ public class CacheClass {
     }
 
     public func del(id: String) {
-        var i = 0
-        while (i<this.queue.size) {
-            
-        
-            var key = this.queue[i]
-            var item = this.cache[key]
-
-            if(item.indexOf(id).getOrThrow() != -1){
-
-                i--
-                if(i < 0) {
-                    this.queue.remove(0)
-                } else {
-                    this.queue.remove(i)
-                }  
-                this.cache.remove(key)
-            }
-            i++
+        let sc = ArrayListindex.indexOf(id,this.queue)
+        if (sc >= 0) {
+            this.queue.remove(sc)
+            this.cache.remove(id)
         }
     }
 
