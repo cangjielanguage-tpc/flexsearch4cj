@@ -3,11 +3,11 @@ from std import regex.*
 from std import math.*
 public class Indexs <: IndexInterface{
 
-    public var register: HashMap<String, ArrayList<ArrayList<String>>>
+    public var register: Boxdata
     private var encode: encodefunc
     private var resolution: Int64
     private var tokenize: String
-    private var depth: Bool
+    private var depth: Int64
     private var bidirectional: Bool
     public var optimize: Bool = false
     public var fastupdate: Bool = false
@@ -19,7 +19,7 @@ public class Indexs <: IndexInterface{
     private var rtl: Bool = false
 
 
-    public init(options: IndexOptions,_register!: HashMap<String, ArrayList<ArrayList<String>>> = HashMap<String, ArrayList<ArrayList<String>>>()) {
+    public init(options: IndexOptions,_register!: Boxdata = Boxdata()) {
         var tmp: String
         var resolutions: Int64
 
@@ -32,7 +32,11 @@ public class Indexs <: IndexInterface{
         this.resolution = resolutions
         tmp=options.tokenize
         this.tokenize = tmp
-        this.depth = (tmp == "strict") && options.contextDepth > 0
+        if(tmp == "strict") {
+            this.depth = options.contextDepth
+        }else {
+            this.depth = 0
+        }
         this.bidirectional = options.contextBidirectional
         this.optimize = options.optimize
         optimize = this.optimize
@@ -59,21 +63,21 @@ public class Indexs <: IndexInterface{
         }
     } 
 
-    public func append(id: String, content: Content): Indexs {
+    public func append(id: String, content: String): Indexs {
 
         return this.add(id, content, true, false)
     }
-    public func add(id: String, content: Content): Indexs {
+    public func add(id: String, content: String): Indexs {
         return this.add(id, content,false,false)
     }
-    protected func add(id: String, content: Content, _append: ?Bool, _skip_update: ?Bool): Indexs {
-        if(!(content.kind() is JsonNull) && !(id.isEmpty())){
+    protected func add(id: String, content: String, _append: ?Bool, _skip_update: ?Bool): Indexs {
+        if(!(content.isEmpty()) && !(id.isEmpty())){
             if(!_skip_update.getOrThrow() && !_append.getOrThrow() && this.register.contains(id)){
                 
                 return this.update(id, content)
             }
 
-            var contents = this.encode(content.asString().getValue())
+            var contents = this.encode(content)
             var length = contents.size
             if(length > 0){
                 var dupes_ctx =HashMap<String, HashMap<String,Int64>>()
@@ -90,7 +94,7 @@ public class Indexs <: IndexInterface{
                     }
                     var term_length = term.toRuneArray().size
 
-                    if(!term.isEmpty() && (term_length >= this.minlength) && (depth || !dupes.contains(term))){
+                    if(!term.isEmpty() && (term_length >= this.minlength) && (depth!=0 || !dupes.contains(term))){
                         var score = get_score(resolution, length, i)
                         var token = ""
                         for (_ in 0..1) {
@@ -116,7 +120,7 @@ public class Indexs <: IndexInterface{
                                 if(term_length > 2){
                                     var x = term_length - 1
                                     while (x > 0) {
-                                        token = String(Char(term[x])) + token
+                                        token = String(term.toRuneArray()[x]) + token
 
                                         if(token.size >= this.minlength){
 
@@ -134,7 +138,7 @@ public class Indexs <: IndexInterface{
                                 if(term_length > 1){
 
                                     for(x in 0..term_length){ 
-                                        token += String(Char(term[x]))
+                                        token += String(term.toRuneArray()[x])
 
                                         if(token.size >= this.minlength){
 
@@ -148,22 +152,15 @@ public class Indexs <: IndexInterface{
                            
                                 if(this.boost.isSome()){
 
-                                    score = min((score / this.boost.getOrThrow()(contents, term, i)) | 0, resolution - 1)
+                                    score = min(Int64(Float64(score) / this.boost.getOrThrow()(contents, term, i)), resolution - 1)
                                 }
-
                                 this.push_index(dupes, term, score, id,append: _append)
-                                if(depth){ 
+                                if(depth != 0){ 
                                     if((length > 1) && (i < (length - 1))){
                                         var dupes_inner = HashMap<String, Int64>()
                                         var resolution = this.resolution_ctx
                                         var keyword = term
-                                        var size= 0
-                                        if(depth){
-                                            size = min(1 + 1, length - i)
-                                        }else {
-                                            size = min(0 + 1, length - i)
-                                        }
-     
+                                        var size = min(depth + 1, length - i)
                                         dupes_inner[keyword] = 1
                                         for(x in 0..size) {
                                             if (this.rtl) {
@@ -196,11 +193,10 @@ public class Indexs <: IndexInterface{
                     }
                 }
                 if(!this.fastupdate){
-                    this.register.put(id, ArrayList<ArrayList<String>>(ArrayList<String>("")))
+                    this.register.map.put(id, Boxdata())
                 }
             }
         }
-        
         return this
     }
 
@@ -275,11 +271,8 @@ public class Indexs <: IndexInterface{
             if(!append.getOrThrow() || (!arr.contains(id))){
                 arr.append(Boxdata(id))
                 if(this.fastupdate){
-                    if(!this.register.contains(id)) {
-                        this.register.put(id, ArrayList<ArrayList<String>>())
-                    }
-                    var tmp =  this.register[id]
-                    tmp.append(ArrayList<String>(id))
+                    var tmp =  this.register.getOrDefault(id){=>Boxdata("")}
+                    tmp.append(arr)
                 }
             }
         }
@@ -337,11 +330,11 @@ public class Indexs <: IndexInterface{
         if (limit == 0) {
             limit = 100
         }
-        var depth = this.depth && (length > 1) && context != false
+        var depthls = this.depth!=0 && (length > 1) && context != false
         var index = 0
         var keyword: ?String = None
 
-        if(depth){
+        if(depthls){
 
             keyword = query[0]
             index = 1
@@ -364,7 +357,7 @@ public class Indexs <: IndexInterface{
         while (index < length) {
             
             term = query[index]
-            if(depth){
+            if(depthls){
                 arr = this.add_result(result, suggest, limit, offset, length == 2, term, keyword:keyword)
       
                 if(!suggest  || result.size >0){
@@ -384,8 +377,8 @@ public class Indexs <: IndexInterface{
                 var length_1 = result.size
 
                 if(length_1 <= 0){ 
-                    if(depth){
-                        depth = false
+                    if(depthls){
+                        depthls = false
                         index = -1
 
                         continue
@@ -538,29 +531,28 @@ public class Indexs <: IndexInterface{
         return this.register.contains(id)
     }
 
-    public func update(id: String, content: Content): Indexs{
+    public func update(id: String, content: String): Indexs{
        return this.remove(id).add(id, content)
     }
 
     public func remove(id: String, _skip_deletion!: Option<Bool> = None): Indexs{
-        var refs = this.register.get(id) ??  ArrayList<ArrayList<String>>()
-        var tmp: ArrayList<String> = ArrayList<String>()
-        if(!refs.isEmpty()){
+        var refs = this.register.getOrDefault(id){=>Boxdata("")}
+        if(!refs.toString().isEmpty()){
             if(this.fastupdate){
-                for(i in refs) {
-                    tmp = i
-                    var sqwe = ArrayListindex.indexOf(id,tmp)
-                    tmp = ArrayListindex.splice(tmp, sqwe, 1)
+                if (refs.isArr()) {
+                    for(i in 0..refs.arr.size){
+                        var tmp = refs.arr[i]
+                        tmp.splice(tmp.indexOf(id), 1)
+                    }
                 }
-                
-            }else{
+            } else{
                 remove_index(this.map, id, this.resolution, this.optimize)
-
-                if(this.depth){
-
+                if(this.depth != 0){
                     remove_index(this.ctx, id, this.resolution_ctx, this.optimize)
                 }
             }
+            
+            
             if (!(_skip_deletion.isSome() && _skip_deletion.getOrThrow())) {
                 this.register.remove(id)
             }
@@ -625,40 +617,55 @@ public class Indexs <: IndexInterface{
         return count
     }
 
-    public func addAsync(id: String, content: Content, callback:callbackfunc): Unit {
-        spawn {
-            callback(this.add(id,content))
+    public func addAsync(id: String, content: String, callback!: ?callbackfunc = None): Future<Unit> {
+        let fut: Future<Unit> = spawn {
+            if (callback.isSome()) {
+                callback.getOrThrow()(this.add(id,content))
+            }else {
+                this.add(id,content)
+            }
         }
+        return fut
     }
 
-    public func appendAsync(id: String, content: Content, callback:callbackfunc): Unit {
-        spawn {
-            callback(this.append(id,content))
+    public func appendAsync(id: String, content: String, callback!: ?callbackfunc = None): Future<Unit> {
+        let fut: Future<Unit> = spawn {
+            if (callback.isSome()) {
+                callback.getOrThrow()(this.append(id,content))
+            }else {
+                this.append(id,content)
+            }
         }
+        return fut
     }
 
-    public func containAsync(id: String, callback:callbackcontainfunc): Unit {
-        spawn {
-            callback(this.contain(id))
+    public func updateAsync(id: String, content: String, callback!: ?callbackfunc = None): Future<Unit> {
+        let fut: Future<Unit> = spawn {
+            if (callback.isSome()) {
+                callback.getOrThrow()(this.update(id,content))
+            }else {
+                this.update(id,content)
+            }
         }
+        return fut
     }
 
-    public func updateAsync(id: String, content: Content, callback:callbackfunc): Unit {
-        spawn {
-            callback(this.update(id,content))
+    public func removeAsync(id: String,callback!: ?callbackfunc = None, _skip_deletion!: Option<Bool> = None): Future<Unit> {
+        let fut: Future<Unit> = spawn {
+            if (callback.isSome()) {
+                callback.getOrThrow()(this.remove(id,_skip_deletion:_skip_deletion))
+            }else {
+                this.remove(id,_skip_deletion:_skip_deletion)
+            }
         }
+        return fut
     }
 
-    public func removeAsync(callback:callbackfunc, id: String, _skip_deletion!: Option<Bool> = None): Unit {
-        spawn {
-            callback(this.remove(id,_skip_deletion:_skip_deletion))
-        }
-    }
-
-    public func searchAsync(callback:callbacksearchfunc, querys!: String = "", limits!: Int64 = 100,options!: IndexSearchOptions = IndexSearchOptions()): Unit {
-        spawn {
+    public func searchAsync(callback:callbacksearchfunc, querys!: String = "", limits!: Int64 = 100,options!: IndexSearchOptions = IndexSearchOptions()): Future<Unit> {
+        let fut: Future<Unit> = spawn {
             callback(this.search(querys:querys,limits:limits,options:options))
         }
+        return fut
     }
 
     private func asyncIndex(callback: CallbackExport, key: String, index_doc: Int64, index: Int64, data: FlexSearchPojo): Unit {
@@ -694,8 +701,8 @@ public class Indexs <: IndexInterface{
             case 0 =>
                 key = "reg"
                 if(this.fastupdate){
-                    for((keys,_) in this.register){
-                        data.register.put(keys, ArrayList<ArrayList<String>>(ArrayList<String>("")))
+                    for((keys,_) in this.register.map){
+                        this.register.map.put(keys, Boxdata())
                     }
                 }else {
                     data.register=this.register
@@ -728,5 +735,4 @@ public class Indexs <: IndexInterface{
 
 }
 public type callbackfunc = (Indexs)->Unit
-public type callbackcontainfunc = (Bool)->Unit
 public type callbacksearchfunc = (ArrayList<String>)->Unit

@@ -55,7 +55,7 @@ public class TestIndexs {
         var Searchs = IndexOptions()
         Searchs.boost=boosts
         var sc = Searchs.boost.getOrThrow()(ArrayList<String>(),"dasd",100)
-        @Assert(sc, 100)
+        @Assert(sc, Float64(100))
     }
 
     @TestCase
@@ -90,8 +90,8 @@ public func encodes(str1: String): ArrayList<String> {
     return ArrayList<String>("asda")
 }
 
-public func boosts(str1: ArrayList<String>, str2: String, sc: Int64): Int64 {
-    return sc
+public func boosts(str1: ArrayList<String>, str2: String, sc: Int64): Float64 {
+    return Float64(sc)
 }
 
 

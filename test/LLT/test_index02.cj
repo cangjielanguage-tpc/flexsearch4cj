@@ -22,18 +22,15 @@ public class TestIndexs {
         Indexs11.fastupdate = false
         let res = Indexs(Indexs11)
         sleep(100*Duration.millisecond)
-        res.appendAsync("1",JsonString("qq"), callbackfuncs)
+        res.appendAsync("1", "qq", callback: callbackfuncs)
         sleep(100*Duration.millisecond)
-        res.addAsync("2",JsonString("ac"), callbackfuncs)
+        res.addAsync("2","ac", callback: callbackfuncs)
         sleep(100*Duration.millisecond)
-        res.removeAsync(callbackfuncs,"1")
+        res.removeAsync("1", callback: callbackfuncs)
         sleep(100*Duration.millisecond)
-        res.updateAsync("2",JsonString("udpateIndex"), callbackfuncs)
+        res.updateAsync("2","udpateIndex", callback: callbackfuncs)
         sleep(100*Duration.millisecond)
         res.searchAsync(callbacksearchfuncs,querys:"udpateIndex")
-        sleep(100*Duration.millisecond)
-        res.containAsync("2",callbackcontainfuncoss)
-        
         println(res.search(querys:"qq"))
         @Assert(res.contain("2"), true)
     }

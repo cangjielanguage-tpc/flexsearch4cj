@@ -22,7 +22,7 @@ public class IndexTestappendReadme {
         Indexs11.fastupdate = false
         let res = Indexs(Indexs11)
         try {
-          res.append("外卖",JsonString("外卖小房地产哥7万元小城买房"))
+          res.append("外卖","外卖小房地产哥7万元小城买房")
         } catch(e: Exception) {
           flag = 1
         }

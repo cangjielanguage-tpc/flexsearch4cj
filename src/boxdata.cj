@@ -6,7 +6,7 @@ package flexSearch4cj
 
 
 let EMPTY_STR = ""
-public class Boxdata  {
+public class Boxdata <: ToString {
     public var map: HashMap<String, Boxdata> =  HashMap<String, Boxdata>()
     public var arr: ArrayList<Boxdata> = ArrayList<Boxdata>()
     public var str: String = EMPTY_STR
@@ -39,6 +39,17 @@ public class Boxdata  {
      * 移除arr[fromIndex..fromIndex+size]
      */
     func splice(fromIndex: Int64, size: Int64): ArrayList<Boxdata> {
+        if(size <= 0 ) {
+            return arr
+        }
+        if (fromIndex < 0) {
+            var tmps = ArrayList<Boxdata>()
+            if (arr.size > 0) {
+                arr.remove(arr.size-1)
+                tmps.append(arr[arr.size-1])
+            }
+            return tmps
+        }
         var maxlength: Int64
         if(fromIndex + size+1 >arr.size) {
             maxlength = arr.size
@@ -46,8 +57,8 @@ public class Boxdata  {
             maxlength = fromIndex + size+1
         }
         let tmp = arr[fromIndex..maxlength].clone()
-        for(i in fromIndex..maxlength){
-            arr.remove(i)
+        for(_ in fromIndex..maxlength){
+            arr.remove(fromIndex)
         }
         tmp
     }
@@ -122,9 +133,36 @@ public class Boxdata  {
 
 
     public func remove(str: Int64): Unit {
-        if (ismap) {
+        if (isarr) {
             arr.remove(str)
         }
+    }
+
+    public func remove(str: String): Unit {
+        if (ismap) {
+            map.remove(str)
+        }
+    }
+
+    func indexOf(str: String): Int64{
+        if (isarr) {
+            for (i in 0..arr.size) {
+                if(str == arr[i].toString()) {
+                    return i
+                }
+            }
+        }
+        return -1
+    }
+
+    public func toString(): String {
+        if (ismap) {
+            return map.toString()
+        }
+        if (isarr) {
+            return arr.toString()
+        }
+        return str
     }
 
 }
@@ -137,19 +175,5 @@ class ArrayListindex{
             }
         }
         return -1
-    }
-
-    static func splice(arr: ArrayList<String>, fromIndex: Int64, size: Int64): ArrayList<String> {
-        var maxlength: Int64
-        if(fromIndex + size+1 >arr.size) {
-            maxlength = arr.size
-        } else {
-            maxlength = fromIndex + size+1
-        }
-        let tmp = arr[fromIndex..maxlength].clone()
-        for(i in fromIndex..maxlength){
-            arr.remove(i)
-        }
-        tmp
     }
 }

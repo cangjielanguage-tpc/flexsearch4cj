@@ -585,7 +585,7 @@ public class IndexTestAddReadme {
         Indexs11.fastupdate = false
         let res = Indexs(Indexs11)
         try {
-          res.add("1",JsonString("a aa aaa"))
+          res.add("1","a aa aaa")
         } catch(e: Exception) {
           flag = 1
         }
@@ -625,7 +625,7 @@ public class IndexTestappendReadme {
         Indexs11.fastupdate = false
         let res = Indexs(Indexs11)
         try {
-          res.append("外卖",JsonString("外卖小房地产哥7万元小城买房"))
+          res.append("外卖","外卖小房地产哥7万元小城买房")
         } catch(e: Exception) {
           flag = 1
         }
@@ -664,9 +664,9 @@ public class IndexTestupdateReadme {
         var Indexs11 = IndexOptions()
         Indexs11.fastupdate = false
         let res = Indexs(Indexs11)
-        res.append("1",JsonString("a aa"))
+        res.append("1","a aa")
         try {
-          res.update("1",JsonString("udpateIndex"))
+          res.update("1","udpateIndex")
         } catch(e: Exception) {
           flag = 1
         }
@@ -704,7 +704,7 @@ public class IndexTestremoveReadme {
         var Indexs11 = IndexOptions()
         Indexs11.fastupdate = false
         let res = Indexs(Indexs11)
-        res.add("1",JsonString("a aa aaa"))
+        res.add("1","a aa aaa")
         try {
           res.remove("1")
         } catch(e: Exception) {
@@ -745,7 +745,7 @@ public class IndexTestsearchReadme {
         var Indexs11 = IndexOptions()
         Indexs11.fastupdate = false
         let res = Indexs(Indexs11)
-        res.append("外卖",JsonString("外卖小房地产哥7万元小城买房"))
+        res.append("外卖","外卖小房地产哥7万元小城买房")
         try {
             res.search(querys:"外卖")
         } catch(e: Exception) {

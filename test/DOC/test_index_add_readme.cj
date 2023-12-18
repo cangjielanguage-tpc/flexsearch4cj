@@ -22,7 +22,7 @@ public class IndexTestAddReadme {
         Indexs11.fastupdate = false
         let res = Indexs(Indexs11)
         try {
-          res.add("1",JsonString("a aa aaa"))
+          res.add("1","a aa aaa")
         } catch(e: Exception) {
           flag = 1
         }
