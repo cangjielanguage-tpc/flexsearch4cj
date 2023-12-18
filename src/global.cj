@@ -43,7 +43,7 @@ public enum CharsetName {
             case Default => LangDefault.encode
             case Simple   => LangSimple.encode
             case Balance => LangBalance.encode
-            case Advanced  => LangBalance.encode
+            case Advanced  => LangAdvanced.encode
             case Extra => LangExtra.encode
             case CjkDefaultS  => CjkDefault.encode
             case CyrDefaultS  => ArabicDefault.encode

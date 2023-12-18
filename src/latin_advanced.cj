@@ -7,7 +7,7 @@ package flexSearch4cj
 from std import collection.*
 from std import regex.*
 
-public class LangAdvanced {
+public open class LangAdvanced {
 
     public static var rtl: Bool = false
     public static var tokenize: String = ""
@@ -40,8 +40,12 @@ public class LangAdvanced {
         (""),
         ("")
     ])
+    
+    protected static func encode(str1: String): ArrayList<String> {
+        encode(str1,false)
+    }
 
-    public static func encode(str1: String, _skip_postprocessing: Bool): ArrayList<String> {
+    protected static func encode(str1: String, _skip_postprocessing: Bool): ArrayList<String> {
         var res = str1
         var result: ArrayList<String> = ArrayList<String>()
         if(!res.isEmpty()){

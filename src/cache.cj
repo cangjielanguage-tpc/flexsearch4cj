@@ -5,7 +5,7 @@
 package flexSearch4cj
 from std import regex.*
 
-public class CacheClass {
+public open class CacheClass {
 
     private var cache = HashMap<String, String>()
     private var queue: ArrayList<String> = ArrayList<String>()
@@ -15,7 +15,7 @@ public class CacheClass {
         this.limit = limit   
     }
 
-    public func searchCache(query1: String, limit: Int64, options: IndexSearchOptions, indexs: Indexs): ArrayList<String> {
+    protected func searchCache(query1: String, limit: Int64, options: IndexSearchOptions, indexs: Indexs): ArrayList<String> {
         var query = query1
 
         let caches = indexs.cache.getOrThrow().get(query)
@@ -27,7 +27,7 @@ public class CacheClass {
         return cache
     }
 
-    public func set(key: String,value: String) {
+    protected func set(key: String,value: String) {
         if(!this.cache.contains(key)){
             var queuelength = this.queue.size
             if(queuelength == this.limit){
@@ -50,7 +50,7 @@ public class CacheClass {
         this.cache[key] = value
     }
 
-    public func get(key: String): String {
+    protected func get(key: String): String {
         var cache1 = this.cache.get(key) ?? ""
         if((this.limit > 0) && !cache1.isEmpty()){
             var pos = ArrayListindex.indexOf(key,this.queue)  
@@ -64,7 +64,7 @@ public class CacheClass {
         return cache1
     }
 
-    public func del(id: String) {
+    protected func del(id: String) {
         let sc = ArrayListindex.indexOf(id,this.queue)
         if (sc >= 0) {
             this.queue.remove(sc)
