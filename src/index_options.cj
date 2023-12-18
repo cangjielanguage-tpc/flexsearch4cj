@@ -37,7 +37,7 @@ public open class IndexOptions {
         }
     }
 
-    var _fastupdate: Bool = false
+    var _fastupdate: Bool = true
     public mut prop fastupdate: Bool {
         get() {
             _fastupdate

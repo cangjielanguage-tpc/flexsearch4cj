@@ -63,7 +63,7 @@ public class DocumentTestRemove {
         } catch(e: Exception) {
           flag = 1
         }
-        @Assert(flag, 1)
+        @Assert(flag, 0)
     }
 
     @TestCase
