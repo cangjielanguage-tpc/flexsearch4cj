@@ -8,7 +8,7 @@ from std import collection.*
 from std import regex.*
 from std import format.*
 
-public class LangSimple {
+public open class LangSimple {
     public static var rtl: Bool = false
     public static var tokenize: String = ""
     private static let regex_a: Regex = Regex("[àáâãäå]")
@@ -37,7 +37,7 @@ public class LangSimple {
         ]
     )
 
-    public static func encode(str: String): ArrayList<String> {
+    protected static func encode(str: String): ArrayList<String> {
         return  Index.pipeline(
                 str.toAsciiLower(),
                 false,

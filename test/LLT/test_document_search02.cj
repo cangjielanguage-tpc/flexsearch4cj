@@ -9,9 +9,9 @@ from encoding import json.*
 
 main() {
     var doc = DocumentTestSearch02()
-    // doc.test01()
-    // doc.test02()
-    // doc.test03()
+    doc.test01()
+    doc.test02()
+    doc.test03()
     doc.test04()
     return 0
 }
@@ -95,7 +95,7 @@ public func getDocumentOptionDefault(): IndexOptionsForDocumentSearch{
     option_Document_Index.contextDepth = 1
     // option_Document_Index.context
     option_Document_Index.optimize=true
-    option_Document_Index.encode=CjkDefault.encode
+    option_Document_Index.encode=CharsetName.CjkDefaultS.charset()
     // option_Document_Index.stemmer=false
     // option_Document_Index.filter=["的", "又", "及"]
     // option_Document_Index.matcher=false

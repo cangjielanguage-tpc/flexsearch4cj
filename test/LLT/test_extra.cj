@@ -20,7 +20,14 @@ public class TestLatin01 {
         var sr2 = LangDefault()
         var sr3 = LangExtra()
         var sr4 = LangSimple()
-        let res = LangExtra.encode("adj,@`1n4,132!~~fjlkasnf华为仓颉 1 ")
+        let res = LangExtras.encodes("adj,@`1n4,132!~~fjlkasnf华为仓颉 1 ")
         @Assert(res.toString(), "[atk, 1m4, 132, fklksmf, 1]")
+    }
+}
+
+public open class LangExtras <: LangExtra {
+
+    protected static func encodes(str1: String): ArrayList<String> {
+         return LangExtras.encode(str1)
     }
 }

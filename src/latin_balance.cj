@@ -7,7 +7,7 @@ package flexSearch4cj
 from std import collection.*
 from std import regex.*
 
-public class LangBalance {
+public open class LangBalance {
 
     public static var rtl: Bool = false
     public static var tokenize: String = ""
@@ -35,7 +35,7 @@ public class LangBalance {
         ("u", "o")
     ])
 
-    public static func encode(str1: String): ArrayList<String> {
+    protected static func encode(str1: String): ArrayList<String> {
         var res = str1
         var arr = LangSimple.encode(str1)
         res = String.join(arr.toArray(), delimiter: " ")

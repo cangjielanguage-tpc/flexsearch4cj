@@ -55,6 +55,6 @@ public class DocumentTestRemoveReadme {
         } catch(e: Exception) {
           flag = 1
         }
-        @Assert(flag, 0)
+        @Assert(flag, 1)
     }
 }

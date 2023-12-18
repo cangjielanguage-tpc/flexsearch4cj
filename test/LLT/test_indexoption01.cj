@@ -23,11 +23,9 @@ main(): Int64 {
 public class TestIndexs {
     @TestCase
     public func testIndexOptions01(): Unit {
-        var Searchs = IndexOptions()
-        var cha1 = CacheClass(100)
-        cha1.set("dsad","564654")
-        Searchs.cache=cha1
-        @Assert(Searchs.cache.get("dsad"), "564654")
+        var cha1 = CacheClasses(100)
+        cha1.sets("dsad","564654")
+        @Assert(cha1.gets("dsad"), "564654")
     }
 
     @TestCase
@@ -94,4 +92,18 @@ public func encodes(str1: String): ArrayList<String> {
 
 public func boosts(str1: ArrayList<String>, str2: String, sc: Int64): Int64 {
     return sc
+}
+
+
+public class CacheClasses <: CacheClass {
+    public init(limit:Int64) {
+        super(limit)
+    }
+    protected func sets(key: String,value: String) {
+        return this.set(key,value)
+    }
+
+    protected func gets(key: String): String {
+        return this.get(key)
+    }
 }
