@@ -440,19 +440,483 @@ public class Intersect {
 }
 ```
 
-### 3 支持 Index 索引、WorkerIndex 索引、Document 多字段索引搜索
+### 3 支持 Index 搜索索引、Document 多字段搜索索引搜索
 
 前置条件：NA
 场景：
-支持 Index 索引、WorkerIndex 索引、Document 多字段索引搜索
-约束：cangjie 语言传入的 data 数据使用 json 格式的值进行上下文传递，用于导入或导出
+支持 支持 Index 搜索索引、Document 多字段搜索索引搜索
+约束：cangjie 语言传入的 data 数据使用 json 格式的值进行上下文传递，可作用于导入或导出
 性能： NA
 可靠性： NA
 
 #### 3.1 主要接口
 
+##### Document 多字段搜索索引搜索类
+
+```cangjie
+public class Document {
+
+    /*
+     * Document 的有参构造方法
+     * @param options - 构造 document 对象时传入的可选项内容
+     */
+    public init(options: IndexOptionsForDocumentSearch)
+
+    /*
+     * 将文档内容添加到 document 对象中
+     * @param content - 待添加的文档内容
+     * @param id - 文档标识符，用于唯一地标识文档。id 为命名参数，若不传，则默认 id 为 None；若传入实际 id 值，则将此 id 值作为唯一标识符
+     *
+     * @return 返回添加了文档内容后的文档对象
+     */
+    public func add(content: Content, id!: ?String = None): Document
+
+    /*
+     * 将文档内容追加到 document 对象中
+     * @param content - 待追加的文档内容
+     * @param id - 文档标识符，用于唯一地标识文档。id 为命名参数，若不传，则默认 id 为 None；若传入实际 id 值，则将此 id 值作为唯一标识符
+     *
+     * @return 返回追加了文档内容后的文档对象
+     */
+    public func append(content: Content, id!: ?String = None): Document
+
+    /*
+     * 将文档内容更新到 document 对象中
+     * @param content - 待更新的文档内容
+     * @param id - 文档标识符，用于唯一地标识文档。id 为命名参数，若不传，则默认 id 为 None；若传入实际 id 值，则将此 id 值作为唯一标识符
+     *
+     * @return 返回更新了文档内容后的文档对象
+     */
+    public func update(content: Content, id!: ?String = None): Document
+
+    /*
+     * 根据 id 标识符删除 document 对象中的特定文档内容
+     * @param id - 文档标识符
+     *
+     * @return 返回删除特定文档内容后的文档对象
+     */
+    public func remove(id: String): Document
+
+    /*
+     * 在 document 文档中执行搜索操作
+     * @param query - 传入要搜索的查询字符串或查询对象。它定义了搜索的条件和模式，query 是命名参数，若不传，则默认为 "" 字符串，查全局；若传入实际值，则按照实际条件或模式来进行搜索
+     * @param options - 传入 document 搜索索引可选项，它定义了根据什么选项来搜索文档和最终要返回什么内容
+     * 
+     * @return ArrayList<ArrayList<String>> 返回查询结果，一个二维的数组集合
+     */
+    public func search(query!: String = "", options!: SearchOptions = SearchOptions()): ArrayList<ArrayList<String>>
+
+    /*
+     * 将文档内容添加到 document 对象中的异步方法
+     * @param content - 待添加的文档内容
+     * @param callback - 异步回调函数
+     * @param id - 文档标识符，用于唯一地标识文档。id 为命名参数，若不传，则默认 id 为 None；若传入实际 id 值，则将此 id 值作为唯一标识符
+     *
+     */
+    public func addASync(content: Content, callback: CallbackFunc, id!: ?String = None): Unit
+
+    /*
+     * 将文档内容追加到 document 对象中的异步方法
+     * @param content - 待追加的文档内容
+     * @param callback - 异步回调函数
+     * @param id - 文档标识符，用于唯一地标识文档。id 为命名参数，若不传，则默认 id 为 None；若传入实际 id 值，则将此 id 值作为唯一标识符
+     *
+     */
+    public func appendASync(content: Content, callback: CallbackFunc, id!: ?String = None): Unit {
+
+    /*
+     * 将文档内容更新到 document 对象中的异步方法
+     * @param content - 待更新的文档内容
+     * @param callback - 异步回调函数
+     * @param id - 文档标识符，用于唯一地标识文档。id 为命名参数，若不传，则默认 id 为 None；若传入实际 id 值，则将此 id 值作为唯一标识符
+     *
+     */
+    public func updateASync(content: Content, callback: CallbackFunc, id!: ?String = None): Unit
+
+    /*
+     * 根据 id 删除 document 中的特定文档内容的异步方法
+     * @param id - 文档标识符，用于唯一地标识文档
+     * @param callback - 异步回调函数
+     *
+     */
+    public func removeASync(id: String, callback: CallbackFunc): Unit
+
+    /*
+     * 在 document 文档中执行搜索操作的异步方法
+     * @param callback - 异步回调函数
+     * @param query - 传入要搜索的查询字符串或查询对象。它定义了搜索的条件和模式，query 是命名参数，若不传，则默认为 "" 字符串，查全局；若传入实际值，则按照实际条件或模式来进行搜索
+     * @param options - 传入 document 搜索索引可选项，它定义了根据什么选项来搜索文档和最终要返回什么内容
+     *
+     */
+    public func searchASync(callback: CallbackSearchFunc, query!: String = "", options!: SearchOptions = SearchOptions()): Unit
+
+    // 异步回调函数，适用于 add、append、update、remove 方法
+    public type CallbackFunc = (Document) -> Unit
+    // 异步回调函数，适用于 search 方法
+    public type CallbackSearchFunc = (ArrayList<ArrayList<String>>) -> Unit
+}
+```
+
+##### DocumentOptions document 初始化可选项
+
+```cangjie
+public class DocumentOptions {
+
+    // content 中作为 id 的字段，是唯一的标识符，默认值为字符串 id
+    public mut prop id: String
+
+    // content中作为 tag 的标签字段，默认值为 tag[] 代表 JsonArray 数组
+    public mut prop tag: String
+
+    // content 中作为索引的字段，每个字段使用上下文默认的IndexOptions，默认值为 None
+    public mut prop index: ?Array<String>
+
+    // content 中作为数据存储的字段，当需要显示详情时，输出结果会含有 store 中存储的内容，默认值为 None
+    public mut prop store: ?Array<String>
+
+    // content 中的一个特定字段或域，默认值为 None
+    public mut prop field: ?Array<String>
+}
+```
+
+##### SearchOptions document 搜索可选项，继承了 index 的搜索可选项
+
+```cangjie
+public class SearchOptions <: IndexSearchOptions {
+
+    // 用于从查询结果中提取特定字段的方法，输出结果中可能包含多个字段，可以提取其中的任意一个或多个，默认值为 None
+    public mut prop pluck: ?ArrayList<String>
+
+    // 存储了 index 索引对象的键值，也就是标识符的数组集合，默认值为 None
+    public mut prop index: ?ArrayList<String>
+
+    // 存储了一个或多个特定字段或域，默认值为 None
+    public mut prop field: ?ArrayList<String>
+
+    // 存储了一个或多个标签字段，默认值为 None
+    public mut prop tag: ?Array<String>
+
+    // 表示输出结果中是否需要详情结果，默认值为 false
+    public mut prop enrich: Bool
+
+    // 用于组合多个查询条件的方法，允许创建一个复杂的查询，其中包含多个子查询，默认值为 "or"
+    public mut prop bool: String
+}
+```
+
+#####  Indexs
+    index单字段检索
+```cangjie
+public class Indexs {
+    
+    /*
+     * 构造 Indexs
+     * 参数 option - IndexOptions
+     * 参数 _register - 默认值为HashMap<String, ArrayList<ArrayList<String>>>()
+     */
+    public init(option: ?IndexOptions,_register!: HashMap<String, ArrayList<ArrayList<String>>> = HashMap<String, ArrayList<ArrayList<String>>>())
+
+
+    /*
+     * 添加数据
+     * 
+     * 参数 id - String
+     * 参数 content - Content
+     * 
+     * 返回值 Indexs - 返回Indexs对象
+     */
+    public func append(id: String, content: Content): Indexs
+
+    /*
+     * 添加数据
+     * 
+     * 参数 id - String
+     * 参数 content - Content
+     * 
+     * 返回值 Indexs - 返回Indexs对象
+     */
+    public func add(id: String, content: Content): Indexs
+
+    /*
+     * 搜索数据
+     * 
+     * 参数 querys - String，默认值为空
+     * 参数 limits - Int64，默认值为100
+     * 参数 options - Option<IndexSearchOptions>，默认值为空构造
+     * 
+     * 返回值 ArrayList<String> - 返回搜索内容集合
+     */
+    public func search(querys!: String = "", limits!: Int64 = 100,options!: IndexSearchOptions = IndexSearchOptions()): ArrayList<String>
+
+    /*
+     * 判断数据是否存在
+     * 
+     * 参数 id - String
+     * 
+     * 返回值 Bool - 返回值，如果是true,数据存在，如果是false,数据不存在
+     */
+    public func contain(id: String)：Bool
+
+    /*
+     * 更新数据
+     * 
+     * 参数 id - String
+     * 参数 content - Content
+     * 
+     * 返回值 Indexs - 返回Indexs对象
+     */
+    public func update(id: String, content: Content): Indexs
+
+    /*
+     * 删除数据
+     * 
+     * 参数 id - String
+     * 参数 _skip_deletion - 默认值为Option<Bool> = None
+     * 
+     * 返回值 Indexs - 返回Indexs对象
+     */
+    public func remove(id: String, _skip_deletion!: Option<Bool> = None): Indexs
+
+    /*
+     * 异步添加数据
+     * 
+     * 参数 id - String
+     * 参数 content - Content
+     * 参数 callback - callbackfunc= (Indexs)->Unit
+     * 返回值 Indexs - 返回Indexs对象
+     */
+    public func appendAsync(id: String, content: Content, callback:callbackfunc): Unit
+
+    /*
+     * 异步添加数据
+     * 
+     * 参数 id - String
+     * 参数 content - Content
+     * 参数 callback - callbackfunc= (Indexs)->Unit
+     * 
+     * 返回值 Indexs - 返回Indexs对象
+     */
+    public func addAsync(id: String, content: Content, callback:callbackfunc): Unit
+
+    /*
+     * 异步搜索数据
+     * 
+     * 参数 callback - callbacksearchfunc= (ArrayList<String>)->Unit
+     * 参数 querys - String，默认值为空
+     * 参数 limits - Int64，默认值为100
+     * 参数 options - Option<IndexSearchOptions>，默认值为空构造
+     * 
+     * 返回值 ArrayList<String> - 返回搜索内容集合
+     */
+    public func searchAsync(callback:callbacksearchfunc, querys!: String = "", limits!: Int64 = 100,options!: IndexSearchOptions = IndexSearchOptions()): Unit
+
+    /*
+     * 异步判断数据是否存在
+     * 
+     * 参数 id - String
+     * 参数 callback - callbackcontainfunc= (Bool)->Unit
+     * 返回值 Bool - 返回值，如果是true,数据存在，如果是false,数据不存在
+     */
+    public func containAsync(id: String, callback:callbackcontainfunc): Unit
+
+    /*
+     * 异步更新数据
+     * 
+     * 参数 id - String
+     * 参数 content - Content
+     * 参数 callback - callbackfunc= (Indexs)->Unit
+     * 返回值 Indexs - 返回Indexs对象
+     */
+    public func updateAsync(id: String, content: Content, callback:callbackfunc): Unit
+
+    /*
+     * 异步删除数据
+     * 
+     * 参数 id - String
+     * 参数 _skip_deletion - 默认值为Option<Bool> = None
+     * 参数 callback - callbackfunc= (Indexs)->Unit
+     * 返回值 Indexs - 返回Indexs对象
+     */
+    public func removeAsync(callback:callbackfunc, id: String, _skip_deletion!: Option<Bool> = None): Unit
+    
+}
+```
+
+#####  IndexOptions
+    数据缓存功能
+```Index的配置选项参数
+public class IndexOptions {
+    
+    /*
+     * 数据指定类型编码，默认值为 CharsetName.Default
+     */
+    public mut prop charset: CharsetName 
+
+    /*
+     * 缓存类型，默认值为 CacheClass(-1)
+     */
+    public mut prop cache: CacheClass
+
+    /*
+     * 编码默认属性，默认值为 CharsetName.Default.tortl()
+     */
+    public mut prop rtl: Bool
+
+    /*
+     * 数据编码，默认值为 LangDefault.encode，encodefunc = (String)->ArrayList<String>
+     */
+    public mut prop encode: encodefunc
+
+    /*
+     * 数据快速更新，默认值为 true
+     */
+    public mut prop fastupdate: Bool
+
+    /*
+     * 数据最小长度，默认值为 1
+     */
+    public mut prop minlength: Int64
+
+    /*
+     * 数据优化选项，默认值为 true
+     */
+    public mut prop optimize: Bool
+
+    /*
+     * 数据评分，默认值为 9
+     */
+    public mut prop resolution: Int64
+
+    /*
+     * 数据分词，默认值为 "strict"
+     */
+    public mut prop tokenize: String
+
+    /*
+     * 数据字段，默认值为 None
+     */
+    public mut prop field: ?String
+
+    /*
+     * 文本上下文深度，默认值为 1
+     */
+    public mut prop contextDepth: Int64
+
+    /*
+     * 文本评分，默认值为 1
+     */
+    public mut prop contextResolution: Int64
+
+    /*
+     * 数据上下文双向设置，默认值为 true
+     */
+    public mut prop contextBidirectional: Bool
+
+    /*
+     * 数据处理，默认值为 None，boostfunc = (ArrayList<String>, String, Int64) -> Int64
+     */
+    public mut prop boost: ?boostfunc
+
+}
+```
+
+#####  Preset
+    基础类型配置
+```cangjie
+public enum Preset {
+    
+    MEMORY | PERFORMANCE | MATCH | SCORE | DEFAULT
+
+    /*
+     * 获取预定模板
+     * 
+     * 
+     * 返回值 IndexOptions - IndexOptions
+     */
+    public func get(): IndexOptions
+
+}
+```
+
+#####  IndexOptions
+    数据缓存功能
+```Index的配置选项参数
+public class IndexOptions {
+
+    /*
+     * 数据查询范围，默认值为 100
+     */
+    public mut prop limit: Int64
+
+    /*
+     * 数据起始位置，默认值为 0
+     */
+    public mut prop offset: Int64
+
+    /*
+     * 数据建议，默认值为 false
+     */
+    public mut prop suggest: Bool
+    
+    /*
+     * 数据文本，默认值为 false
+     *
+    public mut prop context: Bool
+}   
+```
+
 #### 3.2 其它接口
     为了实现主功能的工具类接口，不保证这些接口的功能
+
+#####  CacheClass
+    数据缓存功能
+```cangjie
+public class CacheClass {
+    
+    /*
+     * 构造 CacheClass
+     * 参数 limit - Int64
+     */
+    public init(limit: Int64) 
+
+    /*
+     * 搜索缓存数据
+     * 
+     * 参数 query1 - String
+     * 参数 limit - Int64
+     * 参数 options - IndexSearchOptions
+     * 参数 indexs - Indexs
+     * 返回值 ArrayList<String> - 集合
+     */
+    public func searchCache(query1: String, limit: Int64, options: IndexSearchOptions, indexs: Indexs): ArrayList<String>
+
+    /*
+     * 设置缓存数据
+     * 
+     * 参数 key - String
+     * 参数 value - String
+     * 
+     */
+    public func set(key: String,value: String)
+
+    /*
+     * 获取缓存数据
+     * 
+     * 参数 key - String
+     * 
+     * 返回值 String - value 值 
+     */
+    public func get(key: String): String
+
+    /*
+     * 删除指定缓存数据
+     * 
+     * 参数 id - String
+     * 
+     */
+    public func del(id: String)
+}
+```
 
 ##### Serialize 用于实现索引和文档的导出和导入功能
 

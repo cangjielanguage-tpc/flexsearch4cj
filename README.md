@@ -6,7 +6,7 @@
 <img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.46.2-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjcov-90.4%25-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjcov-85.3%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
 
@@ -28,15 +28,24 @@ FlexSearch 是一个快速、零依赖的全文搜索库。 在原始搜索速�
 ├── doc
 │   ├── assets
 │   ├── feature_api.md
+│   ├── flexsearch_WorkerAPI_说明.md
 ├── src                         库源码目录
 │   ├── arabic_default.cj       阿拉伯字符集处理目录
 │   ├── at.cj                   奥地利语言处理
+│   ├── boxdata.cj              index索引内部数据结构
 │   ├── cjk_default.cj          中日韩字符集处理目录
 │   ├── common.cj               通用工具函数
+│   ├── config.cj               选项配置文件
+│   ├── content.cj              增删改查传递的内容
 │   ├── cyrillic_default.cj     西里尔字符集处理目录
 │   ├── de.cj                   德国语言处理
+│   ├── document_options.cj     document可选项属性
+│   ├── document_search_options.cj document搜索可选项属性
+│   ├── document.cj             document文档搜索索引
 │   ├── en.cj                   英国语言处理
 │   ├── global.cj               全局配置
+│   ├── index_options.cj        index可选项属性
+│   ├── index.cj                index单字段搜索索引
 │   ├── intersect.cj            SearchOptions中suggest的处理逻辑
 │   ├── lang.cj                 语言处理的公共函数
 │   ├── latin_advanced.cj       拉丁字符集处理目录
@@ -44,8 +53,6 @@ FlexSearch 是一个快速、零依赖的全文搜索库。 在原始搜索速�
 │   ├── latin_default.cj        拉丁字符集处理目录
 │   ├── latin_extra.cj          拉丁字符集处理目录
 │   ├── latin_simple.cj         拉丁字符集处理目录
-│   ├── preset.cj               Index中preset构造配置项的处理逻辑
-│   ├── serialize.cj            序列化处理逻辑，如导入和导出
 │   ├── type.cj                 类型注释
 │   ├── us.cj               美国语言处理
 └── test   
@@ -142,9 +149,415 @@ test_latin01.cj.out
 
 ### 功能示例
 
-### 搜索功能示例
+#### document 文档搜索索引
 
-注意：用例需放入 `test/LLT` 下，执行步骤是: 本项目编译运行方式
+##### document add 添加文档功能示例
+
+```cangjie
+from flexSearch4cj import flexSearch4cj.*
+from std import unittest.*
+from std import unittest.testmacro.*
+from std import collection.*
+from encoding import json.*
+
+main() {
+    var doc = DocumentTestAddReadme()
+    doc.execute()
+    doc.printResult()
+    return 0
+}
+
+@Test
+public class DocumentTestAddReadme {
+    var jv: JsonValue = JsonValue.fromStr(
+      ##"{
+        "id":"id0",
+        "tag":["tag1","tag2","tag3"],
+        "str1":"val1",
+        "arr2":["v21","v22","v23"],
+        "arr3":[
+          {"k3":"v31","k311":"v311"},
+          {"k3":"v32"},
+          {"k3":"v33"}
+        ],
+        "obj4":{
+          "k41":"v41",
+          "k42":"v42",
+          "obj43":{
+            "obj431":"v431",
+            "obj432":"v432",
+            "obj433":"v433"
+          }
+        }
+      }"##)
+
+    @TestCase
+    public func test01(): Unit {
+        var flag = 0
+        var documentOption = DocumentOptions()
+        documentOption.id = "id"
+        documentOption.tag = "tag[]"
+        documentOption.index = ["str1","arr2[]"]
+        documentOption.store = ["arr3[]:k3","obj4:obj43:obj433"]
+        var search = IndexOptionsForDocumentSearch()
+        search.document = documentOption
+        var d: Document = Document(search)
+        try {
+          d.add(jv)
+        } catch(e: Exception) {
+          flag = 1
+        }
+        @Assert(flag, 0)
+    }
+}
+```
+
+执行结果如下：
+```shell
+[ PASSED ] CASE: testDocumentAdd01
+```
+
+##### document append 追加文档功能示例
+
+```cangjie
+from flexSearch4cj import flexSearch4cj.*
+from std import unittest.*
+from std import unittest.testmacro.*
+from std import collection.*
+from encoding import json.*
+
+main() {
+    var doc = DocumentTestAppendReadme()
+    doc.execute()
+    doc.printResult()
+    return 0
+    return 0
+}
+
+@Test
+public class DocumentTestAppendReadme {
+    var jv: JsonValue = JsonValue.fromStr(
+      ##"{
+        "id":"id0",
+        "tag":["tag1","tag2","tag3"],
+        "str1":"val1",
+        "arr2":["v21","v22","v23"],
+        "arr3":[
+          {"k3":"v31","k311":"v311"},
+          {"k3":"v32"},
+          {"k3":"v33"}
+        ],
+        "obj4":{
+          "k41":"v41",
+          "k42":"v42",
+          "obj43":{
+            "obj431":"v431",
+            "obj432":"v432",
+            "obj433":"v433"
+          }
+        }
+      }"##)
+
+    var jvAppend: JsonValue = JsonValue.fromStr(
+      ##"{
+        "tag":["tag4"],
+        "str1":"val2",
+        "arr2":["v223"]
+      }"##)
+
+    @TestCase
+    public func testDocumentAppend01(): Unit {
+        var flag = 0
+        var documentOption = DocumentOptions()
+        documentOption.id = "id"
+        documentOption.tag = "tag[]"
+        documentOption.index = ["str1","arr2[]"]
+        documentOption.store = ["arr3[]:k3","obj4:obj43:obj433"]
+        var search = IndexOptionsForDocumentSearch()
+        search.document = documentOption
+        var d: Document = Document(search)
+        try {
+          d.add(jv)
+          d.append(jvAppend, id: "id")
+        } catch(e: Exception) {
+          flag = 1
+        }
+        @Assert(flag, 0)
+    }
+}
+```
+
+执行结果如下：
+```shell
+[ PASSED ] CASE: testDocumentAppend01
+```
+
+##### document update 更新文档功能示例
+
+```cangjie
+from flexSearch4cj import flexSearch4cj.*
+from std import unittest.*
+from std import unittest.testmacro.*
+from std import collection.*
+from encoding import json.*
+
+main() {
+    var doc = DocumentTestUpdateReadme()
+    doc.execute()
+    doc.printResult()
+    return 0
+}
+
+@Test
+public class DocumentTestUpdateReadme {
+    var jv: JsonValue = JsonValue.fromStr(
+      ##"{
+        "id":"id0",
+        "tag":["tag1","tag2","tag3"],
+        "str1":"val1",
+        "arr2":["v21","v22","v23"],
+        "arr3":[
+          {"k3":"v31","k311":"v311"},
+          {"k3":"v32"},
+          {"k3":"v33"}
+        ],
+        "obj4":{
+          "k41":"v41",
+          "k42":"v42",
+          "obj43":{
+            "obj431":"v431",
+            "obj432":"v432",
+            "obj433":"v433"
+          }
+        }
+      }"##)
+
+    var jvUpdate: JsonValue = JsonValue.fromStr(
+      ##"{
+        "tag":["tag4"],
+        "str1":"val2",
+        "arr2":["v223"]
+      }"##)
+
+    @TestCase
+    public func testDocumentUpdate01(): Unit {
+        var flag = 0
+        var documentOption = DocumentOptions()
+        documentOption.id = "id"
+        documentOption.tag = "tag[]"
+        documentOption.index = ["str1","arr2[]"]
+        documentOption.store = ["arr3[]:k3","obj4:obj43:obj433"]
+        var search = IndexOptionsForDocumentSearch()
+        search.document = documentOption
+        var d: Document = Document(search)
+        try {
+          d.add(jv)
+          d.update(jvUpdate, id: "id01")
+        } catch(e: Exception) {
+          flag = 1
+        }
+        @Assert(flag, 0)
+    }
+}
+```
+
+执行结果如下：
+```shell
+[ PASSED ] CASE: testDocumentUpdate01
+```
+
+##### document remove 删除文档功能示例
+
+```cangjie
+from flexSearch4cj import flexSearch4cj.*
+from std import unittest.*
+from std import unittest.testmacro.*
+from std import collection.*
+from encoding import json.*
+
+main() {
+    var doc = DocumentTestRemoveReadme()
+    doc.execute()
+    doc.printResult()
+    return 0
+}
+
+@Test
+public class DocumentTestRemoveReadme {
+    var jv: JsonValue = JsonValue.fromStr(
+      ##"{
+        "id":"id0",
+        "tag":["tag1","tag2","tag3"],
+        "str1":"val1",
+        "arr2":["v21","v22","v23"],
+        "arr3":[
+          {"k3":"v31","k311":"v311"},
+          {"k3":"v32"},
+          {"k3":"v33"}
+        ],
+        "obj4":{
+          "k41":"v41",
+          "k42":"v42",
+          "obj43":{
+            "obj431":"v431",
+            "obj432":"v432",
+            "obj433":"v433"
+          }
+        }
+      }"##)
+
+    @TestCase
+    public func testDocumentRemove01(): Unit {
+        var flag = 0
+        var documentOption = DocumentOptions()
+        documentOption.id = "id"
+        documentOption.tag = "tag[]"
+        documentOption.index = ["str1","arr2[]"]
+        documentOption.store = ["arr3[]:k3","obj4:obj43:obj433"]
+        var search = IndexOptionsForDocumentSearch()
+        search.document = documentOption
+        var d: Document = Document(search)
+        try {
+          d.add(jv)
+          d.remove("id0")
+        } catch(e: Exception) {
+          flag = 1
+        }
+        @Assert(flag, 0)
+    }
+}
+```
+
+执行结果如下：
+```shell
+[ PASSED ] CASE: testDocumentRemove01
+```
+
+##### document search 搜索文档功能示例
+
+```cangjie
+// EXEC: cjc %import-path %L %l %f
+// EXEC: ./main
+
+from flexSearch4cj import flexSearch4cj.*
+from std import unittest.*
+from std import unittest.testmacro.*
+from std import collection.*
+from encoding import json.*
+
+main() {
+    var doc = DocumentTestSearchReadme()
+    doc.execute()
+    doc.printResult()
+    return 0
+}
+
+@Test
+public class DocumentTestSearchReadme {
+
+    @TestCase
+    func testDocumentSearch01(): Unit {
+        var document = getSource()
+        var searchOption=SearchOptions()
+        searchOption.index=ArrayList<String>(["title","content"])
+        document.search(query:"房地产",options:searchOption)
+    }
+}
+
+public func getDocumentOption():DocumentOptions{
+    var option_Document=DocumentOptions()
+    option_Document.id="url"
+    option_Document.tag="tag"
+    option_Document.index=Array<String>(["title", "content"])
+    option_Document.store=Array<String>(["url", "title"])
+    return option_Document
+}
+
+
+public func getDocumentOptionDefault(): IndexOptionsForDocumentSearch{
+    var option_Document_Index=Preset.DEFAULT.getDocumentOptions()
+    option_Document_Index.tokenize="strict"
+    option_Document_Index.resolution=9
+    option_Document_Index.contextDepth = 1
+    option_Document_Index.optimize=true
+    option_Document_Index.encode=CjkDefault.encode
+    option_Document_Index.document=getDocumentOption()
+    return option_Document_Index
+}
+
+public func getSource(): Document {
+    var d: Document = Document(getDocumentOptionDefault())
+    var source = getDocData()
+    for (s in source) {
+      d.add(s)
+    }
+    return d
+}
+
+public func getDocData():Array<JsonObject>{
+  var data01=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url1")),
+                                                   ("tag",JsonString("房地产")),
+                                                   ("title",JsonString("外卖小房地产哥7万元小城买房")),
+                                                   ("content",JsonString("房地产一年前，李某在流浪吧详述了自己前往买房的经历，相比于一线城市的天价，5万一套房的叙说令一夜爆火。于是很多流浪的人也携带几万块现金，去往该地试图终结自己的流浪生涯"))
+                                                  ]))
+  var data02=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url2")),
+                                                   ("tag",JsonString("疫情")),
+                                                   ("title",JsonString("一对母子入境某地确诊")),
+                                                   ("content",JsonString("陈某，女，31岁，无业，入境前半年一直在某地区房地产居住生活，以居家为主，2-3天外出买菜一次。7月17日凌晨出现咽痛，无发热等其他症状..."))
+                                                  ]))
+  var data03=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url3")),
+                                                   ("tag",JsonString("民生")),
+                                                   ("title",JsonString("暴雨内涝")),
+                                                   ("content",JsonString("某地区多地出现暴雨到大暴雨，清江水位房地产暴涨，恩施城区内涝严重，民众财产受损。图为群众清理道路淤泥"))
+                                                  ]))
+  var data04=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url4")),
+                                                   ("tag",JsonString("房产")),
+                                                   ("title",JsonString("楼市新数据：金九不再 四季度或持续降温")),
+                                                   ("content",JsonString("周三公布的70个大中城市房价数据显示，一、二线房地产城市新建 ... 在3季度金融数据新闻发布会上还表示，部分金融机构对融资惯例规则存在..."))
+                                                  ]))
+  var data05=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url5")),
+                                                   ("tag",JsonString("经济")),
+                                                   ("title",JsonString("经济走向")),
+                                                   ("content",JsonString("把脉经济走向. By Reuters Staff. 2 Min Read."))
+                                                  ]))
+  var data06=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url6")),
+                                                   ("tag",JsonString("疫情")),
+                                                   ("title",JsonString("疫情波及8省份！加强针什么时候能打？疾控专家提醒冬季疫情 ...")),
+                                                   ("content",JsonString("大象新闻消息，仅三天时间，已经 ... 10月18日，当地新增房地产本土确诊病例6例，无症状感染者1..."))
+                                                  ]))
+  var data07=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url7")),
+                                                   ("tag",JsonString("疫情")),
+                                                   ("title",JsonString("新冠疫情：变种病毒在引发关注议会报告以应对 ...")),
+                                                   ("content",JsonString("消息人士向房地产有线电视新闻网记者透露，可能很快就会推荐40岁或40岁以上、此前曾接种过莫德纳或辉瑞疫苗的人员接种第三剂疫苗。"))
+                                                  ]))
+  var data08=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url8")),
+                                                   ("tag",JsonString("房产")),
+                                                   ("title",JsonString("新闻8点见丨一周内两度公开谈事件，释放哪些信息？_ ...")),
+                                                   ("content",JsonString("一家房地产公司，目前的主要风险是到期债务未能偿还，部分工地停工，已预售的房产按时交付有不确定性。总体而言，风险是个案风险。 易纲称，..."))
+                                                  ]))
+  var data09=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url9")),
+                                                   ("tag",JsonString("房产")),
+                                                   ("title",JsonString("征收房地产税计划试点城市")),
+                                                   ("content",JsonString("... 在房地产中；房地产价值的...。"))
+                                                  ]))
+  var data10=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url10")),
+                                                   ("tag",JsonString("房产")),
+                                                   ("title",JsonString("中国房地产发展")),
+                                                   ("content",JsonString("土地供应方面，保障住房..."))
+                                                  ]))
+  var data11=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url11")),
+                                                   ("tag",JsonString("民生")),
+                                                   ("title",JsonString("人才引进来技术留下来（一线探民生）--新闻报道")),
+                                                   ("content",JsonString("近年来，加强人才引进与培养：根据产业发展需求搭建平台，有针对性地引入高层次人才；在医疗、教育等民生领域进行组团式帮..."))
+                                                  ]))
+  return Array<JsonObject>([data01,data02,data03,data04,data05,data06,data07,data08,data09,data10,data11])
+}
+```
+
+执行结果如下：
+```shell
+[ PASSED ] CASE: testDocumentSearch01
+```
 
 ## 开源协议
 
