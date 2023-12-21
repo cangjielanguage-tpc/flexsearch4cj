@@ -302,6 +302,12 @@ public open class IndexSearchOptions {
 }
 
 public type encodefunc = (String)->ArrayList<String>
-public type boostfunc = (ArrayList<String>, String, Int64) -> Int64
+public class encode{
+
+    public static let DEFAULT_ENCODE_FUNC: encodefunc = LangDefault.encode
+    public static let DEFAULT_opt: encodefunc = LangDefault.encode
+    
+}
+public type boostfunc = (ArrayList<String>, String, Int64) -> Float64
 
 

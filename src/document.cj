@@ -8,7 +8,7 @@ public class Document {
 
     private var tree: ArrayList<String>
     private var field: ArrayList<String>
-    private var register: HashMap<String, ArrayList<ArrayList<String>>>
+    private var register: Boxdata
     private var fastupdate: Bool = false
     private var key: String = ""
     private var tag: String = ""
@@ -25,7 +25,7 @@ public class Document {
         }
         this.tree =  ArrayList<String>()
         this.field = ArrayList<String>()
-        this.register = HashMap<String, ArrayList<ArrayList<String>>>()
+        this.register = Boxdata()
         this.key = document.id
         this.fastupdate = Common.parseOption(options.fastupdate, true)
         if (ConfigClass.SUPPORT_STORE) {
@@ -97,25 +97,26 @@ public class Document {
         var position = pos
         var k = key
         if (cont.isSome()) {
+            var contValue: JsonValue = cont.getOrThrow()
             if (position == (tree.size - 1)) {
-                if (cont.getOrThrow() is JsonArray) {
-                    var jArray = cont.getOrThrow().asArray()
+                if (contValue is JsonArray) {
+                    var jArray = contValue.asArray()
                     for (i in 0..jArray.size()) {
-                        index.add(id, jArray[i])
+                        index.add(id, jArray[i].toString())
                     }
                     return
                 }
-                index.add(id, cont.getOrThrow(), _append, true)
+                index.add(id, contValue.toString(), _append, true)
             } else {
-                if (cont.getOrThrow() is JsonArray) {
-                    var jArray = cont.getOrThrow().asArray()
+                if (contValue is JsonArray) {
+                    var jArray = contValue.asArray()
                     for (i in 0..jArray.size()) {
                         addIndex(jArray, tree, pos, index, id, i.toString(), _append)
                     }
                 } else {
                     position++
                     k = tree[position]
-                    addIndex(cont.getOrThrow(), tree, position, index, id, k, _append)
+                    addIndex(contValue, tree, position, index, id, k, _append)
                 }
             }
         }
@@ -161,12 +162,10 @@ public class Document {
                         if (_append == false && !arr.contains(idd)) {
                             arr.append(idd)
                             if (this.fastupdate) {
-                                var tmp = this.register.get(idd)
-                                if (tmp.isNone()) {
-                                    this.register[idd] = ArrayList<ArrayList<String>>()
-                                    tmp = this.register[idd]
+                                var tmp = this.register.getOrDefault(idd){=>Boxdata("")}
+                                for (i in 0..arr.size) {
+                                    tmp.append(Boxdata(arr[i]))
                                 }
-                                tmp.getOrThrow().append(arr)
                             }
                         }
                     }
@@ -354,10 +353,7 @@ public class Document {
                 opt.append(rres)
                 return opt
             }
-            var str = ##"{"field":""##+ result_field[w] + ##"","result": "## + rres.toString() + ##"}"##
-            var optArr = ArrayList<String>()
-            optArr.append(str)
-            result.set(w, optArr)
+            result.set(w, ArrayList<String>(##"{"field":""##+ result_field[w] + ##"","result": "## + rres.toString() + ##"}"##))
         }
         return result
     }
@@ -405,24 +401,55 @@ public class Document {
         return this
     }
 
-    public func addASync(content: Content, callback: CallbackFunc, id!: ?String = None): Unit {
-        spawn { callback(this.add(content, id: id)) }
+    public func addASync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Future<Unit> {
+        let future: Future<Unit> = spawn {
+            if (callback.isNone()) {
+                this.add(content, id: id)
+            } else {
+                callback.getOrThrow()(this.add(content, id: id))
+            }
+        }
+        return future
     }
 
-    public func appendASync(content: Content, callback: CallbackFunc, id!: ?String = None): Unit {
-        spawn { callback(this.append(content, id: id)) }
+    public func appendASync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Future<Unit> {
+        let future: Future<Unit> = spawn {
+            if (callback.isNone()) {
+                this.append(content, id: id)
+            } else {
+                callback.getOrThrow()(this.append(content, id: id))
+            }
+        }
+        return future
     }
 
-    public func updateASync(content: Content, callback: CallbackFunc, id!: ?String = None): Unit {
-        spawn { callback(this.update(content, id: id)) }
+    public func updateASync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Future<Unit> {
+        let future: Future<Unit> = spawn {
+            if (callback.isNone()) {
+                this.update(content, id: id)
+            } else {
+                callback.getOrThrow()(this.update(content, id: id))
+            }
+        }
+        return future
     }
 
-    public func removeASync(id: String, callback: CallbackFunc): Unit {
-        spawn { callback(this.remove(id)) }
+    public func removeASync(id: String, callback!: ?CallbackFunc = None): Future<Unit> {
+        let future: Future<Unit> = spawn {
+            if (callback.isNone()) {
+                this.remove(id)
+            } else {
+                callback.getOrThrow()(this.remove(id))
+            }
+        }
+        return future
     }
 
-    public func searchASync(callback: CallbackSearchFunc, query!: String = "", options!: SearchOptions = SearchOptions()): Unit {
-        spawn { callback(this.search(query: query, options: options)) }
+    public func searchASync(callback: CallbackSearchFunc, query!: String = "", options!: SearchOptions = SearchOptions()): Future<Unit> {
+        let future: Future<Unit> = spawn {
+            callback(this.search(query: query, options: options)) 
+        }
+        return future
     }
 
     public func exportDocument(_: String, callback: CallbackExport, index_doc!: Int64 = 0, index!: Int64 = 0): Unit {
@@ -498,6 +525,7 @@ public class Document {
         }
     }
 }
+
 public type CallbackFunc = (Document) -> Unit
 public type CallbackSearchFunc = (ArrayList<ArrayList<String>>) -> Unit
 public type CallbackExport = (id: String, pojo: FlexSearchPojo) -> Unit

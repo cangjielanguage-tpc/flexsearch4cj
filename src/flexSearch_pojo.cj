@@ -16,8 +16,8 @@ public class FlexSearchPojo {
         }
     }
 
-    var _register: HashMap<String, ArrayList<ArrayList<String>>> = HashMap<String, ArrayList<ArrayList<String>>>()
-    public mut prop register: HashMap<String, ArrayList<ArrayList<String>>> {
+    var _register: Boxdata = Boxdata()
+    public mut prop register: Boxdata {
         get() {
             _register
         }

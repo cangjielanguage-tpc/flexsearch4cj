@@ -21,7 +21,7 @@ public class IndexTestremoveReadme {
         var Indexs11 = IndexOptions()
         Indexs11.fastupdate = false
         let res = Indexs(Indexs11)
-        res.add("1",JsonString("a aa aaa"))
+        res.add("1","a aa aaa")
         try {
           res.remove("1")
         } catch(e: Exception) {

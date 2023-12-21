@@ -62,7 +62,7 @@ public class TestsCaches {
         sppp.resolution= 100
         sppp.tokenize= "full"
         var res = Indexs(sppp)
-        res.add("sad999999999999",JsonString("外卖小房地产哥7万元小城买房"))
+        res.add("sad999999999999","外卖小房地产哥7万元小城买房")
         var sw = ConfigClass()
         var sw6 = LangAdvanced()
         var sw1 = LangBalance()
@@ -80,7 +80,7 @@ public class TestsCaches {
         sppp.optimize= false
         sppp.tokenize= "reverse"
         var res = Indexs(sppp)
-        res.add("sad",JsonString("666"))
+        res.add("sad","666")
         @Assert(res.contain("sad"), true)
     }
 
@@ -89,7 +89,7 @@ public class TestsCaches {
         sppp.optimize= false
         sppp.tokenize= "forward"
         var res = Indexs(sppp)
-        res.add("sad",JsonString("666"))
+        res.add("sad","666")
         @Assert(res.contain("sad"), true)
     }
 }

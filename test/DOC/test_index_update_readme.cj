@@ -21,9 +21,9 @@ public class IndexTestupdateReadme {
         var Indexs11 = IndexOptions()
         Indexs11.fastupdate = false
         let res = Indexs(Indexs11)
-        res.append("1",JsonString("a aa"))
+        res.append("1","a aa")
         try {
-          res.update("1",JsonString("udpateIndex"))
+          res.update("1","udpateIndex")
         } catch(e: Exception) {
           flag = 1
         }
