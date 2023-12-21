@@ -88,7 +88,7 @@ public class Indexs <: IndexInterface{
                     }else {
                         term = contents[i]
                     }
-                    var term_length = term.size
+                    var term_length = term.toRuneArray().size
 
                     if(!term.isEmpty() && (term_length >= this.minlength) && (depth || !dupes.contains(term))){
                         var score = get_score(resolution, length, i)
@@ -102,7 +102,7 @@ public class Indexs <: IndexInterface{
                                             if((y - x) >= this.minlength){
 
                                                 var partial_score = get_score(resolution, length, i, term_length:term_length, x:x)
-                                                token = term[x..y]
+                                                token = String(term.toRuneArray()[x..y])
                                                 this.push_index(dupes, token, partial_score, id,append: _append)
                                             }
                                             y--
@@ -659,6 +659,71 @@ public class Indexs <: IndexInterface{
         spawn {
             callback(this.search(querys:querys,limits:limits,options:options))
         }
+    }
+
+    private func asyncIndex(callback: CallbackExport, key: String, index_doc: Int64, index: Int64, data: FlexSearchPojo): Unit {
+        spawn {
+            callback(key, data)
+            var ind = index
+            ind++
+            this.exportIndex(key, callback, index_doc, index: ind)
+        }
+    }
+
+    public func importIndex(key: String, data: FlexSearchPojo): Unit {
+        let keys = key.split(".")
+        var k = keys[keys.size -1]
+        match (k) {
+            case "cfg" =>
+                this.optimize = data.opt ?? false
+            case "reg" =>
+                this.fastupdate = false
+                this.register = data.register
+            case "map" =>
+                this.map = data.map
+            case "ctx" =>
+                this.ctx = data.ctx
+            case _ => ()
+        }
+    }
+
+    public func exportIndex(field: String, callback: CallbackExport, index_doc: Int64 , index!: Int64 = 0): Bool {
+        var key: String =""
+        var data = FlexSearchPojo()
+        match (index) {
+            case 0 =>
+                key = "reg"
+                if(this.fastupdate){
+                    for((keys,_) in this.register){
+                        data.register.put(keys, ArrayList<ArrayList<String>>(ArrayList<String>("")))
+                    }
+                }else {
+                    data.register=this.register
+                }
+            case 1 =>
+                key = "cfg"
+                data.doc = 0
+                if(this.optimize) {
+                    data.opt= true
+                }else {
+                    data.opt= false
+                }
+            case 2 =>
+                key = "map"
+                data.map = this.map
+            case 3 =>
+                key = "ctx"
+                data.ctx = this.ctx
+            case _ => return false
+        }
+        var fields = field
+        if (field.isEmpty()) {
+            fields = key
+        }else {
+            fields = field + "." + key
+        }
+        asyncIndex(callback, fields, index_doc, index, data)
+        return true
     }
 
 }

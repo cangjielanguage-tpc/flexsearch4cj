@@ -424,6 +424,80 @@ public class Document {
     public func searchASync(callback: CallbackSearchFunc, query!: String = "", options!: SearchOptions = SearchOptions()): Unit {
         spawn { callback(this.search(query: query, options: options)) }
     }
+
+    public func exportDocument(_: String, callback: CallbackExport, index_doc!: Int64 = 0, index!: Int64 = 0): Unit {
+        if (index_doc < this.field.size) {
+            spawn {
+                var field: String = this.field[index_doc]
+                var idx: Indexs = this.index[field]
+                if (index > 0) {
+                    if (!idx.exportIndex(field.replace(":", "-"),callback, index_doc, index:index)) {
+                        var indoc = index_doc
+                        var ind = index
+                        indoc++
+                        ind = 1
+                    }
+                } else {
+                    if (!idx.exportIndex("",callback, index_doc, index:index)) {
+                        var indoc = index_doc
+                        var ind = index
+                        indoc++
+                        ind = 1
+                    }
+                }
+            }
+        } else {
+            var key: String
+            var data: FlexSearchPojo = FlexSearchPojo()
+            match (index) {
+                case 1 =>
+                    key = "tag"
+                    data.tagindex = this.tagindex
+                case 2 =>
+                    key = "store"
+                    data.store = this.store
+                case _ =>
+                    return
+            }
+            asyncDocument(callback, key, index_doc, index, data)
+        }
+    }
+
+    private func asyncDocument(callback: CallbackExport, key: String, index_doc: Int64, index: Int64, data: FlexSearchPojo): Unit {
+        spawn {
+            callback(key, data)
+            var ind = index
+            ind++
+            this.exportDocument(key, callback, index_doc: index_doc, index: ind)
+        }
+    }
+
+    public func importDocument(key: String, data: FlexSearchPojo): Unit {
+        var k = key
+        match (k) {
+            case "tag" =>
+                this.tagindex = data.tagindex
+            case "reg" =>
+                this.fastupdate = false
+                this.register = data.register
+                var index: Indexs
+                for (i in 0..this.field.size) {
+                    index = this.index[this.field[i]]
+                    index.register = data.register
+                    index.fastupdate = false
+                }
+            case "store" =>
+                this.store = data.store
+            case _ =>
+                let keys: Array<String> = k.split(".")
+                let field: String = keys[0]
+                k = keys[1]
+                if (!field.isEmpty() && !k.isEmpty()) {
+                    this.index[field].importIndex(k, data)
+                }
+        }
+    }
 }
 public type CallbackFunc = (Document) -> Unit
 public type CallbackSearchFunc = (ArrayList<ArrayList<String>>) -> Unit
+public type CallbackExport = (id: String, pojo: FlexSearchPojo) -> Unit
