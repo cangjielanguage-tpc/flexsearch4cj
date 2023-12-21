@@ -6,7 +6,6 @@ package flexSearch4cj
 from encoding import json.*
 
 public open class IndexOptions {
-
     var _cache: CacheClass = CacheClass(-1)
     public mut prop cache: CacheClass {
         get() {
@@ -27,7 +26,7 @@ public open class IndexOptions {
         }
     }
 
-    var _encode: encodefunc = LangDefault.encode
+    var _encode: encodefunc = LangLatinDefault.encode
     public mut prop encode: encodefunc {
         get() {
             _encode
@@ -136,6 +135,46 @@ public open class IndexOptions {
             this._boost = v
         }
     }
+
+    var _lang: ?String = None
+    public mut prop lang: ?String {
+        get() {
+            _lang
+        }
+        set(v) {
+            this._lang = v
+        }
+    }
+
+    var _stemmer: ?HashMap<String, String> = None
+    public mut prop stemmer: ?HashMap<String, String> {
+        get() {
+            _stemmer
+        }
+        set(v) {
+            this._stemmer = v
+        }
+    }
+
+    var _matcher: ?HashMap<String, String> = None
+    public mut prop matcher: ?HashMap<String, String> {
+        get() {
+            _matcher
+        }
+        set(v) {
+            this._matcher = v
+        }
+    }
+
+    var _filter: ?ArrayList<String> = None
+    public mut prop filter: ?ArrayList<String> {
+        get() {
+            _filter
+        }
+        set(v) {
+            this._filter = v
+        }
+    }
 }
 
 let memoryOption: IndexOptionsForDocumentSearch = {
@@ -235,6 +274,10 @@ public class IndexOptionsForDocumentSearch <: IndexOptions {
         opt.contextDepth = contextDepth
         opt.contextResolution = contextResolution
         opt.contextBidirectional = contextBidirectional
+        opt.lang = lang
+        opt.stemmer = stemmer
+        opt.matcher = matcher
+        opt.filter = filter
         opt
     }
 }
@@ -259,7 +302,6 @@ public class IndexResultUnit {
 }
 
 public open class IndexSearchOptions {
-
     var _limit: Int64 = 100
     public mut prop limit: Int64 {
         get() {
@@ -301,13 +343,11 @@ public open class IndexSearchOptions {
     }
 }
 
-public type encodefunc = (String)->ArrayList<String>
+public type encodefunc = (String) -> ArrayList<String>
 public class encode{
 
-    public static let DEFAULT_ENCODE_FUNC: encodefunc = LangDefault.encode
-    public static let DEFAULT_opt: encodefunc = LangDefault.encode
+    public static let DEFAULT_ENCODE_FUNC: encodefunc = LangLatinDefault.encode
+    public static let DEFAULT_opt: encodefunc = LangLatinDefault.encode
     
 }
 public type boostfunc = (ArrayList<String>, String, Int64) -> Float64
-
-

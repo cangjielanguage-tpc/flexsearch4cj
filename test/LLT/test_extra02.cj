@@ -21,22 +21,23 @@ main(): Int64 {
 public class TestIndex {
  @TestCase
     public func testIndex01(): Unit {
-        let res = Index.pipeline("dqeqwddad78797",ArrayList<String>("dsad"),Regex("\\as"),false)
+        let res = pipeline("dqeqwddad78797",[(Regex("dsad"),"")],Regex("\\as"),false)
         @Assert(res.toString(), "[dqeqwddad78797]")
     }
 
     public func testIndex02(): Unit {
-        let res = Index.pipeline("dqeqwddad78797",ArrayList<Regex>(Regex("\\s+")),Regex("\\qw"),false)
+        let res = pipeline("dqeqwddad78797",[(Regex("\\s+"),"")],Regex("\\qw"),false)
         @Assert(res.toString(), "[dqe, ddad78797]")
     }
 
     public func testIndex03(): Unit {
-        let res = Index.replace("dqeqwddad78797",ArrayList<String>("78"))
-        @Assert(res.toString(), "dqeqwddad78797")
+        let res = replace("dqeqwddad78797",[(Regex("78"),"")])
+        // @Assert(res.toString(), "dqeqwddad78797")
+        @Assert(res.toString(), "dqeqwddad797")
     }
 
     public func testIndex04(): Unit {
-        let res = Index.replace("dqeqwddad78797",ArrayList<Regex>(Regex("\\s+")))
+        let res = replace("dqeqwddad78797",[(Regex("\\s+"),"")])
         @Assert(res.toString(), "dqeqwddad78797")
     }
 
@@ -44,9 +45,9 @@ public class TestIndex {
         var sc1 = ArrayList<String>()
         sc1.append("dsad")
         sc1.append("7897")
-        var sc2 = HashMap<String, String>()
-        sc2.put("dsad", "dasqqw")
-        let res = Index.filter(sc1,sc2)
+        var sc2 = HashMap<String, Int>()
+        sc2.put("dsad", 1)
+        let res = filter(sc1,sc2)
         @Assert(res.toString(), "[7897]")
     }
 

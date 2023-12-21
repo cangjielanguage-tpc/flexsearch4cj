@@ -6,8 +6,8 @@ package flexSearch4cj
 
 from std import collection.*
 
-public class Langde {
-    public let filter: Array<String> = [
+public class LangDE <: LanguageOptions {
+    static let _filter: ArrayList<String> = ArrayList([
         "aber",
         "als",
         "am",
@@ -137,9 +137,9 @@ public class Langde {
         "zum",
         "zur",
         "über"
-    ]
+    ])
 
-    public let stemmer: HashMap<String, String> = HashMap<String, String>(
+    static let _stemmer: HashMap<String, String> = HashMap<String, String>(
         [
             ("niss", ""),
             ("isch", ""),
@@ -163,4 +163,22 @@ public class Langde {
             ("s", "")
         ]
     )
+
+    static let _matcher: HashMap<String, String> = HashMap()
+
+    public prop stemmer: HashMap<String, String> {
+        get() {
+            _stemmer
+        }
+    }
+    public prop filter: ArrayList<String> {
+        get() {
+            _filter
+        }
+    }
+    public prop matcher: HashMap<String, String> {
+        get() {
+            _matcher
+        }
+    }
 }

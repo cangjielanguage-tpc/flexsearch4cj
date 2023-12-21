@@ -7,16 +7,15 @@ package flexSearch4cj
 from std import collection.*
 from std import regex.*
 
-public open class LangDefault {
-
+public open class LangLatinDefault {
     public static var rtl: Bool = false
     public static var tokenize: String = ""
 
-    protected static func encode(str: String): ArrayList<String> {
-        let res = Index.pipeline(
-            ("" + str).toAsciiLower(),
-            false,
-            Index.regex_whitespace,
+    public static func encode(str: String): ArrayList<String> {
+        let res = pipeline(
+            str.toAsciiLower(),
+            None,
+            regex_whitespace,
             false
         )
         return res

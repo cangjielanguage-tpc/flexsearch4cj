@@ -19,14 +19,14 @@ public class LangTest {
     @TestCase
     public func LangTest1(): Unit {
         let data = "addddddbddddddda"
-        let src = Index.regex("b").matcher(data).split()
+        let src = regex("b").matcher(data).split()
         @Assert(src.size, 2)
     }
 
     @TestCase
     public func LangTest2(): Unit {
         let data = "addddddaddddddda"
-        let src = Index.regex("d").matcher(data).replace("-")
+        let src = regex("d").matcher(data).replace("-")
         @Assert(src, "a-dddddaddddddda")
     }
     
