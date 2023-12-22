@@ -392,37 +392,37 @@ public class Document {
     /*
      * 将文档内容添加到 document 对象中的异步方法
      * @param content - 待添加的文档内容
-     * @param callback - 异步回调函数
+     * @param callback - 异步回调函数，命名参数。若不传，则默认为 None，则不进行回调；若传入实际回调函数，则执行回调函数
      * @param id - 文档标识符，用于唯一地标识文档。id 为命名参数，若不传，则默认 id 为 None；若传入实际 id 值，则将此 id 值作为唯一标识符
      *
      */
-    public func addASync(content: Content, callback: CallbackFunc, id!: ?String = None): Unit
+    public func addASync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Unit
 
     /*
      * 将文档内容追加到 document 对象中的异步方法
      * @param content - 待追加的文档内容
-     * @param callback - 异步回调函数
+     * @param callback - 异步回调函数，命名参数。若不传，则默认为 None，则不进行回调；若传入实际回调函数，则执行回调函数
      * @param id - 文档标识符，用于唯一地标识文档。id 为命名参数，若不传，则默认 id 为 None；若传入实际 id 值，则将此 id 值作为唯一标识符
      *
      */
-    public func appendASync(content: Content, callback: CallbackFunc, id!: ?String = None): Unit {
+    public func appendASync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Unit {
 
     /*
      * 将文档内容更新到 document 对象中的异步方法
      * @param content - 待更新的文档内容
-     * @param callback - 异步回调函数
+     * @param callback - 异步回调函数，命名参数。若不传，则默认为 None，则不进行回调；若传入实际回调函数，则执行回调函数
      * @param id - 文档标识符，用于唯一地标识文档。id 为命名参数，若不传，则默认 id 为 None；若传入实际 id 值，则将此 id 值作为唯一标识符
      *
      */
-    public func updateASync(content: Content, callback: CallbackFunc, id!: ?String = None): Unit
+    public func updateASync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Unit
 
     /*
      * 根据 id 删除 document 中的特定文档内容的异步方法
      * @param id - 文档标识符，用于唯一地标识文档
-     * @param callback - 异步回调函数
+     * @param callback - 异步回调函数，命名参数。若不传，则默认为 None，则不进行回调；若传入实际回调函数，则执行回调函数
      *
      */
-    public func removeASync(id: String, callback: CallbackFunc): Unit
+    public func removeASync(id: String, callback!: ?CallbackFunc): Unit
 
     /*
      * 在 document 文档中执行搜索操作的异步方法
@@ -431,12 +431,31 @@ public class Document {
      * @param options - 传入 document 搜索索引可选项，它定义了根据什么选项来搜索文档和最终要返回什么内容
      *
      */
-    public func searchASync(callback: CallbackSearchFunc, query!: String = "", options!: SearchOptions = SearchOptions()): Unit
+    public func searchASync(query!: String = "", callback!: ?CallbackSearchFunc, options!: SearchOptions = SearchOptions()): Unit
+
+    /*
+     * 用于 document 文档导出功能
+     * @param callback - 回调函数，当导出完成或发生错误时会被调用
+     * @param index_doc - 一个索引或计数器，用于跟踪当前正在导出的文档，命名参数，默认值为 0
+     * @param index - 另一个索引或计数器，用于选择要导出的字段或数据类型，命名参数，默认值为 0
+     *
+     */
+    public func exportDocument(_: String, callback: CallbackExport, index_doc!: Int64 = 0, index!: Int64 = 0): Unit
+
+    /*
+     * 用于 document 文档导入功能
+     * @param key - 用于指定要导入的数据类型或字段
+     * @param data - 要导入的数据
+     *
+     */
+    public func importDocument(id: String, document: FlexSearchPojo): Unit
 
     // 异步回调函数，适用于 add、append、update、remove 方法
     public type CallbackFunc = (Document) -> Unit
     // 异步回调函数，适用于 search 方法
     public type CallbackSearchFunc = (ArrayList<ArrayList<String>>) -> Unit
+    // 异步导出方法，适用于 export 方法
+    public type CallbackExport = (id: String, pojo: FlexSearchPojo) -> Unit
 }
 ```
 
