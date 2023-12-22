@@ -163,9 +163,11 @@ public class Document {
                             arr.append(idd)
                             if (this.fastupdate) {
                                 var tmp = this.register.getOrDefault(idd){=>Boxdata("")}
-                                for (i in 0..arr.size) {
-                                    tmp.append(Boxdata(arr[i]))
+                                var temps = Boxdata("")
+                                for (i in arr) {
+                                    temps.append(Boxdata(i))
                                 }
+                                tmp.append(temps)
                             }
                         }
                     }
@@ -522,7 +524,7 @@ public class Document {
             case _ =>
                 let keys: Array<String> = k.split(".")
                 let field: String = keys[0]
-                k = keys[1]
+                k = keys.get(1) ?? ""
                 if (!field.isEmpty() && !k.isEmpty()) {
                     this.index[field].importIndex(k, document)
                 }
