@@ -16,15 +16,15 @@ public class LangTest {
 
     @TestCase
     public func LangTest1(): Unit {
-        let src = Index.normalize("sdfewqt------")
-        let src2 = Index.normalize("你好，中国")
+        let src = normalize("sdfewqt------")
+        let src2 = normalize("你好，中国")
         @Assert(src, "sdfewqt------")
     }
 
     @TestCase
     public func LangTest2(): Unit {
-        let src = Index.normalize("--*//++++++++")
-        let src2 = Index.normalize("@#￥￥#%&…………&（）")
+        let src = normalize("--*//++++++++")
+        let src2 = normalize("@#￥￥#%&…………&（）")
         @Assert(src, "--*//++++++++")
     }
 }

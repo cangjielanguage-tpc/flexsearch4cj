@@ -22,49 +22,49 @@ public class CommonTest {
 
     @TestCase
     public func CommonTest1(): Unit {
-        let src = Langat().filter
+        let src = LangAT().filter
         @Assert(src.size, 129)
     }
 
     @TestCase
     public func CommonTest2(): Unit {
-        let src = Langat().stemmer
+        let src = LangAT().stemmer
         @Assert(src.size, 18)
     }
 
     @TestCase
     public func CommonTest3(): Unit {
-        let src = Langde().filter
+        let src = LangDE().filter
         @Assert(src.size, 129)
     }
 
     @TestCase
     public func CommonTest4(): Unit {
-        let src = Langde().stemmer
+        let src = LangDE().stemmer
         @Assert(src.size, 20)
     }
 
     @TestCase
     public func CommonTest5(): Unit {
-        let src = Langen().filter
+        let src = LangEN().filter
         @Assert(src.size, 174)
     }
 
     @TestCase
     public func CommonTest6(): Unit {
-        let src = Langen().stemmer
+        let src = LangEN().stemmer
         @Assert(src.size, 46)
     }
 
     @TestCase
     public func CommonTest7(): Unit {
-        let src = Langus().filter
+        let src = LangUS().filter
         @Assert(src.size, 174)
     }
 
     @TestCase
     public func CommonTest8(): Unit {
-        let src = Langus().stemmer
+        let src = LangUS().stemmer
         @Assert(src.size, 46)
     }
 }

@@ -7,7 +7,7 @@ package flexSearch4cj
 from std import collection.*
 from std import regex.*
 
-public open class LangCyrillic {
+public open class LangCyrillicDefault {
     public static var rtl: Bool = false
 
     public static var tokenize: String = ""
@@ -15,11 +15,10 @@ public open class LangCyrillic {
     private static let regex_c: Regex = Regex("[\\x00-\\x7F]+")
     private static let split_c: Regex = Regex("\\s+")
 
-    
-    protected static func encode(str: String): ArrayList<String> {
-        let res = Index.pipeline(
+    public static func encode(str: String): ArrayList<String> {
+        let res = pipeline(
             regex_c.matcher(str).replaceAll(" "),
-            false,
+            None,
             split_c,
             false
         )

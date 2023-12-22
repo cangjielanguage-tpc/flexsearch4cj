@@ -24,9 +24,10 @@ public class TestGlobal01 {
 
     @TestCase
     public func testRegisterLanguage(): Unit {
-        Global.registerLanguage("ls", "US")
+        let langus = LangUS()
+        Global.registerLanguage("ls", langus)
         let res = Global.globalLang.get("ls")
-        @Assert(res.getOrThrow(), "US")
+        @Assert(refEq((res.getOrThrow() as LangUS).getOrThrow(), langus))
     }
     
 }

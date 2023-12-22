@@ -21,45 +21,45 @@ main(): Int64 {
 public class TestIndex {
  @TestCase
     public func testIndex01(): Unit {
-        var s1 = Index()
+        // var s1 = Index()
         IndexInterface.matcher = ArrayList<Regex>(Regex("\\s+"))
         IndexInterface.stemmer = ArrayList<Regex>(Regex("\\s+"))
-        let res = Index.pipeline("dqeqwddad78797",true,true,true)
+        let res = pipeline("dqeqwddad78797",None,None,true)
         @Assert(res.toString(), "[dqeqwdad78797]")
     }
 
     public func testIndex02(): Unit {
-        var s1 = Index()
+        // var s1 = Index()
         IndexInterface.matcher = ArrayList<Regex>(Regex("\\s+"))
         IndexInterface.stemmer = ArrayList<Regex>(Regex("\\s+"))
-        let res = Index.pipeline("dqeqwddad78797",false,false,false)
+        let res = pipeline("dqeqwddad78797",None,None,false)
         @Assert(res.toString(), "[dqeqwddad78797]")
     }
 
     public func testIndex03(): Unit {
         IndexInterface.matcher = ArrayList<Regex>(Regex("\\s+"))
         IndexInterface.stemmer = ArrayList<Regex>(Regex("\\s+"))
-        let res = Index.pipeline("dqeqwddad78797",false,false,false)
+        let res = pipeline("dqeqwddad78797",None,None,false)
         @Assert(res.toString(), "[dqeqwddad78797]")
     }
 
     public func testIndex04(): Unit {
-        let res = Index.pipeline("dqeqwddad78797",ArrayList<String>("dsad"),false,false)
+        let res = pipeline("dqeqwddad78797",[(Regex("dsad"),"")],None,false)
         @Assert(res.toString(), "[dqeqwddad78797]")
     }
 
     public func testIndex05(): Unit {
-        let res = Index.pipeline("dqeqwddad78797",ArrayList<Regex>(Regex("\\s+")),false,false)
+        let res = pipeline("dqeqwddad78797",[(Regex("\\s+"),"")],None,false)
         @Assert(res.toString(), "[dqeqwddad78797]")
     }
 
     public func testIndex06(): Unit {
-        let res = Index.pipeline("dqeqwddad78797",ArrayList<String>("dsad"),"false",false)
+        let res = pipeline("dqeqwddad78797",[(Regex("dsad"),"")],None,false)
         @Assert(res.toString(), "[dqeqwddad78797]")
     }
 
     public func testIndex07(): Unit {
-        let res = Index.pipeline("dqeqwddad78797",ArrayList<Regex>(Regex("\\s+")),"dsa",false)
+        let res = pipeline("dqeqwddad78797",[(Regex("\\s+"),"")],Regex("dsa"),false)
         @Assert(res.toString(), "[dqeqwddad78797]")
     }
 }

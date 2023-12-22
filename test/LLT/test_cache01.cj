@@ -64,8 +64,8 @@ public class TestsCaches {
         var res = Indexs(sppp)
         res.add("sad999999999999","外卖小房地产哥7万元小城买房")
         var sw = ConfigClass()
-        var sw6 = LangAdvanced()
-        var sw1 = LangBalance()
+        var sw6 = LangLatinAdvanced()
+        var sw1 = LangLatinBalance()
         var scc  =LangExtras.encodes("")
         var src1= CacheClasses(100)
         src1.sets("0","das")
@@ -115,7 +115,7 @@ public class CacheClasses <: CacheClass {
     }
 }
 
-public open class LangExtras <: LangExtra {
+public open class LangExtras <: LangLatinExtra {
 
     protected static func encodes(str1: String): ArrayList<String> {
          return LangExtras.encode(str1)

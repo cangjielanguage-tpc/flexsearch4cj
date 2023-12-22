@@ -1,6 +1,11 @@
 package flexSearch4cj
 from std import regex.*
 from std import math.*
+
+let ThreadLocalStemmer: ThreadLocal<ArrayList<(String, String)>> = ThreadLocal()
+let ThreadLocalMatcher: ThreadLocal<ArrayList<(String, String)>> = ThreadLocal()
+let ThreadLocalFilter: ThreadLocal<HashMap<String, Int>> = ThreadLocal()
+
 public class Indexs <: IndexInterface{
 
     public var register: Boxdata
@@ -58,6 +63,27 @@ public class Indexs <: IndexInterface{
             this.ctx = Boxdata()
         }
         this.rtl=options.rtl
+
+        let lang: ?LanguageOptions = match (options.lang) {
+            case Some(v) => Global.globalLang.get(v)
+            case _ => None
+        }
+        if (let Some(v) <- options.stemmer) {
+            ThreadLocalStemmer.set(initStemmerOrMatcher(v, true))
+        } else if (let Some(v) <- lang?.stemmer) {
+            ThreadLocalStemmer.set(initStemmerOrMatcher(v, true))
+        }
+        if (let Some(v) <- options.matcher) {
+            ThreadLocalMatcher.set(initStemmerOrMatcher(v, false))
+        } else if (let Some(v) <- lang?.matcher) {
+            ThreadLocalMatcher.set(initStemmerOrMatcher(v, false))
+        }
+        if (let Some(v) <- options.filter) {
+            ThreadLocalFilter.set(initFilter(v))
+        } else if (let Some(v) <- lang?.filter) {
+            ThreadLocalFilter.set(initFilter(v))
+        }
+
         if(ConfigClass.SUPPORT_CACHE){
             this.cache =options.cache
         }

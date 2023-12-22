@@ -6,21 +6,19 @@ package flexSearch4cj
 
 from std import regex.*
 
-public open class CjkDefault {
-    
+public open class LangCjkDefault {
     public static var rtl: Bool = false
     public static var tokenize: String = "strict"
-    public static let ec: CjkDefault = CjkDefault()
+    public static let ec: LangCjkDefault = LangCjkDefault()
     public static let regex: Regex = Regex("[\\x00-\\x7F]+")
 
-    protected static func encode(str: String): ArrayList<String> {
-        let res = Index.pipeline(
-                regex.matcher(str).replaceAll(""),
-                false,
-                "",
-                false
+    public static func encode(str: String): ArrayList<String> {
+        let res = pipeline(
+            regex.matcher(str).replaceAll(""),
+            None,
+            Regex(""),
+            false
         )
         return res
     }
-
 }

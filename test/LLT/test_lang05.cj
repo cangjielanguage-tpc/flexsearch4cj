@@ -20,29 +20,29 @@ public class LangTest {
     @TestCase
     public func LangTest1(): Unit {
         let data1: ArrayList<String> = ArrayList<String>(4)
-        let data: HashMap<String, String> = HashMap<String, String>()
-        data.put("a","ads69")
-        let src = Index.filter(data1,data)
+        let data: HashMap<String, Int> = HashMap<String, Int>()
+        data.put("a",6)
+        let src = filter(data1,data)
         @Assert(src.size, 0)
     }
 
     @TestCase
     public func LangTest2(): Unit {
         let data1: ArrayList<String> = ArrayList<String>(5)
-        let data: HashMap<String, String> = HashMap<String, String>()
-        data.put("你好，中国","ads69")
-        data.put("你好，中国---++++","ads69++++")
-        let src = Index.filter(data1,data)
+        let data: HashMap<String, Int> = HashMap<String, Int>()
+        data.put("你好，中国",6)
+        data.put("你好，中国---++++",9)
+        let src = filter(data1,data)
         @Assert(src.size, 0)
     }
 
     @TestCase
     public func LangTest3(): Unit {
         let data1: ArrayList<String> = ArrayList<String>(10)
-        let data: HashMap<String, String> = HashMap<String, String>()
-        data.put("你好，中国","ads69")
-        data.put("你好，中国---++++","ads69++++")
-        let src = Index.filter(data1,data)
+        let data: HashMap<String, Int> = HashMap<String, Int>()
+        data.put("你好，中国",1)
+        data.put("你好，中国---++++",2)
+        let src = filter(data1,data)
         @Assert(src.size, 0)
     }
     
@@ -50,11 +50,11 @@ public class LangTest {
     @TestCase
     public func LangTest4(): Unit {
         let data1: ArrayList<String> = ArrayList<String>(10)
-        let data: HashMap<String, String> = HashMap<String, String>()
-        data.put("你好，中国","ads69")
-        data.put("你好，中国---++++","ads69++++")
-        data.put("--*//++++++++","ads69++++")
-        let src = Index.filter(data1,data)
+        let data: HashMap<String, Int> = HashMap<String, Int>()
+        data.put("你好，中国",6)
+        data.put("你好，中国---++++",9)
+        data.put("--*//++++++++",69)
+        let src = filter(data1,data)
         @Assert(src.size, 0)
     }
     
