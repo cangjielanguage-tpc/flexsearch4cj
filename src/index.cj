@@ -50,15 +50,15 @@ public class Indexs <: IndexInterface{
 
         this.boost = options.boost
         if(this.optimize) {
-            this.map = Boxdata(resolution){_ =>Boxdata("")}
+            this.map = Boxdata(resolutions){_ =>Boxdata("")}
         }else {
             this.map = Boxdata()
         }
-        resolution=options.contextResolution
+        resolutions=options.contextResolution
         this.resolution_ctx = options.contextResolution
 
         if(this.optimize) {
-            this.ctx = Boxdata(resolution){_ =>Boxdata("")}
+            this.ctx = Boxdata(resolutions){_ =>Boxdata("")}
         }else {
             this.ctx = Boxdata()
         }
@@ -561,29 +561,34 @@ public class Indexs <: IndexInterface{
        return this.remove(id).add(id, content)
     }
 
-    public func remove(id: String, _skip_deletion!: Option<Bool> = None): Indexs{
-        var refs = this.register.getOrDefault(id){=>Boxdata("")}
-        if(!refs.toString().isEmpty()){
-            if(this.fastupdate){
-                if (refs.isArr()) {
-                    for(i in 0..refs.arr.size){
-                        var tmp = refs.arr[i]
-                        tmp.splice(tmp.indexOf(id), 1)
+    public func remove(id: String): Indexs {
+        return this.remove(id,None)
+    }
+    protected func remove(id: String, _skip_deletion: Option<Bool>): Indexs{
+        if(this.register.contains(id)) {
+            var refs = this.register.getOrDefault(id){=>Boxdata("")}
+            if(!refs.toString().isEmpty()){
+                if(this.fastupdate){
+                    if (refs.isArr()) {
+                        for(i in 0..refs.arr.size){
+                            var tmp = refs.arr[i]
+                            tmp.splice(tmp.indexOf(id), 1)
+                        }
+                    }
+                } else{
+                    remove_index(this.map, id, this.resolution, this.optimize)
+                    if(this.depth != 0){
+                        remove_index(this.ctx, id, this.resolution_ctx, this.optimize)
                     }
                 }
-            } else{
-                remove_index(this.map, id, this.resolution, this.optimize)
-                if(this.depth != 0){
-                    remove_index(this.ctx, id, this.resolution_ctx, this.optimize)
+
+
+                if (!(_skip_deletion.isSome() && _skip_deletion.getOrThrow())) {
+                    this.register.remove(id)
                 }
-            }
-            
-            
-            if (!(_skip_deletion.isSome() && _skip_deletion.getOrThrow())) {
-                this.register.remove(id)
-            }
-            if(ConfigClass.SUPPORT_CACHE && this.cache.isSome()){
-                this.cache.getOrThrow().del(id)
+                if(ConfigClass.SUPPORT_CACHE && this.cache.isSome()){
+                    this.cache.getOrThrow().del(id)
+                }
             }
         }
         return this
@@ -643,53 +648,63 @@ public class Indexs <: IndexInterface{
         return count
     }
 
-    public func addAsync(id: String, content: String, callback!: ?callbackfunc = None): Future<Unit> {
-        let fut: Future<Unit> = spawn {
+    public func addAsync(id: String, content: String, callback!: ?callbackfunc = None): Future<Indexs> {
+        let fut: Future<Indexs> = spawn {
             if (callback.isSome()) {
                 callback.getOrThrow()(this.add(id,content))
             }else {
                 this.add(id,content)
             }
+            return this
         }
         return fut
     }
 
-    public func appendAsync(id: String, content: String, callback!: ?callbackfunc = None): Future<Unit> {
-        let fut: Future<Unit> = spawn {
+    public func appendAsync(id: String, content: String, callback!: ?callbackfunc = None): Future<Indexs> {
+        let fut: Future<Indexs> = spawn {
             if (callback.isSome()) {
                 callback.getOrThrow()(this.append(id,content))
             }else {
                 this.append(id,content)
             }
+            return this
         }
         return fut
     }
 
-    public func updateAsync(id: String, content: String, callback!: ?callbackfunc = None): Future<Unit> {
-        let fut: Future<Unit> = spawn {
+    public func updateAsync(id: String, content: String, callback!: ?callbackfunc = None): Future<Indexs> {
+        let fut: Future<Indexs> = spawn {
             if (callback.isSome()) {
                 callback.getOrThrow()(this.update(id,content))
             }else {
                 this.update(id,content)
             }
+            return this
         }
         return fut
     }
 
-    public func removeAsync(id: String,callback!: ?callbackfunc = None, _skip_deletion!: Option<Bool> = None): Future<Unit> {
-        let fut: Future<Unit> = spawn {
+    public func removeAsync(id: String,callback!: ?callbackfunc = None): Future<Indexs> {
+        let fut: Future<Indexs> = spawn {
             if (callback.isSome()) {
-                callback.getOrThrow()(this.remove(id,_skip_deletion:_skip_deletion))
+                callback.getOrThrow()(this.remove(id))
             }else {
-                this.remove(id,_skip_deletion:_skip_deletion)
+                this.remove(id)
             }
+            return this
         }
         return fut
     }
 
-    public func searchAsync(callback:callbacksearchfunc, querys!: String = "", limits!: Int64 = 100,options!: IndexSearchOptions = IndexSearchOptions()): Future<Unit> {
-        let fut: Future<Unit> = spawn {
-            callback(this.search(querys:querys,limits:limits,options:options))
+    public func searchAsync(callback!: ?callbacksearchfunc = None, querys!: String = "", limits!: Int64 = 100,options!: IndexSearchOptions = IndexSearchOptions()): Future<ArrayList<String>> {
+        let fut: Future<ArrayList<String>> = spawn {
+            let IndexSearchResult = this.search(querys:querys,limits:limits,options:options)
+            if (callback.isSome()) {
+                callback.getOrThrow()(IndexSearchResult)
+                return IndexSearchResult
+            }else {
+                return IndexSearchResult
+            }
         }
         return fut
     }

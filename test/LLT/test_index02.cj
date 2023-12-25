@@ -30,7 +30,7 @@ public class TestIndexs {
         sleep(100*Duration.millisecond)
         res.updateAsync("2","udpateIndex", callback: callbackfuncs)
         sleep(100*Duration.millisecond)
-        res.searchAsync(callbacksearchfuncs,querys:"udpateIndex")
+        res.searchAsync(callback:callbacksearchfuncs,querys:"udpateIndex")
         println(res.search(querys:"qq"))
         @Assert(res.contain("2"), true)
     }
