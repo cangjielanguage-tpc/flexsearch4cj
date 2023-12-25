@@ -6,13 +6,12 @@ package flexSearch4cj
 
 from std import regex.*
 
-public open class LangArabicDefault {
+public open class CharsetArabicDefault {
+    static let regex: Regex = Regex("[\\x00-\\x7F]+")
+    static let split: String = "\\s+"
+
     public static var rtl: Bool = true
     public static var tokenize: String = ""
-    public static let ec: LangArabicDefault = LangArabicDefault()
-    public static let regex: Regex = Regex("[\\x00-\\x7F]+")
-    public static let split: String = "\\s+"
-
     public static func encode(str: String): ArrayList<String> {
         let res = pipeline(
             regex.matcher(str).replaceAll(" "),

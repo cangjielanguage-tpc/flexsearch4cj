@@ -57,15 +57,15 @@ public class TestsCaches {
     public func testCache05(): Unit {
         var sppp = IndexOptions()
         sppp.optimize= false
-        sppp.encode= CharsetName.CjkDefaultS.charset()
+        sppp.encode= CharsetOptions.CjkDefault.encode
         sppp.contextResolution= 100
         sppp.resolution= 100
         sppp.tokenize= "full"
         var res = Indexs(sppp)
         res.add("sad999999999999","外卖小房地产哥7万元小城买房")
         var sw = ConfigClass()
-        var sw6 = LangLatinAdvanced()
-        var sw1 = LangLatinBalance()
+        var sw6 = CharsetLatinAdvanced()
+        var sw1 = CharsetLatinBalance()
         var scc  =LangExtras.encodes("")
         var src1= CacheClasses(100)
         src1.sets("0","das")
@@ -115,7 +115,7 @@ public class CacheClasses <: CacheClass {
     }
 }
 
-public open class LangExtras <: LangLatinExtra {
+public open class LangExtras <: CharsetLatinExtra {
 
     protected static func encodes(str1: String): ArrayList<String> {
          return LangExtras.encode(str1)

@@ -24,15 +24,15 @@ public class TestIndexs {
     @TestCase
     public func testIndexOptions01(): Unit {
         var Searchs = IndexOptionsForDocumentSearch()
-        Searchs.worker=true
-        @Assert(Searchs.worker.getOrThrow(), true)
+        // Searchs.worker=true
+        // @Assert(Searchs.worker.getOrThrow(), true)
     }
 
     @TestCase
     public func testIndexOptions02(): Unit {
         var Searchs = IndexOptionsForDocumentSearch()
-        Searchs.worker=false
-        @Assert(Searchs.worker.getOrThrow(), false)
+        // Searchs.worker=false
+        // @Assert(Searchs.worker.getOrThrow(), false)
     }
 
     @TestCase

@@ -17,7 +17,7 @@ public class TestGlobal01 {
 
     @TestCase
     public func testRegisterCharset(): Unit {
-        Global.registerCharset("zs", CharsetName.CjkDefaultS)
+        Global.registerCharset("zs", CharsetOptions.CjkDefault)
         let res = Global.globalCharset.get("zs")
         @Assert(res.isNone(), false)
     }

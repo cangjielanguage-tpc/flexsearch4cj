@@ -1,0 +1,52 @@
+/*
+ * @Copyright (c) Huawei Technologies Co., Ltd. 2023-2023. All rights reserved.
+ */
+
+package flexSearch4cj
+
+public type CharsetEncode = (String) -> ArrayList<String>
+public type CharsetRtl = Bool
+public type CharsetTokenize = String
+
+public open class CharsetOptions {
+    public static let Default = CharsetOptions(CharsetLatinDefault.encode, CharsetLatinDefault.rtl, CharsetLatinDefault.tokenize)
+    public static let Simple = CharsetOptions(CharsetLatinSimple.encode, CharsetLatinSimple.rtl, CharsetLatinSimple.tokenize)
+    public static let Balance = CharsetOptions(CharsetLatinBalance.encode, CharsetLatinBalance.rtl, CharsetLatinBalance.tokenize)
+    public static let Advanced = CharsetOptions(CharsetLatinAdvanced.encode, CharsetLatinAdvanced.rtl,
+        CharsetLatinAdvanced.tokenize)
+    public static let Extra = CharsetOptions(CharsetLatinExtra.encode, CharsetLatinExtra.rtl, CharsetLatinExtra.tokenize)
+    public static let CjkDefault = CharsetOptions(CharsetCjkDefault.encode, CharsetCjkDefault.rtl, CharsetCjkDefault.tokenize)
+    public static let CyrDefault = CharsetOptions(CharsetCyrillicDefault.encode, CharsetCyrillicDefault.rtl,
+        CharsetCyrillicDefault.tokenize)
+    public static let AraDefault = CharsetOptions(CharsetArabicDefault.encode, CharsetArabicDefault.rtl,
+        CharsetArabicDefault.tokenize)
+
+    let _encode: CharsetEncode
+    let _rtl: CharsetRtl
+    let _tokenize: CharsetTokenize
+
+    public init(encode: CharsetEncode, rtl: CharsetRtl, tokenize: CharsetTokenize) {
+        this._encode = encode
+        this._rtl = rtl
+        this._tokenize = tokenize
+    }
+
+    public mut prop encode: CharsetEncode {
+        get() {
+            _encode
+        }
+        set(_) {}
+    }
+    public mut prop rtl: CharsetRtl {
+        get() {
+            _rtl
+        }
+        set(_) {}
+    }
+    public mut prop tokenize: CharsetTokenize {
+        get() {
+            _tokenize
+        }
+        set(_) {}
+    }
+}

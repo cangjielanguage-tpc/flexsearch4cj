@@ -7,17 +7,17 @@ package flexSearch4cj
 from std import collection.*
 from std import regex.*
 
-public open class LangLatinExtra {
-    public static let rtl: Bool = false
-    public static let tokenize: String = ""
+public open class CharsetLatinExtra {
     static let prefix: String = "(?!\\b)"
     static let regex_vowel: Regex = Regex(prefix + "[aeo]")
 
+    public static let rtl: Bool = false
+    public static let tokenize: String = ""
     public static func encode(string: String): ArrayList<String> {
         var str = string
         var buffer = StringBuilder()
         if (!str.isEmpty()) {
-            for (i in LangLatinAdvanced.encode(str, true)) {
+            for (i in CharsetLatinAdvanced.encode(str, true)) {
                 buffer.append(i)
             }
             str = buffer.toString()

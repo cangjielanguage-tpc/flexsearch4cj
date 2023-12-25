@@ -16,23 +16,33 @@ public open class IndexOptions {
         }
     }
 
-    var _rtl: Bool = CharsetName.Default.tortl()
+    var _rtl: Bool = false
     public mut prop rtl: Bool {
         get() {
             _rtl
         }
         set(v) {
-            this._rtl = v
+            _rtl = v
         }
     }
 
-    var _encode: encodefunc = LangLatinDefault.encode
-    public mut prop encode: encodefunc {
+    var _encode: EncodeFunc = CharsetLatinDefault.encode
+    public mut prop encode: EncodeFunc {
         get() {
             _encode
         }
         set(v) {
-            this._encode = v
+            _encode = v
+        }
+    }
+
+    var _tokenize: String = "strict"
+    public mut prop tokenize: String {
+        get() {
+            _tokenize
+        }
+        set(v) {
+            _tokenize = v
         }
     }
 
@@ -76,26 +86,6 @@ public open class IndexOptions {
         }
     }
 
-    var _tokenize: String = "strict"
-    public mut prop tokenize: String {
-        get() {
-            _tokenize
-        }
-        set(v) {
-            this._tokenize = v
-        }
-    }
-
-    var _field: ?String = None
-    public mut prop field: ?String {
-        get() {
-            _field
-        }
-        set(v) {
-            this._field = v
-        }
-    }
-
     var _contextDepth: Int64 = 1
     public mut prop contextDepth: Int64 {
         get() {
@@ -126,33 +116,13 @@ public open class IndexOptions {
         }
     }
 
-    var _boost: ?boostfunc = None
-    public mut prop boost: ?boostfunc {
+    var _boost: ?BoostFunc = None
+    public mut prop boost: ?BoostFunc {
         get() {
             _boost
         }
         set(v) {
             this._boost = v
-        }
-    }
-
-    var _lang: ?String = None
-    public mut prop lang: ?String {
-        get() {
-            _lang
-        }
-        set(v) {
-            this._lang = v
-        }
-    }
-
-    var _stemmer: ?HashMap<String, String> = None
-    public mut prop stemmer: ?HashMap<String, String> {
-        get() {
-            _stemmer
-        }
-        set(v) {
-            this._stemmer = v
         }
     }
 
@@ -162,7 +132,17 @@ public open class IndexOptions {
             _matcher
         }
         set(v) {
-            this._matcher = v
+            _matcher = v
+        }
+    }
+
+    var _stemmer: ?HashMap<String, String> = None
+    public mut prop stemmer: ?HashMap<String, String> {
+        get() {
+            _stemmer
+        }
+        set(v) {
+            _stemmer = v
         }
     }
 
@@ -172,7 +152,7 @@ public open class IndexOptions {
             _filter
         }
         set(v) {
-            this._filter = v
+            _filter = v
         }
     }
 }
@@ -185,7 +165,6 @@ let memoryOption: IndexOptionsForDocumentSearch = {
     opt.fastupdate = false
     opt
 }()
-
 let performanceOption: IndexOptionsForDocumentSearch = {
      =>
     let opt = IndexOptionsForDocumentSearch()
@@ -196,14 +175,12 @@ let performanceOption: IndexOptionsForDocumentSearch = {
     opt.contextResolution = 1
     opt
 }()
-
 let matchOption: IndexOptionsForDocumentSearch = {
      =>
     let opt = IndexOptionsForDocumentSearch()
     opt.tokenize = "reverse"
     opt
 }()
-
 let scoreOption: IndexOptionsForDocumentSearch = {
      =>
     let opt = IndexOptionsForDocumentSearch()
@@ -213,7 +190,6 @@ let scoreOption: IndexOptionsForDocumentSearch = {
     opt.contextResolution = 9
     opt
 }()
-
 let defaultOption: IndexOptionsForDocumentSearch = {
      => IndexOptionsForDocumentSearch()
 }()
@@ -243,16 +219,6 @@ public enum Preset {
 }
 
 public class IndexOptionsForDocumentSearch <: IndexOptions {
-    var _worker: ?Bool = None
-    public mut prop worker: ?Bool {
-        get() {
-            _worker
-        }
-        set(v) {
-            this._worker = v
-        }
-    }
-
     var _document: ?DocumentOptions = None
     public mut prop document: ?DocumentOptions {
         get() {
@@ -269,85 +235,25 @@ public class IndexOptionsForDocumentSearch <: IndexOptions {
         opt.minlength = minlength
         opt.optimize = optimize
         opt.resolution = resolution
+
+        // charset
+        opt.rtl = rtl
+        opt.encode = encode
         opt.tokenize = tokenize
-        opt.field = field
+
+        // context
         opt.contextDepth = contextDepth
         opt.contextResolution = contextResolution
         opt.contextBidirectional = contextBidirectional
-        opt.lang = lang
+
+        // language
         opt.stemmer = stemmer
         opt.matcher = matcher
         opt.filter = filter
+
         opt
     }
 }
 
-public type IndexArraySearchResult = Array<IndexResultSet>
-public class IndexResultSet {
-    let field: String
-    let result: Array<IndexResultUnit>
-    public init(field: String, result: Array<IndexResultUnit>) {
-        this.field = field
-        this.result = result
-    }
-}
-
-public class IndexResultUnit {
-    let id: Array<String>
-    let doc: ?Any
-    public init(id: Array<String>, doc: ?Any) {
-        this.id = id
-        this.doc = doc
-    }
-}
-
-public open class IndexSearchOptions {
-    var _limit: Int64 = 100
-    public mut prop limit: Int64 {
-        get() {
-            _limit
-        }
-        set(v) {
-            this._limit = v
-        }
-    }
-
-    var _offset: Int64 = 0
-    public mut prop offset: Int64 {
-        get() {
-            _offset
-        }
-        set(v) {
-            this._offset = v
-        }
-    }
-
-    var _suggest: Bool = false
-    public mut prop suggest: Bool {
-        get() {
-            _suggest
-        }
-        set(v) {
-            this._suggest = v
-        }
-    }
-
-    var _context: Bool = false
-    public mut prop context: Bool {
-        get() {
-            _context
-        }
-        set(v) {
-            this._context = v
-        }
-    }
-}
-
-public type encodefunc = (String) -> ArrayList<String>
-public class encode{
-
-    public static let DEFAULT_ENCODE_FUNC: encodefunc = LangLatinDefault.encode
-    public static let DEFAULT_opt: encodefunc = LangLatinDefault.encode
-    
-}
-public type boostfunc = (ArrayList<String>, String, Int64) -> Float64
+public type EncodeFunc = (String) -> ArrayList<String>
+public type BoostFunc = (ArrayList<String>, String, Int64) -> Float64

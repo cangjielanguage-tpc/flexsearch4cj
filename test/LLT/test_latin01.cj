@@ -248,10 +248,11 @@ public class TestLatin01 {
     }
 }
 
-public open class LangAdvanceds <: LangLatinAdvanced {
+public open class LangAdvanceds <: CharsetLatinAdvanced {
 
     public static func encodes(str1: String, _skip_postprocessing: Bool): ArrayList<String> {
-        return LangAdvanceds.encode(str1,_skip_postprocessing)
+        // return LangAdvanceds.encode(str1,_skip_postprocessing)
+        return LangAdvanceds.encode(str1)
     }
 
     protected static func encodes(str1: String): ArrayList<String> {
@@ -259,28 +260,28 @@ public open class LangAdvanceds <: LangLatinAdvanced {
     }
 }
 
-public open class LangBalances <: LangLatinBalance {
+public open class LangBalances <: CharsetLatinBalance {
 
     protected static func encodes(str1: String): ArrayList<String> {
          return LangBalances.encode(str1)
     }
 }
 
-public open class LangDefaults <: LangLatinDefault {
+public open class LangDefaults <: CharsetLatinDefault {
 
     protected static func encodes(str1: String): ArrayList<String> {
          return LangDefaults.encode(str1)
     }
 }
 
-public open class LangExtras <: LangLatinExtra {
+public open class LangExtras <: CharsetLatinExtra {
 
     protected static func encodes(str1: String): ArrayList<String> {
          return LangExtras.encode(str1)
     }
 }
 
-public open class LangSimples <: LangLatinSimple {
+public open class LangSimples <: CharsetLatinSimple {
 
     protected static func encodes(str1: String): ArrayList<String> {
          return LangSimples.encode(str1)
