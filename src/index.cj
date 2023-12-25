@@ -379,7 +379,7 @@ public class Indexs <: IndexInterface{
                     }
                 }
         var term: String
-        var arr: ArrayList<String>
+        var arr: ?ArrayList<String>
         while (index < length) {
             
             term = query[index]
@@ -394,9 +394,8 @@ public class Indexs <: IndexInterface{
                 arr = this.add_result(result, suggest, limit, offset, length == 1, term)
             }
             
-            if(!arr.isEmpty()){
-
-                return arr
+            if(arr.isSome()){
+                return arr.getOrThrow()
             }
 
             if(suggest && (index == length - 1)){
@@ -416,11 +415,10 @@ public class Indexs <: IndexInterface{
             }
             index++
         }
-
         return Intersect.intersect(result, limit, offset, suggest: suggest)
     }
 
-    private func add_result(results: ArrayList<ArrayList<ArrayList<String>>>, suggest:Bool, limit: Int64, offsets: Int64, single_term: Bool, term: String, keyword!: Option<String> = None): ArrayList<String> {
+    private func add_result(results: ArrayList<ArrayList<ArrayList<String>>>, suggest:Bool, limit: Int64, offsets: Int64, single_term: Bool, term: String, keyword!: Option<String> = None): ?ArrayList<String> {
         var result = results
         var offset = offsets
         var word_arr = ArrayList<ArrayList<String>>()
@@ -496,12 +494,12 @@ public class Indexs <: IndexInterface{
                 }
 
                 result.append(word_arr)
-                return ArrayList<String>()
+                return None
             }
         }
 
-        if (!suggest) {
-            return ArrayList<String>()
+        if (suggest) {
+            return None
         }
         return ArrayList<String>()
     }
