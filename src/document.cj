@@ -401,53 +401,57 @@ public class Document {
         return this
     }
 
-    public func addASync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Future<Unit> {
-        let future: Future<Unit> = spawn {
-            if (callback.isNone()) {
-                this.add(content, id: id)
-            } else {
+    public func addASync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Future<Document> {
+        let future: Future<Document> = spawn {
+            this.add(content, id: id)
+            if (callback.isSome()) {
                 callback.getOrThrow()(this.add(content, id: id))
             }
+            return this
         }
         return future
     }
 
-    public func appendASync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Future<Unit> {
-        let future: Future<Unit> = spawn {
-            if (callback.isNone()) {
-                this.append(content, id: id)
-            } else {
+    public func appendASync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Future<Document> {
+        let future: Future<Document> = spawn {
+            this.append(content, id: id)
+            if (callback.isSome()) {
                 callback.getOrThrow()(this.append(content, id: id))
             }
+            return this
         }
         return future
     }
 
-    public func updateASync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Future<Unit> {
-        let future: Future<Unit> = spawn {
-            if (callback.isNone()) {
-                this.update(content, id: id)
-            } else {
+    public func updateASync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Future<Document> {
+        let future: Future<Document> = spawn {
+            this.update(content, id: id)
+            if (callback.isSome()) {
                 callback.getOrThrow()(this.update(content, id: id))
             }
+            return this
         }
         return future
     }
 
-    public func removeASync(id: String, callback!: ?CallbackFunc = None): Future<Unit> {
-        let future: Future<Unit> = spawn {
-            if (callback.isNone()) {
-                this.remove(id)
-            } else {
+    public func removeASync(id: String, callback!: ?CallbackFunc = None): Future<Document> {
+        let future: Future<Document> = spawn {
+            this.remove(id)
+            if (callback.isSome()) {
                 callback.getOrThrow()(this.remove(id))
             }
+            return this
         }
         return future
     }
 
-    public func searchASync(callback: CallbackSearchFunc, query!: String = "", options!: SearchOptions = SearchOptions()): Future<Unit> {
-        let future: Future<Unit> = spawn {
-            callback(this.search(query: query, options: options)) 
+    public func searchASync(query!: String = "", callback!: ?CallbackSearchFunc = None, options!: SearchOptions = SearchOptions()): Future<ArrayList<ArrayList<String>>> {
+        let future: Future<ArrayList<ArrayList<String>>> = spawn {
+            var res: ArrayList<ArrayList<String>> = this.search(query: query, options: options)
+            if (callback.isSome()) {
+                callback.getOrThrow()(this.search(query: query, options: options))
+            }
+            return res
         }
         return future
     }
@@ -499,28 +503,28 @@ public class Document {
         }
     }
 
-    public func importDocument(key: String, data: FlexSearchPojo): Unit {
-        var k = key
+    public func importDocument(id: String, document: FlexSearchPojo): Unit {
+        var k = id
         match (k) {
             case "tag" =>
-                this.tagindex = data.tagindex
+                this.tagindex = document.tagindex
             case "reg" =>
                 this.fastupdate = false
-                this.register = data.register
+                this.register = document.register
                 var index: Indexs
                 for (i in 0..this.field.size) {
                     index = this.index[this.field[i]]
-                    index.register = data.register
+                    index.register = document.register
                     index.fastupdate = false
                 }
             case "store" =>
-                this.store = data.store
+                this.store = document.store
             case _ =>
                 let keys: Array<String> = k.split(".")
                 let field: String = keys[0]
                 k = keys[1]
                 if (!field.isEmpty() && !k.isEmpty()) {
-                    this.index[field].importIndex(k, data)
+                    this.index[field].importIndex(k, document)
                 }
         }
     }
