@@ -46,7 +46,9 @@ public class Boxdata <: ToString {
             var tmps = ArrayList<Boxdata>()
             if (arr.size > 0) {
                 arr.remove(arr.size-1)
-                tmps.append(arr[arr.size-1])
+                if (arr.size > 0) {
+                    tmps.append(arr[arr.size-1])
+                }
             }
             return tmps
         }
@@ -157,12 +159,15 @@ public class Boxdata <: ToString {
 
     public func toString(): String {
         if (ismap) {
-            return map.toString()
+            let str = this.map |> collection.map<(String, Boxdata), String> {kv => "\"${kv[0]}\":${kv[1]}"} |>
+                collectString<String>(delimiter: ",")
+            return "{${str}}"
         }
         if (isarr) {
-            return arr.toString()
+            return arr |> collection.map<Boxdata, String> {data => data.toString()} |> collectString<String>(
+                delimiter: ",")
         }
-        return str
+        return "\"${str}\""
     }
 
 }

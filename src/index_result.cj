@@ -53,13 +53,4 @@ public open class IndexSearchOptions {
         }
     }
 
-    var _context: Bool = false
-    public mut prop context: Bool {
-        get() {
-            _context
-        }
-        set(v) {
-            this._context = v
-        }
-    }
 }

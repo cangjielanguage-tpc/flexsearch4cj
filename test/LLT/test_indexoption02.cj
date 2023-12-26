@@ -13,7 +13,6 @@ main(): Int64 {
     testIndexs01.testIndexOptions02()
     testIndexs01.testIndexOptions03()
     testIndexs01.testIndexOptions04()
-    testIndexs01.testIndexOptions05()
     testIndexs01.testIndexOptions06()
     testIndexs01.testIndexOptions07()
     testIndexs01.testIndexOptions08()
@@ -59,13 +58,6 @@ public class TestIndexs {
     }
 
     @TestCase
-    public func testIndexOptions05(): Unit {
-        var Searchs = IndexSearchOptions()
-        Searchs.context=false
-        @Assert(Searchs.context, false)
-    }
-
-    @TestCase
     public func testIndexOptions06(): Unit {
         var Searchs = IndexSearchOptions()
         Searchs.limit=100
@@ -85,12 +77,6 @@ public class TestIndexs {
         @Assert(Searchs.suggest, true)
     }
 
-    @TestCase
-    public func testIndexOptions09(): Unit {
-        var Searchs = IndexSearchOptions()
-        Searchs.context=true
-        @Assert(Searchs.context, true)
-    }
     @TestCase
     public func testIndexOptions10(): Unit {
         var Searchs = IndexSearchOptions()
