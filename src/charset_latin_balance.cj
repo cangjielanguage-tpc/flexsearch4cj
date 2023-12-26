@@ -7,9 +7,7 @@ package flexSearch4cj
 from std import collection.*
 from std import regex.*
 
-public open class LangLatinBalance {
-    public static var rtl: Bool = false
-    public static var tokenize: String = ""
+public open class CharsetLatinBalance {
     private static let regex_strip: Regex = Regex("[^a-z0-9]+")
     private static var soundex: HashMap<String, String> = HashMap<String, String>(
         [
@@ -31,9 +29,11 @@ public open class LangLatinBalance {
         ]
     )
 
+    public static var rtl: Bool = false
+    public static var tokenize: String = ""
     public static func encode(string: String): ArrayList<String> {
         let result: ArrayList<String> = ArrayList<String>()
-        var str: String = LangLatinSimple.encode(string) |> collectString<String>(delimiter: " ")
+        var str: String = CharsetLatinSimple.encode(string) |> collectString<String>(delimiter: " ")
         if (str.size > 0) {
             var words: Array<String> = regex_strip.matcher(str).split()
             for (word in words where word.size > 0) {

@@ -8,9 +8,7 @@ from std import collection.*
 from std import regex.*
 from std import format.*
 
-public open class LangLatinSimple {
-    public static var rtl: Bool = false
-    public static var tokenize: String = ""
+public open class CharsetLatinSimple {
     private static var pairs: Array<(Regex, String)> = [
         (Regex("[àáâãäå]"), "a"),
         (Regex("[èéêë]"), "e"),
@@ -59,6 +57,8 @@ public open class LangLatinSimple {
         (" & ", " and ")
     ]
 
+    public static var rtl: Bool = false
+    public static var tokenize: String = ""
     public static func encode(str: String): ArrayList<String> {
         return pipeline(
             normalize(str).toAsciiLower(),

@@ -4,18 +4,18 @@
 
 package flexSearch4cj
 
-from std import collection.*
 from std import regex.*
 
-public open class LangLatinDefault {
-    public static var rtl: Bool = false
-    public static var tokenize: String = ""
+public open class CharsetCjkDefault {
+    static let regex: Regex = Regex("[\\x00-\\x7F]+")
 
+    public static var rtl: Bool = false
+    public static var tokenize: String = "strict"
     public static func encode(str: String): ArrayList<String> {
         let res = pipeline(
-            str.toAsciiLower(),
+            regex.matcher(str).replaceAll(""),
             None,
-            regex_whitespace,
+            Regex(""),
             false
         )
         return res

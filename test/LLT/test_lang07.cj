@@ -28,10 +28,10 @@ public class CommonTest {
 
     @TestCase
     public func CommonTest2(): Unit {
-        let src = LangArabicDefault.rtl
-        LangArabicDefault.ec
-        LangArabicDefault.regex
-        LangArabicDefault.split
+        let src = CharsetArabicDefault.rtl
+        // CharsetArabicDefault.ec
+        // CharsetArabicDefault.regex
+        // CharsetArabicDefault.split
         let str1 = ArabicDefaults.encodes("qwerttyu - -")
         @Assert(src, true)
         @Assert(str1.size, 2)
@@ -39,19 +39,19 @@ public class CommonTest {
 
     @TestCase
     public func CommonTest3(): Unit {
-        let src = LangCjkDefault.rtl
-        LangCjkDefault.tokenize
-        LangCjkDefault.regex
-        LangCjkDefault.ec
-        let str1 = CjkDefaults.encodes("qwerttyu - -666")
+        let src = CharsetCjkDefault.rtl
+        CharsetCjkDefault.tokenize
+        // CharsetCjkDefault.regex
+        // CharsetCjkDefault.ec
+        let str1 = CjkDefault.encodes("qwerttyu - -666")
         @Assert(src, false)
         @Assert(str1.size, 0)
     }
 
     @TestCase
     public func CommonTest4(): Unit {
-        let src = LangCyrillicDefault.rtl
-        let src1 = LangCyrillicDefault.tokenize
+        let src = CharsetCyrillicDefault.rtl
+        let src1 = CharsetCyrillicDefault.tokenize
         let str1 = LangCyrillics.encodes("qwerttyu - -666 9999 9")
         @Assert(src, false)
         @Assert(src1, "")
@@ -61,21 +61,21 @@ public class CommonTest {
    
 }
 
-public open class ArabicDefaults <: LangArabicDefault {
+public open class ArabicDefaults <: CharsetArabicDefault {
 
     protected static func encodes(str1: String): ArrayList<String> {
          return ArabicDefaults.encode(str1)
     }
 }
 
-public open class CjkDefaults <: LangCjkDefault {
+public open class CjkDefault <: CharsetCjkDefault {
 
     protected static func encodes(str1: String): ArrayList<String> {
-         return CjkDefaults.encode(str1)
+         return CjkDefault.encode(str1)
     }
 }
 
-public open class LangCyrillics <: LangCyrillicDefault {
+public open class LangCyrillics <: CharsetCyrillicDefault {
 
     protected static func encodes(str1: String): ArrayList<String> {
          return LangCyrillics.encode(str1)

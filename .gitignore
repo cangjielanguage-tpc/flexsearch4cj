@@ -16,3 +16,4 @@ test/report/
 main
 test.cj
 *.macrocall
+tmp

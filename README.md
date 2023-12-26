@@ -480,7 +480,7 @@ public func getDocumentOptionDefault(): IndexOptionsForDocumentSearch{
     option_Document_Index.resolution=9
     option_Document_Index.contextDepth = 1
     option_Document_Index.optimize=true
-    option_Document_Index.encode=CjkDefault.encode
+    option_Document_Index.encode=CharsetOptions.CjkDefault.encode
     option_Document_Index.document=getDocumentOption()
     return option_Document_Index
 }
