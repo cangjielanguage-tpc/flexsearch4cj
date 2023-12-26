@@ -236,9 +236,9 @@ public class TestLatin01 {
     public func testSimple06(): Unit {
         let res = LangSimples.encodes("scout二等兵盗圣盗走fmvp")
         let str = "scout二等兵盗圣盗走fmvp"
-        println(normalize("scout二等兵盗圣盗走fmvp"))
+        // println(normalize("scout二等兵盗圣盗走fmvp"))
         let reg = Regex("[\u{0300}-\u{036f}]")
-        println(regex_normalize.matcher(str).replaceAll(""))
+        // println(regex_normalize.matcher(str).replaceAll(""))
         println("二等兵盗圣盗走".toArray() |> map<Byte,String>{b=>b.format("x")} |> collectArray)
         println("二等兵盗圣盗走".toRuneArray() |> map<Rune,String>{b=>b.hashCode().format("x")} |> collectArray)
         println("二等兵盗圣盗走".toRuneArray() |> map<Rune,String>{b=>UInt32(b).format("x")} |> collectArray)

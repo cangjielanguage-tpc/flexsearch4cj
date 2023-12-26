@@ -6,10 +6,10 @@ package flexSearch4cj
 
 from std import regex.*
 
-public let regex_whitespace: Regex = Regex("[CPSZp\\{\\}]+")
-public let regex_normalize: Regex = Regex("[\u{0300}-\u{036f}]")
+let regex_whitespace: Regex = Regex("[CPSZp\\{\\}]+")
+let regex_normalize: Regex = Regex("[\u{0300}-\u{036f}]")
 
-public func pipeline(
+func pipeline(
     string: String,
     normalize: ?Array<(Regex, String)>,
     split: ?Regex,
@@ -48,7 +48,7 @@ public func pipeline(
     return ArrayList([str])
 }
 
-public func normalize(str: String): String {
+func normalize(str: String): String {
     // regex_normalize.matcher(str).replaceAll("") // cangjie regex for unicode is bad
     let arr = str.toRuneArray() |> filter<Rune> {
         r =>
@@ -58,7 +58,7 @@ public func normalize(str: String): String {
     String(arr)
 }
 
-public func replace(str: String, replaceGroup: Iterable<(Regex, String)>): String {
+func replace(str: String, replaceGroup: Iterable<(Regex, String)>): String {
     var s = str
     for ((reg, target) in replaceGroup) {
         s = reg.matcher(s).replaceAll(target)
@@ -66,7 +66,7 @@ public func replace(str: String, replaceGroup: Iterable<(Regex, String)>): Strin
     return s
 }
 
-public func replace(str: String, replaceGroup: Iterable<(String, String)>): String {
+func replace(str: String, replaceGroup: Iterable<(String, String)>): String {
     var s = str
     for ((origin, target) in replaceGroup) {
         s = s.replace(origin, target)
@@ -74,7 +74,7 @@ public func replace(str: String, replaceGroup: Iterable<(String, String)>): Stri
     return s
 }
 
-public func collapse(str: String): String {
+func collapse(str: String): String {
     let arr = str.toRuneArray()
     if (arr.size <= 1) {
         return str
@@ -93,7 +93,7 @@ public func collapse(str: String): String {
     return String(arr[..=lastValidOffset])
 }
 
-public func filter(words: ArrayList<String>, filterMap: HashMap<String, Int64>): ArrayList<String> {
+func filter(words: ArrayList<String>, filterMap: HashMap<String, Int64>): ArrayList<String> {
     var filtered: ArrayList<String> = ArrayList<String>()
     for (word in words) {
         if (!filterMap.contains(word)) {
@@ -103,15 +103,11 @@ public func filter(words: ArrayList<String>, filterMap: HashMap<String, Int64>):
     return filtered
 }
 
-public func regex(str: String): Regex {
-    return Regex(str, RegexOption())
-}
-
-public func initFilter(words: ArrayList<String>): HashMap<String, Int> {
+func initFilter(words: ArrayList<String>): HashMap<String, Int> {
     words |> map<String, (String, Int)> {w => (w, 1)} |> collectHashMap
 }
 
-public func initStemmerOrMatcher(obj: HashMap<String, String>, is_stemmer: Bool): ArrayList<(String, String)> {
+func initStemmerOrMatcher(obj: HashMap<String, String>, is_stemmer: Bool): ArrayList<(String, String)> {
     var keys: Array<String> = obj.keys().toArray()
     var finalList: ArrayList<(String, String)> = ArrayList()
     var removal: String = ""

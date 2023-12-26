@@ -25,47 +25,47 @@ FlexSearch 是一个快速、零依赖的全文搜索库。 在原始搜索速�
 ### 源码目录
 
 ```shell
-├── doc
-│   ├── assets
-│   ├── feature_api.md
-│   ├── flexsearch_WorkerAPI_说明.md
-├── src                         库源码目录
-│   ├── arabic_default.cj       阿拉伯字符集处理目录
-│   ├── at.cj                   奥地利语言处理
-│   ├── boxdata.cj              index索引内部数据结构
-│   ├── cjk_default.cj          中日韩字符集处理目录
-│   ├── common.cj               通用工具函数
-│   ├── config.cj               选项配置文件
-│   ├── content.cj              增删改查传递的内容
-│   ├── cyrillic_default.cj     西里尔字符集处理目录
-│   ├── de.cj                   德国语言处理
-│   ├── document_options.cj     document可选项属性
-│   ├── document_search_options.cj document搜索可选项属性
-│   ├── document.cj             document文档搜索索引
-│   ├── en.cj                   英国语言处理
-│   ├── global.cj               全局配置
-│   ├── index_options.cj        index可选项属性
-│   ├── index.cj                index单字段搜索索引
-│   ├── intersect.cj            SearchOptions中suggest的处理逻辑
-│   ├── lang.cj                 语言处理的公共函数
-│   ├── latin_advanced.cj       拉丁字符集处理目录
-│   ├── latin_balance.cj        拉丁字符集处理目录
-│   ├── latin_default.cj        拉丁字符集处理目录
-│   ├── latin_extra.cj          拉丁字符集处理目录
-│   ├── latin_simple.cj         拉丁字符集处理目录
-│   ├── type.cj                 类型注释
-│   ├── us.cj               美国语言处理
-└── test   
-    ├── doc
-    ├── FUZZ
-    ├── HLT
-    ├── LLT
+.
 ├── CHANGELOG.md
-├── gitee_gate.cfg
+├── doc
 ├── LICENSE
 ├── module.json
+├── module-lock.json
 ├── README.md
 ├── README.OpenSource
+├── src
+│   ├── boxdata.cj                   内部数据容器
+│   ├── cache.cj                     cache
+│   ├── charset_arabic_default.cj    阿拉伯语言选项
+│   ├── charset_cjk_default.cj       中日韩语言选项
+│   ├── charset_cyrillic_default.cj  西里尔语言选项
+│   ├── charset_latin_advanced.cj    拉丁语言选项
+│   ├── charset_latin_balance.cj     拉丁语言选项
+│   ├── charset_latin_default.cj     拉丁语言选项
+│   ├── charset_latin_extra.cj       拉丁语言选项
+│   ├── charset_latin_simple.cj      拉丁语言选项
+│   ├── charset_options.cj           语言选项
+│   ├── common.cj                    工具
+│   ├── config.cj                    选项配置文件
+│   ├── content.cj                   document数据结构
+│   ├── document.cj                  Document     
+│   ├── document_options.cj          Document             
+│   ├── document_search_options.cj   Document                    
+│   ├── flexSearch_pojo.cj           导入导出数据对象
+│   ├── index.cj                     IndexAPI
+│   ├── index_options.cj             Index选项
+│   ├── index_result.cj              Index搜索结果
+│   ├── intersect.cj                 SearchOptions中suggest的处理逻辑
+│   ├── lang.cj                      语言预处理
+│   ├── lang_at.cj                   语言预处理奥地利
+│   ├── lang_de.cj                   语言预处理德语
+│   ├── lang_en.cj                   语言预处理英语
+│   ├── lang_us.cj                   语言预处理英语
+│   └── type.cj                      类型注释
+└── test
+    ├── DOC                          文档示例
+    ├── HLT                          HLT用例
+    └── LLT                          LLT自测用例
 ```
 
 - `DOC` 存放本库使用文档

@@ -24,7 +24,7 @@ public class TestCharsetName {
 
     @TestCase
     public func testTestCharsetName01(): Unit {
-        var sc = Global()
+        // var sc = Global()
         var src = CharsetOptions.Default
         @Assert(src.tokenize, "")
         @Assert(src.rtl, false)
