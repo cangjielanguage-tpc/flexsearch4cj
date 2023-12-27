@@ -165,7 +165,7 @@ public class Indexs <: IndexInterface {
                                             !dupes_inner.contains(term)) {
                                             dupes_inner[term] = 1
                                             var get_score01: Int64
-                                            if ((length / 2) > resolution) {
+                                            if ((Float64(length) / 2.0) > Float64(resolution)) {
                                                 get_score01 = resolution + 0
                                             } else {
                                                 get_score01 = resolution + 1
@@ -201,24 +201,23 @@ public class Indexs <: IndexInterface {
         if (i <= 0) {
             return 0
         }
+        if (resolution <= 1) {
+            return 0
+        }
         var term_lengths: Int64
         var xs: Int64
-        if (resolution > 1) {
-            match (term_length) {
-                case Some(v) => term_lengths = v
-                case None => term_lengths = 0
-            }
-            match (x) {
-                case Some(v) => xs = v
-                case None => xs = 0
-            }
-            if ((length + term_lengths) <= resolution) {
-                return i + xs
-            } else {
-                return ((resolution - 1) / (length + term_lengths) * (i + xs) + 1) | 0
-            }
+        match (term_length) {
+            case Some(v) => term_lengths = v
+            case None => term_lengths = 0
+        }
+        match (x) {
+            case Some(v) => xs = v
+            case None => xs = 0
+        }
+        if ((length + term_lengths) <= resolution) {
+            return i + xs
         } else {
-            return 0
+            return Int64((Float64(resolution - 1) / Float64(length + term_lengths) * Float64(i + xs) + 1.0))
         }
     }
 
@@ -261,7 +260,7 @@ public class Indexs <: IndexInterface {
             if (!this.optimize) {
                 arr = arr.getOrDefault(scores) { => Boxdata("")}
             }
-            if (!append.getOrThrow() || (!arr.contains(id))) {
+            if (!append.getOrThrow() || arr.indexOf(id) == -1) {
                 arr.append(Boxdata(id))
                 if (this.fastupdate) {
                     var tmp = this.register.getOrDefault(id) { => Boxdata("")}
@@ -275,13 +274,11 @@ public class Indexs <: IndexInterface {
         var result = ArrayList<ArrayList<ArrayList<String>>>()
         var length: Int64 = 0
         var limit: Int64 = limits
-        var context: Bool
         var suggest: Bool
         var offset: Int64
         var option = options
         limit = option.limit
         offset = option.offset
-        context = option.context
         suggest = ConfigClass.SUPPORT_SUGGESTION && option.suggest
 
         var query = ArrayList<String>(querys)
@@ -318,7 +315,7 @@ public class Indexs <: IndexInterface {
         if (limit == 0) {
             limit = 100
         }
-        var depthls = this.depth != 0 && (length > 1) && context != false
+        var depthls = this.depth != 0 && (length > 1)
         var index = 0
         var keyword: ?String = None
 
@@ -477,15 +474,7 @@ public class Indexs <: IndexInterface {
         var arr = arrs
         if (keywords.isSome()) {
             var keyword = keywords.getOrThrow()
-            var sc1: UInt32 = 0
-            for (i in term) {
-                sc1 += UInt32(i)
-            }
-            var sc2: UInt32 = 0
-            for (i in term) {
-                sc2 += UInt32(i)
-            }
-            var swap = bidirectionals && (sc1 > sc2)
+            var swap = bidirectionals && (term > keyword)
 
             if (swap) {
                 arr = arr.getOrDefault(term) { => Boxdata("")}

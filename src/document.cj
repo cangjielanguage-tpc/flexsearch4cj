@@ -135,7 +135,7 @@ public class Document {
         }
         if (idx.isSome() && idx.getOrThrow().size > 0) {
             var idd = idx.getOrThrow()
-            if (this.register.contains(idd)) {
+            if (!_append && this.register.contains(idd)) {
                 return this.update(content, id: idd)
             }
             for (i in 0..this.field.size) {
@@ -159,7 +159,7 @@ public class Document {
                                 this.tagindex[tagKey] = ArrayList<String>()
                                 arr = this.tagindex[tagKey]
                         }
-                        if (_append == false && !arr.contains(idd)) {
+                        if (_append == false || !arr.contains(idd)) {
                             arr.append(idd)
                             if (this.fastupdate) {
                                 var tmp = this.register.getOrDefault(idd){=>Boxdata("")}
@@ -186,7 +186,7 @@ public class Document {
     }
     
     public func append(content: Content, id!: ?String = None): Document {
-        return this.add(content, id: id)
+        return this.add(content, id, true)
     }
 
     public func update(content: Content, id!: ?String = None): Document {
