@@ -20,7 +20,7 @@ public class IndexTestAddReadme {
         var flag = 0
         var Indexs11 = IndexOptions()
         Indexs11.fastupdate = false
-        let res = Indexs(Indexs11)
+        let res = Index(Indexs11)
         try {
           res.add("1","a aa aaa")
         } catch(e: Exception) {

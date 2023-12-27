@@ -20,7 +20,7 @@ public class IndexTestupdateReadme {
         var flag = 0
         var Indexs11 = IndexOptions()
         Indexs11.fastupdate = false
-        let res = Indexs(Indexs11)
+        let res = Index(Indexs11)
         res.append("1","a aa")
         try {
           res.update("1","udpateIndex")

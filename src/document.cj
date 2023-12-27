@@ -16,7 +16,8 @@ public class Document {
     private var storetree: ?HashMap<Int64, ArrayList<String>> = None
     private var store: ?HashMap<String, ArrayList<JsonValue>> = None
     private var cache: ?CacheClass = None
-    private var index: HashMap<String, Indexs> = HashMap<String, Indexs>()
+    private var index: HashMap<String, Index> = HashMap<String, Index>()
+    private var exportData: FlexSearchPojo = FlexSearchPojo()
 
     public init(options: IndexOptionsForDocumentSearch) {
         var document =  match(options.document) {
@@ -50,8 +51,8 @@ public class Document {
         this.index = parseDescriptor(options, document)
     }
 
-    private func parseDescriptor(options: IndexOptionsForDocumentSearch, document: DocumentOptions): HashMap<String, Indexs> {
-        var index: HashMap<String, Indexs> = HashMap<String, Indexs>()
+    private func parseDescriptor(options: IndexOptionsForDocumentSearch, document: DocumentOptions): HashMap<String, Index> {
+        var index: HashMap<String, Index> = HashMap<String, Index>()
         var field: Array<String>
         if (document.field.isSome()) {
             if (document.index.isSome()) {
@@ -68,7 +69,7 @@ public class Document {
         }
         for (i in 0..field.size) {
             var key = field[i]
-            index.put(key, Indexs(options, _register: this.register))
+            index.put(key, Index(options, _register: this.register))
             var realKey = ""
             if (key.contains("[]")) {
                 realKey = key.split("[")[0]
@@ -92,7 +93,7 @@ public class Document {
         return index
     }
 
-    private func addIndex(content: Content, tree: ArrayList<String>, pos: Int64, index: Indexs, id: String, key: String, _append: ?Bool): Unit {
+    private func addIndex(content: Content, tree: ArrayList<String>, pos: Int64, index: Index, id: String, key: String, _append: ?Bool): Unit {
         var cont: ?JsonValue = content.asObject().get(key)
         var position = pos
         var k = key
@@ -289,7 +290,7 @@ public class Document {
             if (!_resolve.isEmpty()) {
                 res = _resolve[i]
             } else {
-                res = this.index[key].search(querys: query, limits: limit, options: options)
+                res = this.index[key].search(querys: query,  options: options)
             }
             len = res.size
             if (tag.isSome() && len > 0) {
@@ -403,51 +404,51 @@ public class Document {
         return this
     }
 
-    public func addASync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Future<Document> {
+    public func addAsync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Future<Document> {
         let future: Future<Document> = spawn {
-            this.add(content, id: id)
+            let res = this.add(content, id: id)
             if (callback.isSome()) {
-                callback.getOrThrow()(this.add(content, id: id))
+                callback.getOrThrow()(res)
             }
             return this
         }
         return future
     }
 
-    public func appendASync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Future<Document> {
+    public func appendAsync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Future<Document> {
         let future: Future<Document> = spawn {
-            this.append(content, id: id)
+            let res = this.append(content, id: id)
             if (callback.isSome()) {
-                callback.getOrThrow()(this.append(content, id: id))
+                callback.getOrThrow()(res)
             }
             return this
         }
         return future
     }
 
-    public func updateASync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Future<Document> {
+    public func updateAsync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Future<Document> {
         let future: Future<Document> = spawn {
-            this.update(content, id: id)
+            let res = this.update(content, id: id)
             if (callback.isSome()) {
-                callback.getOrThrow()(this.update(content, id: id))
+                callback.getOrThrow()(res)
             }
             return this
         }
         return future
     }
 
-    public func removeASync(id: String, callback!: ?CallbackFunc = None): Future<Document> {
+    public func removeAsync(id: String, callback!: ?CallbackFunc = None): Future<Document> {
         let future: Future<Document> = spawn {
-            this.remove(id)
+            let res = this.remove(id)
             if (callback.isSome()) {
-                callback.getOrThrow()(this.remove(id))
+                callback.getOrThrow()(res)
             }
             return this
         }
         return future
     }
 
-    public func searchASync(query!: String = "", callback!: ?CallbackSearchFunc = None, options!: SearchOptions = SearchOptions()): Future<ArrayList<ArrayList<String>>> {
+    public func searchAsync(query!: String = "", callback!: ?CallbackSearchFunc = None, options!: SearchOptions = SearchOptions()): Future<ArrayList<ArrayList<String>>> {
         let future: Future<ArrayList<ArrayList<String>>> = spawn {
             var res: ArrayList<ArrayList<String>> = this.search(query: query, options: options)
             if (callback.isSome()) {
@@ -458,20 +459,24 @@ public class Document {
         return future
     }
 
-    public func exportDocument(_: String, callback: CallbackExport, index_doc!: Int64 = 0, index!: Int64 = 0): Unit {
+    public func exportDocument(callback: CallbackExport): Unit {
+        return exportDocument("", callback, 0, 0)
+    }
+
+    protected func exportDocument(_: String, callback: CallbackExport, index_doc: Int64, index: Int64): Unit {
         if (index_doc < this.field.size) {
             spawn {
                 var field: String = this.field[index_doc]
-                var idx: Indexs = this.index[field]
-                if (index > 0) {
-                    if (!idx.exportIndex(field.replace(":", "-"),callback, index_doc, index:index)) {
+                var idx: Index = this.index[field]
+                if (index >= 0) {
+                    if (!idx.exportIndex(field.replace(":", "-"),callback, index_doc, index)) {
                         var indoc = index_doc
                         var ind = index
                         indoc++
                         ind = 1
                     }
                 } else {
-                    if (!idx.exportIndex("",callback, index_doc, index:index)) {
+                    if (!idx.exportIndex("",callback, index_doc,index)) {
                         var indoc = index_doc
                         var ind = index
                         indoc++
@@ -481,39 +486,39 @@ public class Document {
             }
         } else {
             var key: String
-            var data: FlexSearchPojo = FlexSearchPojo()
             match (index) {
                 case 1 =>
                     key = "tag"
-                    data.tagindex = this.tagindex
+                    exportData.tagindex = this.tagindex
                 case 2 =>
                     key = "store"
-                    data.store = this.store
+                    exportData.store = this.store
                 case _ =>
                     return
             }
-            asyncDocument(callback, key, index_doc, index, data)
+            asyncDocument(callback, key, index_doc, index, exportData).get()
         }
     }
 
-    private func asyncDocument(callback: CallbackExport, key: String, index_doc: Int64, index: Int64, data: FlexSearchPojo): Unit {
-        spawn {
+    private func asyncDocument(callback: CallbackExport, key: String, index_doc: Int64, index: Int64, data: FlexSearchPojo): Future<Unit> {
+        let future: Future<Unit> = spawn {
             callback(key, data)
             var ind = index
             ind++
-            this.exportDocument(key, callback, index_doc: index_doc, index: ind)
+            this.exportDocument(key, callback, index_doc, ind)
         }
+        return future
     }
 
     public func importDocument(id: String, document: FlexSearchPojo): Unit {
-        var k = id
-        match (k) {
+        var key = id
+        match (key) {
             case "tag" =>
                 this.tagindex = document.tagindex
             case "reg" =>
                 this.fastupdate = false
                 this.register = document.register
-                var index: Indexs
+                var index: Index
                 for (i in 0..this.field.size) {
                     index = this.index[this.field[i]]
                     index.register = document.register
@@ -522,12 +527,10 @@ public class Document {
             case "store" =>
                 this.store = document.store
             case _ =>
-                let keys: Array<String> = k.split(".")
+                let keys: Array<String> = key.split(".")
                 let field: String = keys[0]
-                k = keys.get(1) ?? ""
-                if (!field.isEmpty() && !k.isEmpty()) {
-                    this.index[field].importIndex(k, document)
-                }
+                key = keys.get(1) ?? ""
+                this.index[field].importIndex(key, document)
         }
     }
 }
