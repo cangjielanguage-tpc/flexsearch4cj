@@ -45,11 +45,11 @@ public class TestsCaches {
     public func testCache04(): Unit {
         var sc11 = IndexOptions()   
         sc11.cache = CacheClasses(100)
-        var res = Indexs(sc11)
+        var res = Index(sc11)
         var src1= (res.cache as CacheClasses) ?? CacheClasses(100)
         src1.sets("1","qqq")
         src1.sets("2","ppp")
-        let sc = src1.searchCaches("2",100,IndexSearchOptions(),res)
+        let sc = src1.searchCaches("2",IndexSearchOptions(),res)
         println(src1.gets("1"))
         @Assert(src1.gets("1"), "qqq")
     }
@@ -61,7 +61,7 @@ public class TestsCaches {
         sppp.contextResolution= 100
         sppp.resolution= 100
         sppp.tokenize= "full"
-        var res = Indexs(sppp)
+        var res = Index(sppp)
         res.add("sad999999999999","外卖小房地产哥7万元小城买房")
         var sw = ConfigClass()
         var sw6 = CharsetLatinAdvanced()
@@ -79,7 +79,7 @@ public class TestsCaches {
         var sppp = IndexOptions()
         sppp.optimize= false
         sppp.tokenize= "reverse"
-        var res = Indexs(sppp)
+        var res = Index(sppp)
         res.add("sad","666")
         @Assert(res.contain("sad"), true)
     }
@@ -88,7 +88,7 @@ public class TestsCaches {
         var sppp = IndexOptions()
         sppp.optimize= false
         sppp.tokenize= "forward"
-        var res = Indexs(sppp)
+        var res = Index(sppp)
         res.add("sad","666")
         @Assert(res.contain("sad"), true)
     }
@@ -106,8 +106,8 @@ public class CacheClasses <: CacheClass {
         return this.get(key)
     }
 
-    public func searchCaches(query1: String, limit: Int64, options: IndexSearchOptions, indexs: Indexs): ArrayList<String> {
-        return this.searchCache(query1,limit,options,indexs)
+    public func searchCaches(query1: String,  options: IndexSearchOptions, indexs: Index): ArrayList<String> {
+        return this.searchCache(query1,options,indexs)
     }
 
     public func dels(id: String) {

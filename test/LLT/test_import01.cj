@@ -19,7 +19,7 @@ public class TestImportIndex {
     @TestCase
     public func test01(): Unit {
         var Indexs11 = IndexOptions()
-        let res = Indexs(Indexs11)
+        let res = Index(Indexs11)
         var data = FlexSearchPojo()
         data.opt = true
         res.importIndex("res.cfg", data)
@@ -34,10 +34,9 @@ public class TestImportIndex {
     @TestCase
     public func test02(): Unit {
         var Indexs11 = IndexOptions()
-        let res = Indexs(Indexs11)
-        res.exportIndex("rescfg", CallbackExportIndex,3)
+        let res = Index(Indexs11)
+        res.exportIndex(CallbackExportIndex)
         Indexs11.fastupdate = false
-        res.exportIndex("rescfg", CallbackExportIndex,3)
         @Assert(res.fastupdate, true)
     }
 }

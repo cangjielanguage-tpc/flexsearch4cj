@@ -7,7 +7,7 @@ let ThreadLocalStemmer: ThreadLocal<ArrayList<(String, String)>> = ThreadLocal()
 let ThreadLocalMatcher: ThreadLocal<ArrayList<(String, String)>> = ThreadLocal()
 let ThreadLocalFilter: ThreadLocal<HashMap<String, Int>> = ThreadLocal()
 
-public class Indexs <: IndexInterface {
+public class Index {
     public var register: Boxdata
     private var encode: EncodeFunc
     private var resolution: Int64
@@ -23,6 +23,7 @@ public class Indexs <: IndexInterface {
     private var resolution_ctx: Int64 = -1
     private var rtl: Bool = false
     private var exportData = FlexSearchPojo()
+    public var cache: ?CacheClass = None
 
     public init(options: IndexOptions, _register!: Boxdata = Boxdata()) {
         this.register = _register
@@ -61,13 +62,13 @@ public class Indexs <: IndexInterface {
         }
     }
 
-    public func append(id: String, content: String): Indexs {
+    public func append(id: String, content: String): Index {
         return this.add(id, content, true, false)
     }
-    public func add(id: String, content: String): Indexs {
+    public func add(id: String, content: String): Index {
         return this.add(id, content, false, false)
     }
-    protected func add(id: String, content: String, _append: ?Bool, _skip_update: ?Bool): Indexs {
+    protected func add(id: String, content: String, _append: ?Bool, _skip_update: ?Bool): Index {
         if (!(content.isEmpty()) && !(id.isEmpty())) {
             if (!_skip_update.getOrThrow() && !_append.getOrThrow() && this.register.contains(id)) {
                 return this.update(id, content)
@@ -270,14 +271,13 @@ public class Indexs <: IndexInterface {
         }
     }
 
-    public func search(querys!: String = "", limits!: Int64 = 100, options!: IndexSearchOptions = IndexSearchOptions()): ArrayList<String> {
+    public func search(querys!: String = "", options!: IndexSearchOptions = IndexSearchOptions()): ArrayList<String> {
         var result = ArrayList<ArrayList<ArrayList<String>>>()
         var length: Int64 = 0
-        var limit: Int64 = limits
         var suggest: Bool
         var offset: Int64
         var option = options
-        limit = option.limit
+        var limit = option.limit
         offset = option.offset
         suggest = ConfigClass.SUPPORT_SUGGESTION && option.suggest
 
@@ -498,14 +498,14 @@ public class Indexs <: IndexInterface {
         return this.register.contains(id)
     }
 
-    public func update(id: String, content: String): Indexs {
+    public func update(id: String, content: String): Index {
         return this.remove(id).add(id, content)
     }
 
-    public func remove(id: String): Indexs {
+    public func remove(id: String): Index {
         return this.remove(id, None)
     }
-    protected func remove(id: String, _skip_deletion: Option<Bool>): Indexs {
+    protected func remove(id: String, _skip_deletion: Option<Bool>): Index {
         if (this.register.contains(id)) {
             var refs = this.register.getOrDefault(id) { => Boxdata("")}
             if (!refs.toString().isEmpty()) {
@@ -583,8 +583,8 @@ public class Indexs <: IndexInterface {
         return count
     }
 
-    public func addAsync(id: String, content: String, callback!: ?callbackfunc = None): Future<Indexs> {
-        let fut: Future<Indexs> = spawn {
+    public func addAsync(id: String, content: String, callback!: ?callbackfunc = None): Future<Index> {
+        let fut: Future<Index> = spawn {
             if (callback.isSome()) {
                 callback.getOrThrow()(this.add(id, content))
             } else {
@@ -595,8 +595,8 @@ public class Indexs <: IndexInterface {
         return fut
     }
 
-    public func appendAsync(id: String, content: String, callback!: ?callbackfunc = None): Future<Indexs> {
-        let fut: Future<Indexs> = spawn {
+    public func appendAsync(id: String, content: String, callback!: ?callbackfunc = None): Future<Index> {
+        let fut: Future<Index> = spawn {
             if (callback.isSome()) {
                 callback.getOrThrow()(this.append(id, content))
             } else {
@@ -607,8 +607,8 @@ public class Indexs <: IndexInterface {
         return fut
     }
 
-    public func updateAsync(id: String, content: String, callback!: ?callbackfunc = None): Future<Indexs> {
-        let fut: Future<Indexs> = spawn {
+    public func updateAsync(id: String, content: String, callback!: ?callbackfunc = None): Future<Index> {
+        let fut: Future<Index> = spawn {
             if (callback.isSome()) {
                 callback.getOrThrow()(this.update(id, content))
             } else {
@@ -619,8 +619,8 @@ public class Indexs <: IndexInterface {
         return fut
     }
 
-    public func removeAsync(id: String, callback!: ?callbackfunc = None): Future<Indexs> {
-        let fut: Future<Indexs> = spawn {
+    public func removeAsync(id: String, callback!: ?callbackfunc = None): Future<Index> {
+        let fut: Future<Index> = spawn {
             if (callback.isSome()) {
                 callback.getOrThrow()(this.remove(id))
             } else {
@@ -631,10 +631,10 @@ public class Indexs <: IndexInterface {
         return fut
     }
 
-    public func searchAsync(callback!: ?callbacksearchfunc = None, querys!: String = "", limits!: Int64 = 100,
+    public func searchAsync(callback!: ?callbacksearchfunc = None, querys!: String = "",
         options!: IndexSearchOptions = IndexSearchOptions()): Future<ArrayList<String>> {
         let fut: Future<ArrayList<String>> = spawn {
-            let IndexSearchResult = this.search(querys: querys, limits: limits, options: options)
+            let IndexSearchResult = this.search(querys: querys, options: options)
             if (callback.isSome()) {
                 callback.getOrThrow()(IndexSearchResult)
                 return IndexSearchResult
@@ -645,13 +645,14 @@ public class Indexs <: IndexInterface {
         return fut
     }
 
-    private func asyncIndex(callback: CallbackExport, key: String, index_doc: Int64, index: Int64, data: FlexSearchPojo): Unit {
-        spawn {
+    private func asyncIndex(callback: CallbackExport, key: String, index_doc: Int64, index: Int64, data: FlexSearchPojo): Future<Unit> {
+        let fut: Future<Unit> = spawn {
             callback(key, data)
             var ind = index
             ind++
-            this.exportIndex(key, callback, index_doc, index: ind)
+            this.exportIndex(key, callback, index_doc, ind)
         }
+        return fut
     }
 
     public func importIndex(key: String, data: FlexSearchPojo): Unit {
@@ -668,7 +669,11 @@ public class Indexs <: IndexInterface {
         }
     }
 
-    public func exportIndex(field: String, callback: CallbackExport, index_doc: Int64, index!: Int64 = 0): Bool {
+    public func exportIndex(callback: CallbackExport): Bool {
+        return exportIndex("",callback, 0, 0)
+    }
+
+    func exportIndex(field: String, callback: CallbackExport, index_doc: Int64, index: Int64): Bool {
         var key: String = ""
         match (index) {
             case 0 =>
@@ -702,9 +707,10 @@ public class Indexs <: IndexInterface {
         } else {
             fields = field + "." + key
         }
-        asyncIndex(callback, fields, index_doc, index, exportData)
+        let src =  asyncIndex(callback, fields, index_doc, index, exportData)
+        src.get()
         return true
     }
 }
-public type callbackfunc = (Indexs) -> Unit
+public type callbackfunc = (Index) -> Unit
 public type callbacksearchfunc = (ArrayList<String>) -> Unit

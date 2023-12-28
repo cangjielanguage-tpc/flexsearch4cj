@@ -51,10 +51,10 @@ public class Boxdata <: ToString {
             return tmps
         }
         var maxlength: Int64
-        if (fromIndex + size + 1 > arr.size) {
+        if (fromIndex + size  >= arr.size) {
             maxlength = arr.size
         } else {
-            maxlength = fromIndex + size + 1
+            maxlength = fromIndex + size 
         }
         let tmp = arr[fromIndex..maxlength].clone()
         for (_ in fromIndex..maxlength) {
@@ -144,7 +144,7 @@ public class Boxdata <: ToString {
     }
 
     func indexOf(str: String): Int64 {
-        if (isarr) {
+        if (this.isarr) {
             for (i in 0..arr.size) {
                 if (str == arr[i].toString()) {
                     return i
@@ -161,10 +161,11 @@ public class Boxdata <: ToString {
             return "{${str}}"
         }
         if (isarr) {
-            return arr |> collection.map<Boxdata, String> {data => data.toString()} |> collectString<String>(
+            let str = arr |> collection.map<Boxdata, String> {data => data.toString()} |> collectString<String>(
                 delimiter: ",")
+            return "[${str}]"
         }
-        return "\"${str}\""
+        return "${str}"
     }
 }
 

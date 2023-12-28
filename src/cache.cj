@@ -15,13 +15,13 @@ public open class CacheClass {
         this.limit = limit   
     }
 
-    protected func searchCache(query1: String, limit: Int64, options: IndexSearchOptions, indexs: Indexs): ArrayList<String> {
+    protected func searchCache(query1: String, options: IndexSearchOptions, indexs: Index): ArrayList<String> {
         var query = query1
 
         let caches = indexs.cache.getOrThrow().get(query)
         var cache = ArrayList<String>()
         if(!caches.isEmpty()) {
-                cache = indexs.search(querys:query, limits:limit, options:options)
+                cache = indexs.search(querys:query, options:options)
                 indexs.cache.getOrThrow().set(query, cache.toString())
         }
         return cache

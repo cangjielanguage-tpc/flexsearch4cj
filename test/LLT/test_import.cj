@@ -89,7 +89,7 @@ public class TestImportDocument {
         var search = IndexOptionsForDocumentSearch()
         search.document = documentOption
         var d: Document = Document(search)
-        d.exportDocument("ss",CallbackExportDocument,index_doc:10,index:5)
+        d.exportDocument(CallbackExportDocument)
         var searchOption=SearchOptions()
         var scq = d.search(query:"房地产",options:searchOption)
         @Assert(scq.toString(), "[]")

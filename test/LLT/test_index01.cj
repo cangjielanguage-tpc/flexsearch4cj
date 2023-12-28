@@ -18,7 +18,7 @@ public class TestIndexs {
     public func testIndexs(): Unit {
         var Indexs11 = IndexOptions()
         Indexs11.fastupdate = false
-        let res = Indexs(Indexs11)
+        let res = Index(Indexs11)
         res.append("1","a aa")
         @Assert(res.contain("1"), true)
         @Assert(res.search(querys:"a aa"), ArrayList<String>(["1"]))

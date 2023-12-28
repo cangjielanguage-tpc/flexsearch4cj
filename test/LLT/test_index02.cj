@@ -20,7 +20,7 @@ public class TestIndexs {
     public func testIndexs(): Unit {
         var Indexs11 = IndexOptions()
         Indexs11.fastupdate = false
-        let res = Indexs(Indexs11)
+        let res = Index(Indexs11)
         sleep(100*Duration.millisecond)
         res.appendAsync("1", "qq", callback: callbackfuncs)
         sleep(100*Duration.millisecond)
@@ -35,7 +35,7 @@ public class TestIndexs {
         @Assert(res.contain("2"), true)
     }
 }
-func callbackfuncs(src: Indexs) {
+func callbackfuncs(src: Index) {
 }
 
 public func callbackcontainfuncoss(src: Bool) {
