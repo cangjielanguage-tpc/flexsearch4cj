@@ -1,13 +1,11 @@
 /*
  * @Copyright (c) Huawei Technologies Co., Ltd. 2023-2023. All rights reserved.
  */
-
 package flexSearch4cj
-
 
 let EMPTY_STR = ""
 public class Boxdata <: ToString {
-    public var map: HashMap<String, Boxdata> =  HashMap<String, Boxdata>()
+    public var map: HashMap<String, Boxdata> = HashMap<String, Boxdata>()
     public var arr: ArrayList<Boxdata> = ArrayList<Boxdata>()
     public var str: String = EMPTY_STR
     var ismap = false
@@ -39,27 +37,27 @@ public class Boxdata <: ToString {
      * 移除arr[fromIndex..fromIndex+size]
      */
     func splice(fromIndex: Int64, size: Int64): ArrayList<Boxdata> {
-        if(size <= 0 ) {
+        if (size <= 0) {
             return arr
         }
         if (fromIndex < 0) {
             var tmps = ArrayList<Boxdata>()
             if (arr.size > 0) {
-                arr.remove(arr.size-1)
+                arr.remove(arr.size - 1)
                 if (arr.size > 0) {
-                    tmps.append(arr[arr.size-1])
+                    tmps.append(arr[arr.size - 1])
                 }
             }
             return tmps
         }
         var maxlength: Int64
-        if(fromIndex + size+1 >arr.size) {
+        if (fromIndex + size + 1 > arr.size) {
             maxlength = arr.size
         } else {
-            maxlength = fromIndex + size+1
+            maxlength = fromIndex + size + 1
         }
         let tmp = arr[fromIndex..maxlength].clone()
-        for(_ in fromIndex..maxlength){
+        for (_ in fromIndex..maxlength) {
             arr.remove(fromIndex)
         }
         tmp
@@ -123,7 +121,7 @@ public class Boxdata <: ToString {
 
     public prop size: Int64 {
         get() {
-           if (ismap) {
+            if (ismap) {
                 return map.size
             }
             if (isarr) {
@@ -132,7 +130,6 @@ public class Boxdata <: ToString {
             return str.size
         }
     }
-
 
     public func remove(str: Int64): Unit {
         if (isarr) {
@@ -146,10 +143,10 @@ public class Boxdata <: ToString {
         }
     }
 
-    func indexOf(str: String): Int64{
+    func indexOf(str: String): Int64 {
         if (isarr) {
             for (i in 0..arr.size) {
-                if(str == arr[i].toString()) {
+                if (str == arr[i].toString()) {
                     return i
                 }
             }
@@ -169,13 +166,12 @@ public class Boxdata <: ToString {
         }
         return "\"${str}\""
     }
-
 }
-class ArrayListindex{
 
-    static func indexOf(str: String, arrs: ArrayList<String>): Int64{
+class ArrayListindex {
+    static func indexOf(str: String, arrs: ArrayList<String>): Int64 {
         for (i in 0..arrs.size) {
-            if(str == arrs[i]) {
+            if (str == arrs[i]) {
                 return i
             }
         }
