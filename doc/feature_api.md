@@ -222,6 +222,9 @@ public open class IndexOptions {
      * 默认 None
      **/
     public mut prop filter: ?ArrayList<String>
+
+    // BoostFunc 相关系数计算
+    public type BoostFunc = (ArrayList<String>, String, Int64) -> Float64
 }
 ```
 
@@ -258,49 +261,47 @@ public enum Preset {
 性能： NA
 可靠性： NA
 
-#### 3.1 Indexs
+#### 3.1 Index
     index单字段检索
 ```cangjie
-public class Indexs {
+public class Index {
     
     /**
      * 构造 Indexs
      * 参数 option - IndexOptions
-     * 参数 _register - 默认值为HashMap<String, ArrayList<ArrayList<String>>>()
+     * 参数 _register - 默认值为Boxdata
      */
-    public init(option: ?IndexOptions,_register!: HashMap<String, ArrayList<ArrayList<String>>> = HashMap<String, ArrayList<ArrayList<String>>>())
-
-
-    /**
-     * 添加数据
-     * 
-     * 参数 id - String
-     * 参数 content - Content
-     * 
-     * 返回值 Indexs - 返回Indexs对象
-     */
-    public func append(id: String, content: Content): Indexs
+    public init(options: IndexOptions, _register!: Boxdata = Boxdata())
 
     /**
      * 添加数据
      * 
      * 参数 id - String
-     * 参数 content - Content
+     * 参数 content - String
      * 
-     * 返回值 Indexs - 返回Indexs对象
+     * 返回值 Indexs - 返回Index对象
      */
-    public func add(id: String, content: Content): Indexs
+    public func append(id: String, content: String): Index
+
+    /**
+     * 添加数据
+     * 
+     * 参数 id - String
+     * 参数 content - String
+     * 
+     * 返回值 Index - 返回Index对象
+     */
+    public func add(id: String, content: String): Index
 
     /**
      * 搜索数据
      * 
      * 参数 querys - String，默认值为空
-     * 参数 limits - Int64，默认值为100
      * 参数 options - Option<IndexSearchOptions>，默认值为空构造
      * 
      * 返回值 ArrayList<String> - 返回搜索内容集合
      */
-    public func search(querys!: String = "", limits!: Int64 = 100,options!: IndexSearchOptions = IndexSearchOptions()): ArrayList<String>
+    public func search(querys!: String = "", options!: IndexSearchOptions = IndexSearchOptions()): ArrayList<String>
 
     /**
      * 判断数据是否存在
@@ -315,91 +316,102 @@ public class Indexs {
      * 更新数据
      * 
      * 参数 id - String
-     * 参数 content - Content
+     * 参数 content - String
      * 
-     * 返回值 Indexs - 返回Indexs对象
+     * 返回值 Index - 返回Index对象
      */
-    public func update(id: String, content: Content): Indexs
+    public func update(id: String, content: String): Index 
 
     /**
      * 删除数据
      * 
      * 参数 id - String
-     * 参数 _skip_deletion - 默认值为Option<Bool> = None
      * 
-     * 返回值 Indexs - 返回Indexs对象
+     * 返回值 Index - 返回Index对象
      */
-    public func remove(id: String, _skip_deletion!: Option<Bool> = None): Indexs
+    public func remove(id: String): Index 
 
     /**
      * 异步添加数据
      * 
      * 参数 id - String
-     * 参数 content - Content
-     * 参数 callback - callbackfunc= (Indexs)->Unit
-     * 返回值 Indexs - 返回Indexs对象
+     * 参数 content - String
+     * 参数 callback - callbackfunc= (Index)->Unit
+     * 返回值 Future<Index> 
      */
-    public func appendAsync(id: String, content: Content, callback:callbackfunc): Unit
+    public func appendAsync(id: String, content: String, callback!: ?callbackfunc = None): Future<Index>
 
     /**
      * 异步添加数据
      * 
      * 参数 id - String
-     * 参数 content - Content
-     * 参数 callback - callbackfunc= (Indexs)->Unit
+     * 参数 content - String
+     * 参数 callback - callbackfunc= (Index)->Unit
      * 
-     * 返回值 Indexs - 返回Indexs对象
+     * 返回值 Future<Index> 
      */
-    public func addAsync(id: String, content: Content, callback:callbackfunc): Unit
+    public func addAsync(id: String, content: String, callback!: ?callbackfunc = None): Future<Index>
 
     /**
      * 异步搜索数据
      * 
      * 参数 callback - callbacksearchfunc= (ArrayList<String>)->Unit
      * 参数 querys - String，默认值为空
-     * 参数 limits - Int64，默认值为100
      * 参数 options - Option<IndexSearchOptions>，默认值为空构造
      * 
-     * 返回值 ArrayList<String> - 返回搜索内容集合
+     * 返回值 Future<ArrayList<String>> 
      */
-    public func searchAsync(callback:callbacksearchfunc, querys!: String = "", limits!: Int64 = 100,options!: IndexSearchOptions = IndexSearchOptions()): Unit
-
-    /**
-     * 异步判断数据是否存在
-     * 
-     * 参数 id - String
-     * 参数 callback - callbackcontainfunc= (Bool)->Unit
-     * 返回值 Bool - 返回值，如果是true,数据存在，如果是false,数据不存在
-     */
-    public func containAsync(id: String, callback:callbackcontainfunc): Unit
+    public func searchAsync(callback!: ?callbacksearchfunc = None, querys!: String = "",
+        options!: IndexSearchOptions = IndexSearchOptions()): Future<ArrayList<String>> 
 
     /**
      * 异步更新数据
      * 
      * 参数 id - String
-     * 参数 content - Content
-     * 参数 callback - callbackfunc= (Indexs)->Unit
-     * 返回值 Indexs - 返回Indexs对象
+     * 参数 content - String
+     * 参数 callback - callbackfunc= (Index)->Unit
+     * 返回值 Future<Index> 
      */
-    public func updateAsync(id: String, content: Content, callback:callbackfunc): Unit
+    public func updateAsync(id: String, content: String, callback!: ?callbackfunc = None): Future<Index> 
 
     /**
      * 异步删除数据
      * 
      * 参数 id - String
-     * 参数 _skip_deletion - 默认值为Option<Bool> = None
-     * 参数 callback - callbackfunc= (Indexs)->Unit
-     * 返回值 Indexs - 返回Indexs对象
+     * 参数 callback - callbackfunc= (Index)->Unit
+     * 返回值 Future<Index> 
      */
-    public func removeAsync(callback:callbackfunc, id: String, _skip_deletion!: Option<Bool> = None): Unit
+    public func removeAsync(id: String, callback!: ?callbackfunc = None): Future<Index>
+
+    /**
+     * 导入数据
+     * 
+     * 参数 key - String ,有四种导入选项，以cfg结尾的key值，导入optimize数据，以reg结尾的key值，导入fastupdate、register数据，以map结尾的key值，导入map数据，以ctx结尾的key值，导入ctx数据，
+     * 参数 data - FlexSearchPojo
+     *
+     */
+    public func importIndex(key: String, data: FlexSearchPojo): Unit
+
+    /**
+     * 数据导出
+     * 
+     * 参数 callback - CallbackExport= (id: String, pojo: FlexSearchPojo) -> Unit
+     * 返回值 Bool类型
+     */
+    public func exportIndex(callback: CallbackExport): Bool
+
+    // 异步回调函数，适用于 add、append、update、remove 方法
+    public type callbackfunc = (Index) -> Unit
+    // 异步回调函数，适用于 search 方法
+    public type callbacksearchfunc = (ArrayList<String>) -> Unit
     
 }
 ```
 
-#### 3.2 IndexOptions
-    数据缓存功能
-```Index的配置选项参数
-public class IndexOptions {
+#### 3.2 IndexSearchOptions
+    数据搜索选项参数
+```
+public class IndexSearchOptions {
 
     /**
      * 数据查询范围，默认值为 100
@@ -415,207 +427,10 @@ public class IndexOptions {
      * 数据建议，默认值为 false
      */
     public mut prop suggest: Bool
-    
-    /**
-     * 数据文本，默认值为 false
-     *
-    public mut prop context: Bool
 }   
 ```
 
-#### 3.3 Serialize 用于实现索引和文档的导出和导入功能
-
-```cangjie
-public class Serialize {
-
-    /**
-     * 用于将索引的数据以 JSON 格式导出到一个回调函数中
-     * @param callback - 用于接收导出的数据
-     * @param self - 索引的实例
-     * @param field - 索引的字段名
-     * @param index_doc - 文档的索引
-     * @param index - 导出的步骤
-     * 
-     * @return 返回一个 Bool 值，表示是否导出成功
-     */
-    public func exportIndex(callback: CallBack, self: IndexInterface, field: String, index_doc: Int64, index: Int64): Bool
-
-    /**
-     * 用于将导入的数据以 JSON 格式解析并更新到索引中
-     * @param String - 导入的数据的类型
-     * @param data - 导入的数据
-     *
-     */
-    public func importIndex(key: String, data: ?JsonObject): Unit
-
-    /**
-     * 用于将文档的数据以 JSON 格式导出到一个回调函数中
-     * @param callback - 用于接收导出的数据
-     * @param self - 文档的实例
-     * @param field - 文档的字段名
-     * @param index_doc - 文档的索引
-     * @param index - 导出的步骤
-     *
-     */
-    public func exportDocument(callback: CallBack, self: DocumentInterface, field: String, index_doc: Int64, index: Int64): Unit
-
-    /**
-     * 用于将导入的数据以 JSON 格式解析并更新到文档中
-     * @param String - 导入的数据的类型
-     * @param data - 导入的数据
-     *
-     */
-    public func importDocument(key: String, data: ?JsonObject): Unit
-}
-```
-
-#### 3.4 IndexInterface 索引接口
-
-```cangjie
-public abstract class IndexInterface {
-    
-    /**
-     * 向索引中添加一个文档数据
-     * 参数 id - 要添加的文档数据的唯一标识符，必须是一个非负整数
-     * 参数 content - 要添加的文档数据的内容，必须是一个非空字符串
-     */
-    public func add(id: Int64, content: String): Unit
-
-    /**
-     * 向索引中添加一个文档数据
-     * 参数 id - 要添加的文档数据的唯一标识符，必须是一个非空字符串
-     * 参数 content - 要添加的文档数据的内容，必须是一个非空字符串
-     */
-    public func add(id: String, content: String): Unit
-
-    /**
-     * 向索引中追加一个文档数据
-     * 参数 id - 要添加的文档数据的唯一标识符，必须是一个非负整数
-     * 参数 content - 要添加的文档数据的内容，必须是一个非空字符串
-     */
-    public func append(id: Int64, content: String): Unit
-
-    /**
-     * 向索引中追加一个文档数据
-     * 参数 id - 要添加的文档数据的唯一标识符，必须是一个非负字符串
-     * 参数 content - 要添加的文档数据的内容，必须是一个非空字符串
-     */
-    public func append(id: String, content: String): Unit
-
-    /**
-     * 对索引中的文档数据进行搜索
-     * 参数 query - 要搜索的字符串
-     * 参数 limit - 要返回的搜索结果的数量，可以是一个非负整数
-     * 参数 options - 要使用的搜索选项，可以是一个包含搜索选项的对象
-     * 返回值 ArrayList<String> - 返回一个包含搜索结果的数组，每个元素是一个文档数据的唯一标识符
-     */
-    public func search(query: String, limit: Int64, options: JsonObject): ArrayList<String>
-
-    /**
-     * 对索引中的文档数据进行搜索
-     * 参数 query - 要搜索的字符串
-     * 参数 limit - 要返回的搜索结果的数量，可以是一个包含搜索选项的对象
-     * 参数 options - 要使用的搜索选项，可以是一个包含搜索选项的对象
-     * 返回值 ArrayList<String> - 返回一个包含搜索结果的数组，每个元素是一个文档数据的唯一标识符
-     */
-    public func search(query: String, limit: JsonObject, options: JsonObject): ArrayList<String>
-
-    /**
-     * 对索引中的文档数据进行搜索
-     * 参数 query - 要搜索的包含搜索选项的对象
-     * 参数 limit - 要返回的搜索结果的数量，可以是一个非负整数
-     * 参数 options - 要使用的搜索选项，可以是一个包含搜索选项的对象
-     * 返回值 ArrayList<String> - 返回一个包含搜索结果的数组，每个元素是一个文档数据的唯一标识符
-     */
-    public func search(query: JsonValue, limit: Int64, options: JsonObject): ArrayList<String>
-
-    /**
-     * 对索引中的文档数据进行搜索
-     * 参数 query - 要搜索的包含搜索选项的对象
-     * 参数 limit - 要返回的搜索结果的数量，可以是一个包含搜索选项的对象
-     * 参数 options - 要使用的搜索选项，可以是一个包含搜索选项的对象
-     * 返回值 ArrayList<String> - 返回一个包含搜索结果的数组，每个元素是一个文档数据的唯一标识符
-     */
-    public func search(query: JsonValue, limit: JsonObject, options: JsonObject): ArrayList<String>
-
-    /**
-     * 更新索引中的一个文档数据
-     * 参数 id - 要更新的文档数据的唯一标识符，必须是一个非负整数
-     * 参数 content - 要更新的文档数据的内容，必须是一个非空字符串
-     * 
-     */
-    public func update(id: Int64, content: String): Unit
-
-    /**
-     * 更新索引中的一个文档数据
-     * 参数 id - 要更新的文档数据的唯一标识符，必须是一个非空字符串
-     * 参数 content - 要更新的文档数据的内容，必须是一个非空字符串
-     * 
-     */
-    public func update(id: String, content: String): Unit
-
-    /**
-     * 从索引中删除一个文档数据
-     * 参数 id - 要删除的文档数据的唯一标识符，必须是一个非负整数
-     */
-    public func remove(id: Int64): Unit
-
-    /**
-     * 从索引中删除一个文档数据
-     * 参数 id - 要删除的文档数据的唯一标识符，必须是一个非空字符串
-     */
-    public func remove(id: String): Unit
-
-    /**
-     * 用于将索引的数据以 JSON 格式导出到一个回调函数中
-     * @param callback - 用于接收导出的数据
-     * @param self - 索引的实例
-     * @param fieldKey - 索引的字段名
-     * @param index_doc - 文档的索引
-     * @param index - 导出的步骤
-     * 
-     * @return 返回一个 Bool 值，表示是否导出成功
-     */
-    public open func export(callback: CallBack, self: IndexInterface, fieldKey: String, index_doc: Int64, index: Int64): Bool
-
-    /**
-     * 用于将导入的数据以 JSON 格式解析并更新到索引中
-     * @param String - 导入的数据的类型
-     * @param data - 导入的数据
-     *
-     */
-    public func importIndex(key: String, data: Any): Unit
-
-}
-```
-
-#### 3.5 CallBack 回调函数接口
-
-```cangjie
-public interface CallBack {
-    
-    /**
-     * 回调函数的回调方法
-     * @param key - 传递的 String 字符串
-     * @data JsonValue - 传递给回调函数的 Json 对象
-     * 
-     * @return 返回一个 Json 对象
-     */
-    func callBack(key: String, data: JsonValue): ?JsonObject
-
-}
-```
-
-
-### 4 Document选项
-前置条件：NA
-场景：
-    Document选项
-约束：cangjie 语言传入的 data 数据使用 JsonValue 格式的值进行上下文传递，可作用于导入或导出
-性能： NA
-可靠性： NA
-
-### 5 Document 多字段索引搜索
+### 4 Document 多字段索引搜索
 
 前置条件：NA
 场景：
@@ -625,7 +440,7 @@ public interface CallBack {
 可靠性： NA
 
 
-#### 5.1 Document 多字段搜索索引搜索类
+#### 4.1 Document 多字段搜索索引搜索类
 
 ```cangjie
 public class Document {
@@ -685,53 +500,51 @@ public class Document {
      * @param content - 待添加的文档内容
      * @param callback - 异步回调函数，命名参数。若不传，则默认为 None，则不进行回调；若传入实际回调函数，则执行回调函数
      * @param id - 文档标识符，用于唯一地标识文档。id 为命名参数，若不传，则默认 id 为 None；若传入实际 id 值，则将此 id 值作为唯一标识符
-     *
+     * @return Future<Document>
      */
-    public func addASync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Unit
+    public func addAsync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Future<Document>
 
     /**
      * 将文档内容追加到 document 对象中的异步方法
      * @param content - 待追加的文档内容
      * @param callback - 异步回调函数，命名参数。若不传，则默认为 None，则不进行回调；若传入实际回调函数，则执行回调函数
      * @param id - 文档标识符，用于唯一地标识文档。id 为命名参数，若不传，则默认 id 为 None；若传入实际 id 值，则将此 id 值作为唯一标识符
-     *
+     * @return Future<Document>
      */
-    public func appendASync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Unit
+    public func appendAsync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Future<Document>
 
     /**
      * 将文档内容更新到 document 对象中的异步方法
      * @param content - 待更新的文档内容
      * @param callback - 异步回调函数，命名参数。若不传，则默认为 None，则不进行回调；若传入实际回调函数，则执行回调函数
      * @param id - 文档标识符，用于唯一地标识文档。id 为命名参数，若不传，则默认 id 为 None；若传入实际 id 值，则将此 id 值作为唯一标识符
-     *
+     * @return Future<Document>
      */
-    public func updateASync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Unit
+    public func updateAsync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Future<Document>
 
     /**
      * 根据 id 删除 document 中的特定文档内容的异步方法
      * @param id - 文档标识符，用于唯一地标识文档
      * @param callback - 异步回调函数，命名参数。若不传，则默认为 None，则不进行回调；若传入实际回调函数，则执行回调函数
-     *
+     * @return Future<Document>
      */
-    public func removeASync(id: String, callback!: ?CallbackFunc): Unit
+    public func removeAsync(id: String, callback!: ?CallbackFunc = None): Future<Document>
 
     /**
      * 在 document 文档中执行搜索操作的异步方法
      * @param callback - 异步回调函数
      * @param query - 传入要搜索的查询字符串或查询对象。它定义了搜索的条件和模式，query 是命名参数，若不传，则默认为 "" 字符串，查全局；若传入实际值，则按照实际条件或模式来进行搜索
      * @param options - 传入 document 搜索索引可选项，它定义了根据什么选项来搜索文档和最终要返回什么内容
-     *
+     * @return Future<ArrayList<ArrayList<String>>>
      */
-    public func searchASync(query!: String = "", callback!: ?CallbackSearchFunc, options!: SearchOptions = SearchOptions()): Unit
+    public func searchAsync(query!: String = "", callback!: ?CallbackSearchFunc = None, options!: SearchOptions = SearchOptions()): Future<ArrayList<ArrayList<String>>>
 
     /**
      * 用于 document 文档导出功能
-     * @param callback - 回调函数，当导出完成或发生错误时会被调用
-     * @param index_doc - 一个索引或计数器，用于跟踪当前正在导出的文档，命名参数，默认值为 0
-     * @param index - 另一个索引或计数器，用于选择要导出的字段或数据类型，命名参数，默认值为 0
+     * @param callback - 回调函数，CallbackExport=(id: String, pojo: FlexSearchPojo) -> Unit
      *
      */
-    public func exportDocument(_: String, callback: CallbackExport, index_doc!: Int64 = 0, index!: Int64 = 0): Unit
+    public func exportDocument(callback: CallbackExport): Unit
 
     /**
      * 用于 document 文档导入功能
@@ -748,9 +561,47 @@ public class Document {
     // 异步导出方法，适用于 export 方法
     public type CallbackExport = (id: String, pojo: FlexSearchPojo) -> Unit
 }
+
+public class FlexSearchPojo {
+    /**
+     * 索引的字段
+     * 默认 HashMap<String, ArrayList<String>>()
+     **/
+    public mut prop tagindex: HashMap<String, ArrayList<String>>
+    /**
+     * 索引的字段集合
+     * 默认 Boxdata()
+     **/
+    public mut prop register: Boxdata
+    /**
+     * 数据存储的字段
+     * 默认 None
+     **/
+    public mut prop store: ?HashMap<String, ArrayList<JsonValue>>
+    /**
+     * 数据优化选项
+     * 默认 None
+     **/
+    public mut prop opt: ?Bool
+    /**
+     * 数据索引
+     * 默认 None
+     **/
+    public mut prop doc: ?Int64
+    /**
+     * 数据集合
+     * 默认 Boxdata()
+     **/
+    public mut prop map: Boxdata
+    /**
+     * 数据集合
+     * 默认 Boxdata()
+     **/
+    public mut prop ctx: Boxdata
+}
 ```
 
-#### 5.2 DocumentOptions document 初始化可选项
+#### 4.2 DocumentOptions document 初始化可选项
 
 ```cangjie
 public class DocumentOptions {
@@ -772,7 +623,7 @@ public class DocumentOptions {
 }
 ```
 
-#### 5.3 SearchOptions document 搜索可选项，继承了 index 的搜索可选项
+#### 4.3 SearchOptions document 搜索可选项，继承了 index 的搜索可选项
 
 ```cangjie
 public class SearchOptions <: IndexSearchOptions {
@@ -797,36 +648,8 @@ public class SearchOptions <: IndexSearchOptions {
 }
 ```
 
-#### 5.4 DocumentInterface 文档接口
-
-```cangjie
-public abstract class DocumentInterface {
-    
-    /**
-     * 用于将文档的数据以 JSON 格式导出到一个回调函数中
-     * @param callback - 用于接收导出的数据
-     * @param self - 文档的实例
-     * @param field - 文档的字段名
-     * @param index_doc - 文档的索引
-     * @param index - 导出的步骤
-     * 
-     * @return 返回一个 Bool 值，表示是否导出成功
-     */
-    public open func export(callback: CallBack, self: DocumentInterface, field: String, index_doc: Int64, index: Int64): Unit
-
-    /**
-     * 用于将导入的数据以 JSON 格式解析并更新到文档中
-     * @param String - 导入的数据的类型
-     * @param data - 导入的数据
-     *
-     */
-    public func importDocument(key: String, data: Any): Unit
-
-}
-```
-
-### 6 其他
-#### 6.1 Intersect 实现数组的交集和交并集操作
+### 5 其他
+#### 5.1 Intersect 实现数组的交集和交并集操作
 ```cangjie
 public class Intersect {
 
@@ -837,17 +660,67 @@ public class Intersect {
      * @param offset - 返回结果的偏移量，用于分页
      * @param suggest - 是否返回建议的结果，即出现在部分数组中的元素
      * 
-     * @return 返回一个数组，包含了交集的元素，如果有 suggest 参数，还会包含建议的元素
+     * @return ArrayList<String> 返回一个数组，包含了交集的元素，如果有 suggest 参数，还会包含建议的元素
      */
-    public static func intersect(arrays: ArrayList<ArrayList<ArrayList<Int64>>>, limit: Int64, offset: Int64, suggest: Bool): ArrayList<Int64>
+    public static func intersect(arrays: ArrayList<ArrayList<ArrayList<String>>>, limit: Int64, offset: Int64, suggest!: Bool = false): ArrayList<String> 
 
     /**
      * 计算一个数组和多个数组的交并集，即出现在第一个数组中，并且至少出现在一个其他数组中的元素
-     * @param mandatory - 表示必须出现的元素
-     * @param arrays - 包含了多个要求交并集的数组
+     * @param mandatory - ArrayList<String> 表示必须出现的元素
+     * @param arrays - ArrayList<ArrayList<String>> 包含了多个要求交并集的数组
      *
-     * @return 返回一个数组，包含了交并集的元素
+     * @return ArrayList<String> 返回一个数组，包含了交并集的元素
      */
-    public static func intersectUnion(mandatory: ArrayList<Int64>, arrays: ArrayList<ArrayList<Int64>>): ArrayList<Int64>
+    public static func intersectUnion(mandatory: ArrayList<String>, arrays: ArrayList<ArrayList<String>>): ArrayList<String>
+}
+```
+
+#### 5.2 Common 工具类
+```cangjie
+public class Common {
+
+     /*
+     * 解析一个选项值
+     * 参数 value - 类型为?Bool，待解析的值
+     * 参数 default_value - 如果 value 是 None，要返回的默认值
+     * 返回值 Bool 
+     */
+    public static func parseOption(value: ?Bool, default_value: Bool): Bool
+
+    /*
+     * 创建一个包含指定数量的 Json 对象的数组
+     * 参数 count - 数组容量大小，必须是一个非负整数
+     * 返回值 ArrayList<JsonObject> - 创建后的 Json 对象数组集合
+     */
+    public static func createObjectArray(count: Int64): ArrayList<JsonObject>
+
+    /*
+     * 创建一个包含指定数量的 Json 对象数组集合的数组集合
+     * 参数 count - 数组容量大小，必须是一个非负整数
+     * 返回值 ArrayList<ArrayList<JsonObject>> - 创建后的 Json 对象数组集合的数组集合
+     */
+    public static func createArrays(count: Int64): ArrayList<ArrayList<JsonObject>>
+    
+    /*
+     * 创建一个空的 Json 对象
+     * 返回值 JsonObject - 返回 Json 对象
+     */
+    public static func createObject(): JsonObject
+    
+    /*
+     * 将一个或多个数组集合连接成一个新的数组集合，返回新的数组集合
+     * 参数 arrays - 要连接的数组集合，可以是一个或多个数组集合，或者一个包含数组集合的数组集合
+     * 返回值 ArrayList<String> - 返回一个新的字符串数组集合
+     */
+    public static func concat(arrays: ArrayList<ArrayList<String>>): ArrayList<String>
+    
+    /*
+     * 根据字符串的长度降序排序，返回一个数字
+     * 参数 a - Any 类型的数组
+     * 参数 b - Any 类型的数组
+     * 返回值 Int64 - 返回一个数字
+     */
+    public static func sortByLengthDown(a: ArrayList<String>, b: ArrayList<String>): Int64
+    
 }
 ```
