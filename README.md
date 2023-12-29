@@ -583,7 +583,7 @@ public class IndexTestAddReadme {
         var flag = 0
         var Indexs11 = IndexOptions()
         Indexs11.fastupdate = false
-        let res = Indexs(Indexs11)
+        let res = Index(Indexs11)
         try {
           res.add("1","a aa aaa")
         } catch(e: Exception) {
@@ -623,7 +623,7 @@ public class IndexTestappendReadme {
         var flag = 0
         var Indexs11 = IndexOptions()
         Indexs11.fastupdate = false
-        let res = Indexs(Indexs11)
+        let res = Index(Indexs11)
         try {
           res.append("外卖","外卖小房地产哥7万元小城买房")
         } catch(e: Exception) {
@@ -663,7 +663,7 @@ public class IndexTestupdateReadme {
         var flag = 0
         var Indexs11 = IndexOptions()
         Indexs11.fastupdate = false
-        let res = Indexs(Indexs11)
+        let res = Index(Indexs11)
         res.append("1","a aa")
         try {
           res.update("1","udpateIndex")
@@ -703,7 +703,7 @@ public class IndexTestremoveReadme {
         var flag = 0
         var Indexs11 = IndexOptions()
         Indexs11.fastupdate = false
-        let res = Indexs(Indexs11)
+        let res = Index(Indexs11)
         res.add("1","a aa aaa")
         try {
           res.remove("1")
@@ -744,7 +744,7 @@ public class IndexTestsearchReadme {
         var flag = 0
         var Indexs11 = IndexOptions()
         Indexs11.fastupdate = false
-        let res = Indexs(Indexs11)
+        let res = Index(Indexs11)
         res.append("外卖","外卖小房地产哥7万元小城买房")
         try {
             res.search(querys:"外卖")
