@@ -17,3 +17,6 @@ main
 test.cj
 *.macrocall
 tmp
+.cache
+node_modules
+package-lock.json
