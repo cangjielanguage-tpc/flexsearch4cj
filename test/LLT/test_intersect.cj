@@ -25,7 +25,7 @@ public class TestIntersect01 {
         arr.append("3332")
         arr2.append(arr)
         arr3.append(arr2)
-        let res = Intersect.intersect(arr3, 10, 2, suggest:false)
+        let res = Intersects.intersects(arr3, 10, 2, suggest:false)
         @Assert(res.size, 0)
     }
 
@@ -37,8 +37,19 @@ public class TestIntersect01 {
         arr.append("112421")
         arr_1.append("123")
         arr2.append(arr_1)
-        let res = Intersect.intersectUnion(arr, arr2)
+        let res = Intersects.intersectUnions(arr, arr2)
         @Assert(res.size, 0)
     }
     
+}
+
+public open class Intersects <: Intersect {
+
+    protected static func intersectUnions(mandatory: ArrayList<String>, arrays: ArrayList<ArrayList<String>>): ArrayList<String> {
+         return Intersects.intersectUnion(mandatory,arrays)
+    }
+
+    protected static func intersects(arrays: ArrayList<ArrayList<ArrayList<String>>>, limit: Int64, offset: Int64, suggest!: Bool = false): ArrayList<String> {
+        return Intersects.intersect(arrays,limit,offset,suggest:suggest)
+    }
 }

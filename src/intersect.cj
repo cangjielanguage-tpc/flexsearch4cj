@@ -4,9 +4,9 @@
 
 package flexSearch4cj
 
-public class Intersect {
+public open class Intersect {
 
-    public static func intersectUnion(mandatory: ArrayList<String>, arrays: ArrayList<ArrayList<String>>): ArrayList<String> {
+    protected static func intersectUnion(mandatory: ArrayList<String>, arrays: ArrayList<ArrayList<String>>): ArrayList<String> {
         var check: HashMap<String, Int64> = HashMap<String, Int64>()
         var union: HashMap<String, Int64> = HashMap<String, Int64>()
         var result: ArrayList<String> = ArrayList<String>()
@@ -28,7 +28,7 @@ public class Intersect {
         return result
     }
 
-    public static func intersect(arrays: ArrayList<ArrayList<ArrayList<String>>>, limit: Int64, offset: Int64, suggest!: Bool = false): ArrayList<String> {
+    protected static func intersect(arrays: ArrayList<ArrayList<ArrayList<String>>>, limit: Int64, offset: Int64, suggest!: Bool = false): ArrayList<String> {
         let length: Int64 = arrays.size
         var off = offset
         var result: ArrayList<String> =  ArrayList<String>()
