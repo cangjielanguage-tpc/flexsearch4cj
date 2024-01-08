@@ -22,7 +22,7 @@ public class Index {
     public var ctx: Boxdata
     private var resolution_ctx: Int64 = -1
     private var rtl: Bool = false
-    private var exportData = FlexSearchPojo()
+    private var exportData = HashMap<String, Any>()
     public var cache: ?CacheClass = None
 
     public init(options: IndexOptions) { 
@@ -648,71 +648,66 @@ public class Index {
         return fut
     }
 
-    private func asyncIndex(callback: CallbackExport, key: String, index_doc: Int64, index: Int64, data: FlexSearchPojo): Future<Unit> {
-        let fut: Future<Unit> = spawn {
-            callback(key, data)
-            var ind = index
-            ind++
-            this.exportIndex(key, callback, index_doc, ind)
-        }
-        return fut
-    }
-
-    public func importIndex(key: String, data: FlexSearchPojo): Unit {
+    public func importIndex(key: String, data: HashMap<String, Any>): Unit {
         let keys = key.split(".")
         var k = keys[keys.size - 1]
         match (k) {
-            case "cfg" => this.optimize = data.opt ?? false
+            case "cfg" => this.optimize = ((data.get(key) ?? false) as Bool).getOrThrow()
             case "reg" =>
                 this.fastupdate = false
-                this.register = data.register
-            case "map" => this.map = data.map
-            case "ctx" => this.ctx = data.ctx
+                let tmp = (data[key] as Boxdata).getOrThrow()
+                this.register.map = tmp.map
+                this.register.arr = tmp.arr
+                this.register.str = tmp.str
+            case "map" => 
+                this.map = (data[key] as Boxdata).getOrThrow()
+            case "ctx" => this.ctx = (data[key] as Boxdata).getOrThrow()
             case _ => ()
         }
     }
 
     public func exportIndex(callback: CallbackExport): Bool {
-        return exportIndex("",callback, 0, 0)
+        return exportIndex("",callback, 0, 0)[0]
     }
 
-    func exportIndex(field: String, callback: CallbackExport, index_doc: Int64, index: Int64): Bool {
+    func exportIndex(field: String, callback: CallbackExport, index_doc: Int64, index: Int64): (Bool, HashMap<String, Any>) {
+        let perfix = if(field.size > 0){
+            "${field}."
+        }else{
+            ""
+        }
         var key: String = ""
         match (index) {
             case 0 =>
-                key = "reg"
+                key = "${perfix}reg"
                 if (this.fastupdate) {
+                    var registerTmp = Boxdata()
                     for ((keys, _) in this.register.map) {
-                        exportData.register.map.put(keys, Boxdata())
+                        registerTmp.map.put(keys, Boxdata())
                     }
+                    exportData.put(key, registerTmp)
                 } else {
-                    exportData.register = this.register
+                    exportData.put(key, this.register)
                 }
             case 1 =>
-                key = "cfg"
-                exportData.doc = 0
+                key = "${perfix}cfg"
                 if (this.optimize) {
-                    exportData.opt = true
+                    exportData.put(key, true)
                 } else {
-                    exportData.opt = false
+                    exportData.put(key, false)
                 }
             case 2 =>
-                key = "map"
-                exportData.map = this.map
+                key = "${perfix}map"
+                exportData.put(key, this.map)
             case 3 =>
-                key = "ctx"
-                exportData.ctx = this.ctx
-            case _ => return false
+                key = "${perfix}ctx"
+                exportData.put(key, this.ctx)
+            case _ =>
+                return (false, exportData)
         }
-        var fields = field
-        if (field.isEmpty()) {
-            fields = key
-        } else {
-            fields = field + "." + key
-        }
-        let src =  asyncIndex(callback, fields, index_doc, index, exportData)
-        src.get()
-        return true
+        let (i,v) = (key,exportData)
+        callback(i, v)
+        return this.exportIndex(field, callback, index_doc, index + 1)
     }
 }
 public type callbackfunc = (Index) -> Unit

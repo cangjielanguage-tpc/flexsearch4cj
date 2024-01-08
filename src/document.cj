@@ -17,7 +17,7 @@ public class Document {
     private var store: ?HashMap<String, ArrayList<JsonValue>> = None
     private var cache: ?CacheClass = None
     private var index: HashMap<String, Index> = HashMap<String, Index>()
-    private var exportData: FlexSearchPojo = FlexSearchPojo()
+    private var exportData = HashMap<String, Any>()
 
     public init(options: IndexOptionsForDocumentSearch) {
         var document =  match(options.document) {
@@ -460,81 +460,63 @@ public class Document {
     }
 
     public func exportDocument(callback: CallbackExport): Unit {
-        return exportDocument("", callback, 0, 0)
+        return exportDocument(callback, 0, 0)
     }
 
-    protected func exportDocument(_: String, callback: CallbackExport, index_doc: Int64, index: Int64): Unit {
+    protected func exportDocument(callback: CallbackExport, index_doc: Int64, index: Int64): Unit {
         if (index_doc < this.field.size) {
-            spawn {
-                var field: String = this.field[index_doc]
-                var idx: Index = this.index[field]
-                if (index >= 0) {
-                    if (!idx.exportIndex(field.replace(":", "-"),callback, index_doc, index)) {
-                        var indoc = index_doc
-                        var ind = index
-                        indoc++
-                        ind = 1
-                    }
-                } else {
-                    if (!idx.exportIndex("",callback, index_doc,index)) {
-                        var indoc = index_doc
-                        var ind = index
-                        indoc++
-                        ind = 1
-                    }
-                }
+            var field: String = this.field[index_doc]
+            var idx: Index = this.index[field]
+            var flag: Bool
+            (flag, exportData)= idx.exportIndex(field.replace(":", "-"), callback, index_doc, index)
+            if (!flag) {
+                var indd = index_doc
+                var ind = index
+                indd++
+                ind = 1
+                this.exportDocument(callback, indd, ind)
             }
         } else {
             var key: String
             match (index) {
                 case 1 =>
                     key = "tag"
-                    exportData.tagindex = this.tagindex
+                    exportData.put(key, this.tagindex)
                 case 2 =>
                     key = "store"
-                    exportData.store = this.store
+                    exportData.put(key, this.store)
                 case _ =>
                     return
             }
-            asyncDocument(callback, key, index_doc, index, exportData).get()
+            let (i,v) = (key,exportData)
+            callback(i, v)
+            return this.exportDocument(callback, index_doc, index + 1)
         }
     }
 
-    private func asyncDocument(callback: CallbackExport, key: String, index_doc: Int64, index: Int64, data: FlexSearchPojo): Future<Unit> {
-        let future: Future<Unit> = spawn {
-            callback(key, data)
-            var ind = index
-            ind++
-            this.exportDocument(key, callback, index_doc, ind)
-        }
-        return future
-    }
-
-    public func importDocument(id: String, document: FlexSearchPojo): Unit {
-        var key = id
-        match (key) {
+    public func importDocument(id: String, data: HashMap<String, Any>): Unit {
+        match (id) {
             case "tag" =>
-                this.tagindex = document.tagindex
+                this.tagindex = ((data.get("tag") ?? HashMap<String, ArrayList<String>>()) as HashMap<String, ArrayList<String>>).getOrThrow()
             case "reg" =>
                 this.fastupdate = false
-                this.register = document.register
+                this.register = (data.get("reg").getOrThrow() as Boxdata).getOrThrow()
                 var index: Index
                 for (i in 0..this.field.size) {
                     index = this.index[this.field[i]]
-                    index.register = document.register
+                    index.register = (data.get("reg").getOrThrow() as Boxdata).getOrThrow()
                     index.fastupdate = false
                 }
             case "store" =>
-                this.store = document.store
+                this.store = (data.get("store") as HashMap<String, ArrayList<JsonValue>>).getOrThrow()
             case _ =>
-                let keys: Array<String> = key.split(".")
+                let keys: Array<String> = id.split(".")
                 let field: String = keys[0]
-                key = keys.get(1) ?? ""
-                this.index[field].importIndex(key, document)
+                this.index[field].importIndex(id, data)
         }
     }
 }
 
 public type CallbackFunc = (Document) -> Unit
 public type CallbackSearchFunc = (ArrayList<ArrayList<String>>) -> Unit
-public type CallbackExport = (id: String, pojo: FlexSearchPojo) -> Unit
+public type CallbackExport = (id: String, data: HashMap<String, Any>) -> Unit
