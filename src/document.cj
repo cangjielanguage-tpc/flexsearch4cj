@@ -69,7 +69,7 @@ public class Document {
         }
         for (i in 0..field.size) {
             var key = field[i]
-            index.put(key, Index(options, _register: this.register))
+            index.put(key, Index(options, this.register))
             var realKey = ""
             if (key.contains("[]")) {
                 realKey = key.split("[")[0]

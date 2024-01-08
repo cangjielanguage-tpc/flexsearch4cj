@@ -22,7 +22,7 @@ public class CommonTest {
     public func CommonTest1(): Unit {
         let data = ArrayList<String>(105)
         let data1 = ArrayList<String>(10)
-        let src = Common.sortByLengthDown(data,data1)
+        let src = Commons.sortByLengthDowns(data,data1)
         @Assert(src, 0)
     }
 
@@ -30,7 +30,7 @@ public class CommonTest {
     public func CommonTest2(): Unit {
         let data = ArrayList<String>(0)
         let data1 = ArrayList<String>(6)
-        let src = Common.sortByLengthDown(data,data1)
+        let src = Commons.sortByLengthDowns(data,data1)
         @Assert(src, 0)
     }
 
@@ -38,9 +38,15 @@ public class CommonTest {
     public func CommonTest3(): Unit {
         let data = ArrayList<String>(10)
         let data1 = ArrayList<String>(10)
-        let src = Common.sortByLengthDown(data,data1)
+        let src = Commons.sortByLengthDowns(data,data1)
         @Assert(src, 0)
     }
 
 
+}
+public open class Commons <: Common {
+
+    protected static func sortByLengthDowns(a: ArrayList<String>, b: ArrayList<String>): Int64 {
+        return Commons.sortByLengthDown(a,b)
+    }
 }

@@ -7,9 +7,9 @@ package flexSearch4cj
 from std import collection.*
 from encoding import json.*
 
-public class Common {
+public open class Common {
 
-    public static func parseOption(value: ?Bool, default_value: Bool): Bool {
+    protected static func parseOption(value: ?Bool, default_value: Bool): Bool {
         if (let Some(v) <- value) {
             return v
         } else {
@@ -17,7 +17,7 @@ public class Common {
         }
     }
 
-    public static func createObjectArray(count: Int64): ArrayList<JsonObject> {
+    protected static func createObjectArray(count: Int64): ArrayList<JsonObject> {
         var arr: ArrayList<JsonObject> = ArrayList<JsonObject>(count)
         for (i in 0..count) {
             arr.insert(i,createObject())
@@ -25,7 +25,7 @@ public class Common {
         return arr
     }
 
-    public static func createArrays(count: Int64): ArrayList<ArrayList<JsonObject>> {
+    protected static func createArrays(count: Int64): ArrayList<ArrayList<JsonObject>> {
         var arr: ArrayList<ArrayList<JsonObject>> = ArrayList<ArrayList<JsonObject>>(count)
         for (i in 0..count) {
             arr.insert(i,ArrayList<JsonObject>())
@@ -33,11 +33,11 @@ public class Common {
         return arr
     }
 
-    public static func createObject(): JsonObject {
+    protected static func createObject(): JsonObject {
         return JsonObject()
     }
 
-    public static func concat(arrays: ArrayList<ArrayList<String>>): ArrayList<String> {
+    protected static func concat(arrays: ArrayList<ArrayList<String>>): ArrayList<String> {
         var length: Int64 = 0
         var pos: Int64 = 0
         for (a in arrays) {
@@ -51,7 +51,7 @@ public class Common {
         return result
     }
 
-    public static func sortByLengthDown(a: ArrayList<String>, b: ArrayList<String>): Int64 {
+    protected static func sortByLengthDown(a: ArrayList<String>, b: ArrayList<String>): Int64 {
         return b.size - a.size
     }
 }

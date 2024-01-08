@@ -20,32 +20,39 @@ public class CommonTest {
 
     @TestCase
     public func CommonTest1(): Unit {
-        let src = Common.parseOption(true, false)
+        let src = Commons.parseOptions(true, false)
         @Assert(src, true)
     }
 
     @TestCase
     public func CommonTest2(): Unit {
-        let src = Common.parseOption(false, false)
+        let src = Commons.parseOptions(false, false)
         @Assert(false, src)
     }
 
     @TestCase
     public func CommonTest3(): Unit {
-        let src = Common.parseOption(true, true)
+        let src = Commons.parseOptions(true, true)
         @Assert(src, true)
     }
 
     @TestCase
     public func CommonTest4(): Unit {
-        let src = Common.parseOption(Option<Bool>.None, false)
+        let src = Commons.parseOptions(Option<Bool>.None, false)
         @Assert(src, false)
     }
 
     @TestCase
     public func CommonTest5(): Unit {
-        let src = Common.parseOption(Option<Bool>.None, true)
+        let src = Commons.parseOptions(Option<Bool>.None, true)
         @Assert(src, true)
     }
 
+}
+
+public open class Commons <: Common {
+
+    protected static func parseOptions(value: ?Bool, default_value: Bool): Bool {
+        return Commons.parseOption(value,default_value)
+    }
 }

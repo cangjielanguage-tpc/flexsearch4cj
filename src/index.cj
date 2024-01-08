@@ -25,7 +25,10 @@ public class Index {
     private var exportData = FlexSearchPojo()
     public var cache: ?CacheClass = None
 
-    public init(options: IndexOptions, _register!: Boxdata = Boxdata()) {
+    public init(options: IndexOptions) { 
+        this(options,Boxdata())
+    }
+    init(options: IndexOptions, _register: Boxdata ) {
         this.register = _register
         this.encode = options.encode
         this.rtl = options.rtl

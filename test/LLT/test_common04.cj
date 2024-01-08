@@ -2,6 +2,8 @@
 // EXEC: ./main
 
 from flexSearch4cj import flexSearch4cj.*
+from encoding import json.*
+from std import collection.*
 from std import math.*
 from std import unittest.*
 from std import unittest.testmacro.*
@@ -20,7 +22,7 @@ public class CommonTest {
     public func CommonTest1(): Unit {
         var returnTag = false
         try {
-            let src = Common.createObjectArray(-100)
+            let src = Commons.createObjectArrays(-100)
         }catch(e: IllegalArgumentException) {
             returnTag = true
         }
@@ -29,16 +31,22 @@ public class CommonTest {
 
     @TestCase
     public func CommonTest2(): Unit {
-        let src = Common.createObjectArray(10000)
+        let src = Commons.createObjectArrays(10000)
         @Assert(src.size, 10000)
     }
 
     @TestCase
     public func CommonTest3(): Unit {
-        let src = Common.createObjectArray(0)
+        let src = Commons.createObjectArrays(0)
         @Assert(src.size, 0)
     }
 
-
-
 }
+
+public open class Commons <: Common {
+
+    protected static func createObjectArrays(count: Int64): ArrayList<JsonObject> {
+        return Commons.createObjectArray(count)
+    }
+}
+
