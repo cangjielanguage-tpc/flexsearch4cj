@@ -327,15 +327,15 @@ public class Index {
      * 导入数据
      * 
      * 参数 key - String ,有四种导入选项，以cfg结尾的key值，导入optimize数据，以reg结尾的key值，导入fastupdate、register数据，以map结尾的key值，导入map数据，以ctx结尾的key值，导入ctx数据，
-     * 参数 data - HashMap<String, Any> 导入数据存储的集合，其中键代表的是 id，唯一标识符，值代表的是 id 对应的存储数据。
+     * 参数 data - FlexSearchPojo 导入数据存储的集合
      *
      */ 
-    public func importIndex(key: String, data: HashMap<String, Any>): Unit
+    public func importIndex(key: String, data: FlexSearchPojo): Unit
 
     /**
      * 数据导出
      * 
-     * 参数 callback - CallbackExport= (id: String, data: HashMap<String, Any>) -> Unit
+     * 参数 callback - CallbackExport= (id: String, pojo: FlexSearchPojo) -> Unit
      * 返回值 Bool类型
      */
     public func exportIndex(callback: CallbackExport): Bool
@@ -498,18 +498,18 @@ public class Document {
 
     /**
      * 用于 document 文档导出功能
-     * @param callback - 回调函数，CallbackExport=(id: String, data: HashMap<String, Any>) -> Unit
+     * @param callback - 回调函数，CallbackExport=(id: String, pojo: FlexSearchPojo) -> Unit
      *
      */
     public func exportDocument(callback: CallbackExport): Unit
 
     /**
      * 用于 document 文档导入功能
-     * @param key - String 用于指定要导入的数据类型或字段，使用 document 导入功能时候，key 的参数必须以 "xxx(索引对象的名字)" + "." + "导入选项" 格式为准，例如："title.reg"，先导入 index 的四个导入选项数据，再导入 document 的导入选项，例如 tag 或 store 。 index 和 document 中的 reg 事实上丰富的是 register 这个属性，是全局的，当有多个 index 索引时，只需设置一次 reg 导入选项即可，若重复设置，抛出 NoneValueException: Value does not exist! 异常。
-     * @param data - HashMap<String, Any> 用于把回调中的数据导入到某个 document 对象中，其中键代表的是某个具体的 index 对象的 id 唯一标识符，值代表的是 id 所对应的数据
+     * @param key - 用于指定要导入的数据类型或字段
+     * @param data - 要导入的数据
      *
      */
-    public func importDocument(id: String, data: HashMap<String, Any>): Unit
+    public func importDocument(id: String, document: FlexSearchPojo): Unit
 
 }
 
@@ -517,9 +517,46 @@ public class Document {
 public type CallbackFunc = (Document) -> Unit
 // 异步回调函数，适用于 search 方法
 public type CallbackSearchFunc = (ArrayList<ArrayList<String>>) -> Unit
-// 异步导出方法，适用于 index 和 document 的 export 方法
-public type CallbackExport = (id: String, data: HashMap<String, Any>) -> Unit
+// 异步导出方法，适用于 export 方法
+public type CallbackExport = (id: String, pojo: FlexSearchPojo) -> Unit
 
+public class FlexSearchPojo {
+    /**
+     * 索引的字段
+     * 默认 HashMap<String, ArrayList<String>>()
+     **/
+    public mut prop tagindex: HashMap<String, ArrayList<String>>
+    /**
+     * 索引的字段集合
+     * 默认 Boxdata()
+     **/
+    public mut prop register: Boxdata
+    /**
+     * 数据存储的字段
+     * 默认 None
+     **/
+    public mut prop store: ?HashMap<String, ArrayList<JsonValue>>
+    /**
+     * 数据优化选项
+     * 默认 None
+     **/
+    public mut prop opt: ?Bool
+    /**
+     * 数据索引
+     * 默认 None
+     **/
+    public mut prop doc: ?Int64
+    /**
+     * 数据集合
+     * 默认 Boxdata()
+     **/
+    public mut prop map: Boxdata
+    /**
+     * 数据集合
+     * 默认 Boxdata()
+     **/
+    public mut prop ctx: Boxdata
+}
 ```
 
 #### 3.2 IndexOptionsForDocumentSearch
