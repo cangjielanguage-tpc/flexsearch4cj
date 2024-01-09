@@ -22,14 +22,14 @@ public class CommonTest {
 
     @TestCase
     public func CommonTest1(): Unit {
-        let str1 = ArabicDefaults.encodes("qwerttsu - -")
+        let str1 = CharsetOptions.AraDefault.encode("qwerttsu - -")
         @Assert(str1.size, 2)
     }
 
     @TestCase
     public func CommonTest2(): Unit {
         let src = CharsetOptions.AraDefault.rtl
-        let str1 = ArabicDefaults.encodes("qwerttyu - -")
+        let str1 = CharsetOptions.AraDefault.encode("qwerttyu - -")
         @Assert(src, true)
         @Assert(str1.size, 2)
     }
@@ -38,7 +38,7 @@ public class CommonTest {
     public func CommonTest3(): Unit {
         let src = CharsetOptions.CjkDefault.rtl
         CharsetOptions.CjkDefault.tokenize
-        let str1 = CjkDefault.encodes("qwerttyu - -666")
+        let str1 = CharsetOptions.CjkDefault.encode("qwerttyu - -666")
         @Assert(src, false)
         @Assert(str1.size, 0)
     }
@@ -47,7 +47,7 @@ public class CommonTest {
     public func CommonTest4(): Unit {
         let src = CharsetOptions.CyrDefault.rtl
         let src1 = CharsetOptions.CyrDefault.tokenize
-        let str1 = LangCyrillics.encodes("qwerttyu - -666 9999 9")
+        let str1 = CharsetOptions.CyrDefault.encode("qwerttyu - -666 9999 9")
         @Assert(src, false)
         @Assert(src1, "")
         @Assert(str1.size, 2)
@@ -56,23 +56,3 @@ public class CommonTest {
    
 }
 
-public open class ArabicDefaults <: CharsetArabicDefault {
-
-    protected static func encodes(str1: String): ArrayList<String> {
-         return ArabicDefaults.encode(str1)
-    }
-}
-
-public open class CjkDefault <: CharsetCjkDefault {
-
-    protected static func encodes(str1: String): ArrayList<String> {
-         return CjkDefault.encode(str1)
-    }
-}
-
-public open class LangCyrillics <: CharsetCyrillicDefault {
-
-    protected static func encodes(str1: String): ArrayList<String> {
-         return LangCyrillics.encode(str1)
-    }
-}

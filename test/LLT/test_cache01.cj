@@ -63,9 +63,6 @@ public class TestsCaches {
         sppp.tokenize= "full"
         var res = Index(sppp)
         res.add("sad999999999999","外卖小房地产哥7万元小城买房")
-        var sw6 = CharsetLatinAdvanced()
-        var sw1 = CharsetLatinBalance()
-        var scc  =LangExtras.encodes("")
         var src1= CacheClasses(100)
         src1.sets("0","das")
         src1.sets("1","das1")
@@ -114,9 +111,3 @@ public class CacheClasses <: CacheClass {
     }
 }
 
-public open class LangExtras <: CharsetLatinExtra {
-
-    protected static func encodes(str1: String): ArrayList<String> {
-         return LangExtras.encode(str1)
-    }
-}

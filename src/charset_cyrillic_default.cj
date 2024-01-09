@@ -7,7 +7,7 @@ package flexSearch4cj
 from std import collection.*
 from std import regex.*
 
-public open class CharsetCyrillicDefault {
+class CharsetCyrillicDefault {
     static let regex: Regex = Regex("[\\x00-\\x7F]+")
     static let split: Regex = Regex("\\s+")
 

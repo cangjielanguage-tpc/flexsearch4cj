@@ -7,7 +7,7 @@ package flexSearch4cj
 from std import collection.*
 from std import regex.*
 
-public open class CharsetLatinAdvanced {
+class CharsetLatinAdvanced {
     static let pairs: Array<(Regex, String)> = [
         (Regex("ae"), "a"),
         (Regex("oe"), "o"),

@@ -4,7 +4,7 @@
 
 package flexSearch4cj
 
-public open class Intersect {
+class Intersect {
 
     protected static func intersectUnion(mandatory: ArrayList<String>, arrays: ArrayList<ArrayList<String>>): ArrayList<String> {
         var check: HashMap<String, Int64> = HashMap<String, Int64>()

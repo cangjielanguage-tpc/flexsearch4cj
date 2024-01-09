@@ -8,7 +8,7 @@ from std import collection.*
 from std import regex.*
 from std import format.*
 
-public open class CharsetLatinSimple {
+class CharsetLatinSimple {
     private static let pairs: Array<(Regex, String)> = [
         (Regex("[àáâãäå]"), "a"),
         (Regex("[èéêë]"), "e"),
