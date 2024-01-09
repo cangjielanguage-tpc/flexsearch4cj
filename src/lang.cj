@@ -35,7 +35,7 @@ func pipeline(
         str = collapse(str)
     }
     if (let Some(v) <- split) {
-        let words = ArrayList<String>(if (v.string().size == 0) {
+        let words: ArrayList<String> = ArrayList<String>(if (v.string().size == 0) {
             str.split("")
         } else {
             v.matcher(str).split()
@@ -50,16 +50,16 @@ func pipeline(
 
 func normalize(str: String): String {
     // regex_normalize.matcher(str).replaceAll("") // cangjie regex for unicode is bad
-    let arr = str.toRuneArray() |> filter<Rune> {
+    let arr: Array<Char> = str.toRuneArray() |> filter<Rune> {
         r =>
-        let unicode = UInt32(r)
+        let unicode: UInt32 = UInt32(r)
         unicode < 0x0300 || unicode > 0x036f
     } |> collectArray
     String(arr)
 }
 
 func replace(str: String, replaceGroup: Iterable<(Regex, String)>): String {
-    var s = str
+    var s: String = str
     for ((reg, target) in replaceGroup) {
         s = reg.matcher(s).replaceAll(target)
     }
@@ -67,7 +67,7 @@ func replace(str: String, replaceGroup: Iterable<(Regex, String)>): String {
 }
 
 func replace(str: String, replaceGroup: Iterable<(String, String)>): String {
-    var s = str
+    var s: String = str
     for ((origin, target) in replaceGroup) {
         s = s.replace(origin, target)
     }
@@ -75,12 +75,11 @@ func replace(str: String, replaceGroup: Iterable<(String, String)>): String {
 }
 
 func collapse(str: String): String {
-    let arr = str.toRuneArray()
+    let arr: Array<Char> = str.toRuneArray()
     if (arr.size <= 1) {
         return str
     }
-
-    var lastValidOffset = 0
+    var lastValidOffset: Int64 = 0
     for (forward in 1..arr.size) {
         if (arr[lastValidOffset] == arr[forward]) {
             continue
@@ -89,7 +88,6 @@ func collapse(str: String): String {
             arr[lastValidOffset] = arr[forward]
         }
     }
-
     return String(arr[..=lastValidOffset])
 }
 
@@ -108,7 +106,7 @@ func initFilter(words: ArrayList<String>): HashMap<String, Int> {
 }
 
 func initStemmerOrMatcher(obj: HashMap<String, String>, is_stemmer: Bool): ArrayList<(String, String)> {
-    var keys: Array<String> = obj.keys().toArray()
+    let keys: Array<String> = obj.keys().toArray()
     var finalList: ArrayList<(String, String)> = ArrayList()
     var removal: String = ""
     for (key in keys) {

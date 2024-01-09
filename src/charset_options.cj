@@ -9,22 +9,28 @@ public type CharsetRtl = Bool
 public type CharsetTokenize = String
 
 public open class CharsetOptions {
-    public static let Default = CharsetOptions(CharsetLatinDefault.encode, CharsetLatinDefault.rtl, CharsetLatinDefault.tokenize)
-    public static let Simple = CharsetOptions(CharsetLatinSimple.encode, CharsetLatinSimple.rtl, CharsetLatinSimple.tokenize)
-    public static let Balance = CharsetOptions(CharsetLatinBalance.encode, CharsetLatinBalance.rtl, CharsetLatinBalance.tokenize)
-    public static let Advanced = CharsetOptions(CharsetLatinAdvanced.encode, CharsetLatinAdvanced.rtl,
+    public static let Default: CharsetOptions = CharsetOptions(CharsetLatinDefault.encode, CharsetLatinDefault.rtl, CharsetLatinDefault.tokenize)
+    public static let Simple: CharsetOptions = CharsetOptions(CharsetLatinSimple.encode, CharsetLatinSimple.rtl, CharsetLatinSimple.tokenize)
+    public static let Balance: CharsetOptions = CharsetOptions(CharsetLatinBalance.encode, CharsetLatinBalance.rtl, CharsetLatinBalance.tokenize)
+    public static let Advanced: CharsetOptions = CharsetOptions(CharsetLatinAdvanced.encode, CharsetLatinAdvanced.rtl,
         CharsetLatinAdvanced.tokenize)
-    public static let Extra = CharsetOptions(CharsetLatinExtra.encode, CharsetLatinExtra.rtl, CharsetLatinExtra.tokenize)
-    public static let CjkDefault = CharsetOptions(CharsetCjkDefault.encode, CharsetCjkDefault.rtl, CharsetCjkDefault.tokenize)
-    public static let CyrDefault = CharsetOptions(CharsetCyrillicDefault.encode, CharsetCyrillicDefault.rtl,
+    public static let Extra: CharsetOptions = CharsetOptions(CharsetLatinExtra.encode, CharsetLatinExtra.rtl, CharsetLatinExtra.tokenize)
+    public static let CjkDefault: CharsetOptions = CharsetOptions(CharsetCjkDefault.encode, CharsetCjkDefault.rtl, CharsetCjkDefault.tokenize)
+    public static let CyrDefault: CharsetOptions = CharsetOptions(CharsetCyrillicDefault.encode, CharsetCyrillicDefault.rtl,
         CharsetCyrillicDefault.tokenize)
-    public static let AraDefault = CharsetOptions(CharsetArabicDefault.encode, CharsetArabicDefault.rtl,
+    public static let AraDefault: CharsetOptions = CharsetOptions(CharsetArabicDefault.encode, CharsetArabicDefault.rtl,
         CharsetArabicDefault.tokenize)
 
     let _encode: CharsetEncode
     let _rtl: CharsetRtl
     let _tokenize: CharsetTokenize
 
+    /*
+     * three parameter construction of CharsetOptions
+     * @param encode - type of CharsetEncode
+     * @param rtl - type of CharsetRtl
+     * @param tokenize - type of CharsetTokenize
+    */
     public init(encode: CharsetEncode, rtl: CharsetRtl, tokenize: CharsetTokenize) {
         this._encode = encode
         this._rtl = rtl

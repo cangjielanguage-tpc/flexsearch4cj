@@ -13,9 +13,15 @@ public open class CharsetLatinExtra {
 
     public static let rtl: Bool = false
     public static let tokenize: String = ""
+
+    /*
+     * latin extra coding methods
+     * @param string - type of String
+     * @return return encoded collection
+    */
     public static func encode(string: String): ArrayList<String> {
-        var str = string
-        var buffer = StringBuilder()
+        var str: String = string
+        var buffer: StringBuilder = StringBuilder()
         if (!str.isEmpty()) {
             for (i in CharsetLatinAdvanced.encode(str, true)) {
                 buffer.append(i)

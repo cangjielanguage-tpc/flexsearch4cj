@@ -14,9 +14,9 @@ public open class Intersect {
             check[mandatory[x]] = 1
         }
         for (y in 0..arrays.size) {
-            var arr: ArrayList<String> = arrays[y]
+            let arr: ArrayList<String> = arrays[y]
             for (z in 0..arr.size) {
-                var id: String = arr[z]
+                let id: String = arr[z]
                 if (check.contains(id)) {
                     if (!union.contains(id)) {
                         union.put(id, 1)
@@ -30,19 +30,19 @@ public open class Intersect {
 
     protected static func intersect(arrays: ArrayList<ArrayList<ArrayList<String>>>, limit: Int64, offset: Int64, suggest!: Bool = false): ArrayList<String> {
         let length: Int64 = arrays.size
-        var off = offset
+        var off: Int64 = offset
         var result: ArrayList<String> =  ArrayList<String>()
         var check: ?HashMap<String, Int64> = None
         var check_suggest: ?HashMap<String, Int64> = None
         var suggestList: ?ArrayList<ArrayList<String>> = None
-        var size = 0
+        var size: Int64 = 0
         if (suggest) {
             check_suggest = HashMap<String, Int64>()
             suggestList = ArrayList<ArrayList<String>>()
         }
-        var x = length - 1
+        var x: Int64 = length - 1
         while (x >= 0) {
-            var word_arr: ArrayList<ArrayList<String>> = arrays.get(x).getOrThrow()
+            let word_arr: ArrayList<ArrayList<String>> = arrays.get(x).getOrThrow()
             let word_arr_len: Int64 = word_arr.size
             var check_new: HashMap<String, Int64> = HashMap<String, Int64>()
             var found: Bool
@@ -112,9 +112,9 @@ public open class Intersect {
         }
         if (suggest) {
             var len: Int64
-            var x = suggestList.getOrThrow().size - 1
+            var x: Int64 = suggestList.getOrThrow().size - 1
             while (x >= 0) {
-                var arr: ArrayList<String> = suggestList.getOrThrow().get(x).getOrThrow()
+                let arr: ArrayList<String> = suggestList.getOrThrow().get(x).getOrThrow()
                 len = arr.size
                 var id: String
                 for (y in 0..len) {

@@ -19,8 +19,12 @@ public class Document {
     private var index: HashMap<String, Index> = HashMap<String, Index>()
     private var exportData = HashMap<String, Any>()
 
+    /*
+     * one parameter constructor of document
+     * @param options - The options passed in when constructing the document object
+    */
     public init(options: IndexOptionsForDocumentSearch) {
-        var document =  match(options.document) {
+        let document: DocumentOptions =  match(options.document) {
             case Some(v) => v
             case None => DocumentOptions()
         }
@@ -30,7 +34,7 @@ public class Document {
         this.key = document.id
         this.fastupdate = Common.parseOption(options.fastupdate, true)
         if (ConfigClass.SUPPORT_STORE) {
-            var opt: ?Array<String> = document.store
+            let opt: ?Array<String> = document.store
             if (opt.isSome() && opt != []) {
                 this.storetree = HashMap<Int64, ArrayList<String>>()
                 this.store = HashMap<String, ArrayList<JsonValue>>()
@@ -42,7 +46,7 @@ public class Document {
         }
         
         if (ConfigClass.SUPPORT_CACHE) {
-            var opt: ?CacheClass = options.cache
+            let opt: ?CacheClass = options.cache
             if (opt.isSome()) {
                 this.cache = opt
             }
@@ -68,9 +72,9 @@ public class Document {
             }
         }
         for (i in 0..field.size) {
-            var key = field[i]
+            let key: String = field[i]
             index.put(key, Index(options, this.register))
-            var realKey = ""
+            var realKey: String = ""
             if (key.contains("[]")) {
                 realKey = key.split("[")[0]
             } else {
@@ -80,10 +84,10 @@ public class Document {
             this.field.insert(i, key)
         }
         if (ConfigClass.SUPPORT_STORE && this.storetree.isSome()) {
-            var store: Array<String> = document.store.getOrThrow()
+            let store: Array<String> = document.store.getOrThrow()
             for (i in 0..store.size) {
-                var arrTmp = ArrayList<String>()
-                var optArr = store[i].split(":")
+                var arrTmp: ArrayList<String> = ArrayList<String>()
+                let optArr: Array<String> = store[i].split(":")
                 for (x in 0..optArr.size) {
                     arrTmp.append(optArr[x])
                 }
@@ -94,14 +98,14 @@ public class Document {
     }
 
     private func addIndex(content: Content, tree: ArrayList<String>, pos: Int64, index: Index, id: String, key: String, _append: ?Bool): Unit {
-        var cont: ?JsonValue = content.asObject().get(key)
-        var position = pos
-        var k = key
+        let cont: ?JsonValue = content.asObject().get(key)
+        var position: Int64 = pos
+        var k: String = key
         if (cont.isSome()) {
-            var contValue: JsonValue = cont.getOrThrow()
+            let contValue: JsonValue = cont.getOrThrow()
             if (position == (tree.size - 1)) {
                 if (contValue is JsonArray) {
-                    var jArray = contValue.asArray()
+                    let jArray: JsonArray = contValue.asArray()
                     for (i in 0..jArray.size()) {
                         index.add(id, jArray[i].toString())
                     }
@@ -110,7 +114,7 @@ public class Document {
                 index.add(id, contValue.toString(), _append, true)
             } else {
                 if (contValue is JsonArray) {
-                    var jArray = contValue.asArray()
+                    let jArray: JsonArray = contValue.asArray()
                     for (i in 0..jArray.size()) {
                         addIndex(jArray, tree, pos, index, id, i.toString(), _append)
                     }
@@ -123,6 +127,13 @@ public class Document {
         }
     }
 
+    /**
+    * adds the document content to the document object
+    * @param content - Document content to be added
+    * @param id - Document identifier used to uniquely identify the document. id is a named parameter. If no parameter is passed, the default id is None. If the actual id value is passed, this id value is used as a unique identifier
+    *
+    * @return Returns the document object with the document content added
+    */
     public func add(content: Content, id!: ?String = None): Document {
         return add(content, id, false)
     }
@@ -135,21 +146,21 @@ public class Document {
             }
         }
         if (idx.isSome() && idx.getOrThrow().size > 0) {
-            var idd = idx.getOrThrow()
+            let idd: String = idx.getOrThrow()
             if (!_append && this.register.contains(idd)) {
                 return this.update(content, id: idd)
             }
             for (i in 0..this.field.size) {
-                var field: String = this.field[i]
-                var tree: String = this.tree[i]
-                var treeArr = ArrayList<String>(tree)
+                let field: String = this.field[i]
+                let tree: String = this.tree[i]
+                let treeArr = ArrayList<String>(tree)
                 addIndex(content, treeArr, 0, this.index[field], idd, treeArr[0], _append)
             }
             if (ConfigClass.SUPPORT_TAGS) {
-                var tagArray: Array<String> = content.deepGetString(this.tag)
-                var dupes: HashMap<String, Int64> = HashMap<String, Int64>()
+                let tagArray: Array<String> = content.deepGetString(this.tag)
+                let dupes: HashMap<String, Int64> = HashMap<String, Int64>()
                 for (i in 0..tagArray.size) {
-                    var tagKey: String = tagArray[i]
+                    let tagKey: String = tagArray[i]
                     if (!dupes.contains(tagKey)) {
                         var arr: ArrayList<String>
                         dupes[tagKey] = 1
@@ -163,8 +174,8 @@ public class Document {
                         if (_append == false || !arr.contains(idd)) {
                             arr.append(idd)
                             if (this.fastupdate) {
-                                var tmp = this.register.getOrDefault(idd){=>Boxdata("")}
-                                var temps = Boxdata("")
+                                var tmp: Boxdata = this.register.getOrDefault(idd){=>Boxdata("")}
+                                var temps: Boxdata = Boxdata("")
                                 for (i in arr) {
                                     temps.append(Boxdata(i))
                                 }
@@ -177,7 +188,7 @@ public class Document {
             if (ConfigClass.SUPPORT_STORE && this.store.isSome() && !this.store.getOrThrow().contains(idd)) {
                 var optJv: ArrayList<JsonValue> = ArrayList<JsonValue>()
                 for (i in 0..this.storetree.getOrThrow().size) {
-                    var tree = this.storetree.getOrThrow()[i]
+                    let tree: ArrayList<String> = this.storetree.getOrThrow()[i]
                     optJv.append(content.getStoreData(content, tree))
                 }
                 this.store.getOrThrow().put(idd, optJv)
@@ -185,11 +196,25 @@ public class Document {
         }
         return this
     }
-    
+
+    /**
+    * Appends the document content to the document object
+    * @param content - Document content to be appended
+    * @param id - Document identifier used to uniquely identify the document. id is a named parameter. If no parameter is passed, the default id is None. If the actual id value is passed, this id value is used as a unique identifier
+    *
+    * @return Returns the document object with the document content appended
+    */
     public func append(content: Content, id!: ?String = None): Document {
         return this.add(content, id, true)
     }
 
+    /**
+    * Updates the document contents into the document object
+    * @param content - Content of the document to be updated
+    * @param id - Document identifier used to uniquely identify the document. id is a named parameter. If no parameter is passed, the default id is None. If the actual id value is passed, this id value is used as a unique identifier
+    *
+    * @return Returns the updated document object
+    */
     public func update(content: Content, id!: ?String = None): Document {
         if (id.isNone()) {
             return this.add(content, id: id)
@@ -197,6 +222,12 @@ public class Document {
         return this.remove(id.getOrThrow()).add(content, id: id)
     }
 
+    /**
+    * Deletes the specific document content in the document object based on the id identifier
+    * @param id - Document identifier
+    *
+    * @return Returns the document object after the specific document content has been deleted
+    */
     public func remove(id: String): Document {
         if (this.register.contains(id)) {
             for (i in 0..this.field.size) {
@@ -208,7 +239,7 @@ public class Document {
             if (ConfigClass.SUPPORT_TAGS) {
                 if (!this.fastupdate) {
                     for ((k, v) in this.tagindex) {
-                        var pos: ?Int64 = v.toString().indexOf(id)
+                        let pos: ?Int64 = v.toString().indexOf(id)
                         if (pos.isSome() && pos.getOrThrow() != -1) {
                             if (v.size > 1) {
                                 v.remove(pos.getOrThrow())
@@ -227,22 +258,29 @@ public class Document {
         return this
     }
 
+    /**
+    * Perform a search operation in the document document
+    * @param query - Pass in the query string or query object to search. It defines the search conditions and patterns, query is a named parameter, if not passed, the default is "" string, check the global; If the actual value is passed in, the search is performed according to the actual condition or pattern
+    * @param options - Pass in the document search index option, which defines what options to search the document by and what content to return
+    *
+    * @return ArrayList<ArrayList<String>> Returns the result of the query, which is a two-dimensional collection of arrays
+    */
     public func search(query!: String = "", options!: SearchOptions = SearchOptions()): ArrayList<ArrayList<String>> {
         return search(HashMap<Int64, ArrayList<String>>(), query, options)
     }
 
     private func search(_resolve: HashMap<Int64, ArrayList<String>>, query: String, options: SearchOptions): ArrayList<ArrayList<String>> {
-        var limit = options.limit
-        var pluck: ?ArrayList<String> = options.pluck
+        let limit: Int64 = options.limit
+        let pluck: ?ArrayList<String> = options.pluck
         var enrich: Bool = options.enrich
         var field: ?ArrayList<String> = options.field
-        var tag: ?Array<String> = options.tag
+        let tag: ?Array<String> = options.tag
         var bool: Bool = if (options.bool == "and") { true } else { false }
-        var offset: Int64 = options.offset
+        let offset: Int64 = options.offset
         var count: Int64 = 0
         var result: ArrayList<ArrayList<String>> = ArrayList<ArrayList<String>>()
         var result_field: ArrayList<String> = ArrayList<String>()
-        var result_empty: ArrayList<ArrayList<String>> = ArrayList<ArrayList<String>>()
+        let result_empty: ArrayList<ArrayList<String>> = ArrayList<ArrayList<String>>()
         if (pluck.isSome()) {
             if (field.isNone()) {
                 field = options.pluck
@@ -258,9 +296,9 @@ public class Document {
             enrich = true
         }
         if (tag.isSome()) {
-            var tagValue = tag.getOrThrow()
+            let tagValue: Array<String> = tag.getOrThrow()
             if (query == "") {
-                var res = ""
+                var res: String = ""
                 for (i in 0..tagValue.size) {
                     res = getTag(tagValue[i], limit, offset, enrich)
                     if (!res.isEmpty()) {
@@ -286,7 +324,7 @@ public class Document {
         for (i in 0..field.getOrThrow().size) {
             var len: Int64
             var res = ArrayList<String>()
-            var key: String = field.getOrThrow()[i]
+            let key: String = field.getOrThrow()[i]
             if (!_resolve.isEmpty()) {
                 res = _resolve[i]
             } else {
@@ -294,23 +332,23 @@ public class Document {
             }
             len = res.size
             if (tag.isSome() && len > 0) {
-                var tagV = tag.getOrThrow()
+                let tagV: Array<String> = tag.getOrThrow()
                 var arrThree: ArrayList<ArrayList<ArrayList<String>>> = ArrayList<ArrayList<ArrayList<String>>>()
                 var arrTwo: ArrayList<ArrayList<String>> = ArrayList<ArrayList<String>>()
                 var count: Int64 = 0
                 if (bool == true) {
-                    var opt = ArrayList<ArrayList<String>>()
+                    var opt: ArrayList<ArrayList<String>> = ArrayList<ArrayList<String>>()
                     opt.append(res)
                     arrThree.insert(0, opt)
                 }
                 for (y in 0..tagV.size) {
-                    var kk: String = tagV[y]
-                    var rr: ArrayList<String> = this.tagindex[kk]
+                    let kk: String = tagV[y]
+                    let rr: ArrayList<String> = this.tagindex[kk]
                     len = rr.size
                     if (len > 0) {
                         count++
                         if (bool == true) {
-                            var opt = ArrayList<ArrayList<String>>()
+                            var opt: ArrayList<ArrayList<String>> = ArrayList<ArrayList<String>>()
                             opt.append(rr)
                             arrThree.insert(arrThree.size, opt)
                         } else {
@@ -362,7 +400,7 @@ public class Document {
     }
 
     private func getTag(key: String, limit: Int64, offset: Int64, enrich: Bool): String {
-        var res: ?ArrayList<String> = this.tagindex.get(key)
+        let res: ?ArrayList<String> = this.tagindex.get(key)
         var len: Int64
         if (let Some(v) <- res) {
             len = v.size - offset
@@ -370,7 +408,7 @@ public class Document {
             len = 0
         }
         if (len > 0) {
-            var rres = res.getOrThrow()
+            var rres: ArrayList<String> = res.getOrThrow()
             if (len > limit || offset > 0) {
                 rres = rres[offset..(offset + limit)]
             }
@@ -383,9 +421,9 @@ public class Document {
     }
 
     private func applyEnrich(res: ArrayList<String>): ArrayList<String> {
-        var arr = res
+        var arr: ArrayList<String> = res
         for (x in 0..arr.size) {
-            var id = res[x]
+            let id: String = res[x]
             arr[x] = ##"{"id":""## + id.toString() + ##"" "doc": "## + this.store.getOrThrow()[id.toString()].toString() + ##"}"##
         }
         return arr
@@ -404,6 +442,13 @@ public class Document {
         return this
     }
 
+    /**
+    * An asynchronous method that adds document content to a document object
+    * @param content - Document content to be added
+    * @param callback - asynchronous callback function, named parameter. If no, the default value is None, and the callback is not performed. If the actual callback function is passed, the callback function is executed
+    * @param id - Document identifier used to uniquely identify the document. id is a named parameter. If no parameter is passed, the default id is None. If the actual id value is passed, this id value is used as a unique identifier
+    * @return Future<Document>
+    */
     public func addAsync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Future<Document> {
         let future: Future<Document> = spawn {
             let res = this.add(content, id: id)
@@ -415,6 +460,13 @@ public class Document {
         return future
     }
 
+    /**
+    * An asynchronous method that appends the contents of a document to a document object
+    * @param content - Document content to be appended
+    * @param callback - asynchronous callback function, named parameter. If no, the default value is None, and the callback is not performed. If the actual callback function is passed, the callback function is executed
+    * @param id - Document identifier used to uniquely identify the document. id is a named parameter. If no parameter is passed, the default id is None. If the actual id value is passed, this id value is used as a unique identifier
+    * @return Future<Document>
+    */
     public func appendAsync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Future<Document> {
         let future: Future<Document> = spawn {
             let res = this.append(content, id: id)
@@ -426,6 +478,13 @@ public class Document {
         return future
     }
 
+    /**
+    * Updates the contents of a document to an asynchronous method in the document object
+    * @param content - Content of the document to be updated
+    * @param callback - asynchronous callback function, named parameter. If no, the default value is None, and the callback is not performed. If the actual callback function is passed, the callback function is executed
+    * @param id - Document identifier used to uniquely identify the document. id is a named parameter. If no parameter is passed, the default id is None. If the actual id value is passed, this id value is used as a unique identifier
+    * @return Future<Document>
+    */
     public func updateAsync(content: Content, callback!: ?CallbackFunc = None, id!: ?String = None): Future<Document> {
         let future: Future<Document> = spawn {
             let res = this.update(content, id: id)
@@ -437,6 +496,12 @@ public class Document {
         return future
     }
 
+    /**
+    * An asynchronous method to delete specific document content in a document based on its id
+    * @param id - Document identifier used to uniquely identify the document
+    * @param callback - asynchronous callback function, named parameter. If no, the default value is None, and the callback is not performed. If the actual callback function is passed, the callback function is executed
+    * @return Future<Document>
+    */
     public func removeAsync(id: String, callback!: ?CallbackFunc = None): Future<Document> {
         let future: Future<Document> = spawn {
             let res = this.remove(id)
@@ -448,9 +513,16 @@ public class Document {
         return future
     }
 
+    /**
+    * An asynchronous method to perform a search operation in a document document
+    * @param callback - asynchronous callback function
+    * @param query - Pass in the query string or query object to search. It defines the search conditions and patterns, query is a named parameter, if not passed, the default is "" string, check the global; If the actual value is passed in, the search is performed according to the actual condition or pattern
+    * @param options - Pass in the document search index option, which defines what options to search the document by and what content to return
+    * @return Future<ArrayList<ArrayList<String>>>
+    */
     public func searchAsync(query!: String = "", callback!: ?CallbackSearchFunc = None, options!: SearchOptions = SearchOptions()): Future<ArrayList<ArrayList<String>>> {
         let future: Future<ArrayList<ArrayList<String>>> = spawn {
-            var res: ArrayList<ArrayList<String>> = this.search(query: query, options: options)
+            let res: ArrayList<ArrayList<String>> = this.search(query: query, options: options)
             if (callback.isSome()) {
                 callback.getOrThrow()(this.search(query: query, options: options))
             }
@@ -459,19 +531,24 @@ public class Document {
         return future
     }
 
+    /**
+    * Used for document document export function
+    * @param callback - Callback function, CallbackExport=(id: String, data: HashMap<String, Any>) -> Unit
+    *
+    */
     public func exportDocument(callback: CallbackExport): Unit {
         return exportDocument(callback, 0, 0)
     }
 
     protected func exportDocument(callback: CallbackExport, index_doc: Int64, index: Int64): Unit {
         if (index_doc < this.field.size) {
-            var field: String = this.field[index_doc]
-            var idx: Index = this.index[field]
+            let field: String = this.field[index_doc]
+            let idx: Index = this.index[field]
             var flag: Bool
             (flag, exportData)= idx.exportIndex(field.replace(":", "-"), callback, index_doc, index)
             if (!flag) {
-                var indd = index_doc
-                var ind = index
+                var indd: Int64 = index_doc
+                var ind: Int64 = index
                 indd++
                 ind = 1
                 this.exportDocument(callback, indd, ind)
@@ -494,6 +571,12 @@ public class Document {
         }
     }
 
+    /**
+    * Used for document document import function
+    * @param key-string Specifies the data type or field to be imported. When using the document import function, the key parameter must be in the format of "xxx(index object name)" + "." + "import option ". For example: "Title_reg", which first imports the index's four import options and then imports the document's import options, such as tag or store. The reg in index and document is actually rich in the register property, which is global. When there are multiple index indexes, you only need to set the reg import option once. If repeated, NoneValueException is thrown: Value does not exist!  Abnormal.
+    * @param data-hashmap <String, Any> is used to import the data in the callback into a document object, where the key represents the id unique identifier of a specific index object, and the value represents the data corresponding to the id
+    *
+    */
     public func importDocument(id: String, data: HashMap<String, Any>): Unit {
         match (id) {
             case "tag" =>
