@@ -3,14 +3,14 @@
  */
 package flexSearch4cj
 
-let EMPTY_STR = ""
+let EMPTY_STR: String = ""
 public class Boxdata <: ToString {
     public var map: HashMap<String, Boxdata> = HashMap<String, Boxdata>()
     public var arr: ArrayList<Boxdata> = ArrayList<Boxdata>()
     public var str: String = EMPTY_STR
-    var ismap = false
-    var isarr = false
-    var isstr = false
+    var ismap: Bool = false
+    var isarr: Bool = false
+    var isstr: Bool = false
 
     /*
      * create box map
@@ -34,14 +34,14 @@ public class Boxdata <: ToString {
         this.isstr = true
     }
     /*
-     * 移除arr[fromIndex..fromIndex+size]
+     * remove arr[fromIndex..fromIndex+size]
      */
     func splice(fromIndex: Int64, size: Int64): ArrayList<Boxdata> {
         if (size <= 0) {
             return arr
         }
         if (fromIndex < 0) {
-            var tmps = ArrayList<Boxdata>()
+            var tmps: ArrayList<Boxdata> = ArrayList<Boxdata>()
             if (arr.size > 0) {
                 arr.remove(arr.size - 1)
                 if (arr.size > 0) {
@@ -56,32 +56,32 @@ public class Boxdata <: ToString {
         } else {
             maxlength = fromIndex + size 
         }
-        let tmp = arr[fromIndex..maxlength].clone()
+        let tmp: ArrayList<Boxdata> = arr[fromIndex..maxlength].clone()
         for (_ in fromIndex..maxlength) {
             arr.remove(fromIndex)
         }
         tmp
     }
     /*
-     * 获取BoxArr[index]
+     * get BoxArr[index]
      */
     operator func [](index: Int64): Boxdata {
         return arr[index]
     }
     /*
-     * 获取BoxMap.key
+     * get BoxMap.key
      */
     operator func [](key: String): Boxdata {
         return map[key]
     }
     /*
-     * 判断BoxMap.key
+     * judgment BoxMap.key
      */
     func contains(key: String): Bool {
         map.contains(key)
     }
     /*
-     * 获取默认BoxMap.key
+     * get Default BoxMap.key
      */
     func getOrDefault(key: String, defaultValue: () -> Boxdata): Boxdata {
         ismap = true
@@ -94,10 +94,10 @@ public class Boxdata <: ToString {
         }
     }
     /*
-     * 获取默认BoxMap[index]
+     * get Default BoxMap[index]
      */
     func getOrDefault(index: Int64, defaultValue: () -> Boxdata): Boxdata {
-        var i = arr.size
+        var i: Int64 = arr.size
         while (i <= index) {
             arr.append(defaultValue())
             i++
@@ -110,7 +110,7 @@ public class Boxdata <: ToString {
         arr.append(v)
     }
     /*
-     * 获取BoxString
+     * get BoxString
      */
     func get(): String {
         return str
@@ -130,13 +130,19 @@ public class Boxdata <: ToString {
             return str.size
         }
     }
-
+    /*
+     * remove the element of index from boxdata.arr
+     * @param str - Type of Int64
+     */
     public func remove(str: Int64): Unit {
         if (isarr) {
             arr.remove(str)
         }
     }
-
+    /*
+     * remove the element of str from boxdata.map
+     * @param str - Type of String
+     */
     public func remove(str: String): Unit {
         if (ismap) {
             map.remove(str)
@@ -153,15 +159,18 @@ public class Boxdata <: ToString {
         }
         return -1
     }
-
+    /*
+     * boxdata's toString method
+     * @return string
+    */
     public func toString(): String {
         if (ismap) {
-            let str = this.map |> collection.map<(String, Boxdata), String> {kv => "\"${kv[0]}\":${kv[1]}"} |>
+            let str: String = this.map |> collection.map<(String, Boxdata), String> {kv => "\"${kv[0]}\":${kv[1]}"} |>
                 collectString<String>(delimiter: ",")
             return "{${str}}"
         }
         if (isarr) {
-            let str = arr |> collection.map<Boxdata, String> {data => data.toString()} |> collectString<String>(
+            let str: String = arr |> collection.map<Boxdata, String> {data => data.toString()} |> collectString<String>(
                 delimiter: ",")
             return "[${str}]"
         }

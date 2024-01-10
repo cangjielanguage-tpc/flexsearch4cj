@@ -6,37 +6,37 @@ package flexSearch4cj
 
 public class ConfigClass {
     
-    // 表示是否开启调试模式
+    // Indicates whether the debugging mode is enabled
     public static let DEBUG: Bool = false
 
-    // 表示是否使用多项式填充
+    // Indicates whether polynomial padding is used
     public static let POLYFILL: Bool = true
 
-    // 表示是否支持 Worker
+    // Indicates whether Worker is supported
     public static let SUPPORT_WORKER: Bool = true
 
-    // 表示是否支持编码器，或者使用什么样的编码器
+    // Indicates whether encoders are supported, or what kind of encoder is used
     public static let SUPPORT_ENCODER: Bool = true
 
-    // 表示是否支持缓存
+    // Indicates whether caching is supported
     public static let SUPPORT_CACHE: Bool = true
 
-    // 表示是否支持异步
+    // Indicates whether async is supported
     public static let SUPPORT_ASYNC: Bool = true
 
-    // 表示是否支持存储
+    // Indicates whether store is supported
     public static let SUPPORT_STORE: Bool = true
 
-    // 表示是否支持标签
+    // Indicates whether tag is supported
     public static let SUPPORT_TAGS: Bool = true
 
-    // 表示是否支持建议
+    // Indicates whether suggestion is supported
     public static let SUPPORT_SUGGESTION: Bool = true
 
-    // 表示是否支持序列化
+    // Indicates whether serialize is supported
     public static let SUPPORT_SERIALIZE: Bool = true
 
-    // 表示是否支持文档
+    // Indicates whether document is supported
     public static let SUPPORT_DOCUMENT: Bool = true
 
 }

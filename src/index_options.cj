@@ -197,6 +197,9 @@ let defaultOption: IndexOptionsForDocumentSearch = {
 public enum Preset {
     MEMORY | PERFORMANCE | MATCH | SCORE | DEFAULT
 
+    /**
+    * Gets a clone of the default indexOptions template
+    */
     public func getIndexOptions(): IndexOptions {
         match (this) {
             case MEMORY => (memoryOption.clone() as IndexOptions).getOrThrow()
@@ -207,6 +210,9 @@ public enum Preset {
         }
     }
 
+    /**
+    * Gets a clone of the default documentOptions template
+    */
     public func getDocumentOptions(): IndexOptionsForDocumentSearch {
         match (this) {
             case MEMORY => memoryOption.clone()

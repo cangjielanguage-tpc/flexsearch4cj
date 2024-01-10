@@ -9,7 +9,7 @@ from std import regex.*
 from std import format.*
 
 public open class CharsetLatinSimple {
-    private static var pairs: Array<(Regex, String)> = [
+    private static let pairs: Array<(Regex, String)> = [
         (Regex("[àáâãäå]"), "a"),
         (Regex("[èéêë]"), "e"),
         (Regex("[ìíîï]"), "i"),
@@ -21,7 +21,7 @@ public open class CharsetLatinSimple {
         (Regex("ß"), "s"),
         (Regex(" & "), " and ")
     ]
-    private static var pairStr: Array<(String, String)> = [
+    private static let pairStr: Array<(String, String)> = [
         ("à", "a"),
         ("á", "a"),
         ("â", "a"),
@@ -57,8 +57,14 @@ public open class CharsetLatinSimple {
         (" & ", " and ")
     ]
 
-    public static var rtl: Bool = false
-    public static var tokenize: String = ""
+    public static let rtl: Bool = false
+    public static let tokenize: String = ""
+
+    /*
+     * latin simple coding methods
+     * @param str - type of String
+     * @return return encoded collection
+    */
     public static func encode(str: String): ArrayList<String> {
         return pipeline(
             normalize(str).toAsciiLower(),

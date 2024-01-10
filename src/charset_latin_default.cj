@@ -10,8 +10,14 @@ from std import regex.*
 public open class CharsetLatinDefault {
     public static var rtl: Bool = false
     public static var tokenize: String = ""
+
+    /*
+     * latin default coding methods
+     * @param str - type of String
+     * @return return encoded collection
+    */
     public static func encode(str: String): ArrayList<String> {
-        let res = pipeline(
+        let res: ArrayList<String> = pipeline(
             str.toAsciiLower(),
             None,
             regex_whitespace,

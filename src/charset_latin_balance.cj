@@ -29,24 +29,30 @@ public open class CharsetLatinBalance {
         ]
     )
 
-    public static var rtl: Bool = false
-    public static var tokenize: String = ""
+    public static let rtl: Bool = false
+    public static let tokenize: String = ""
+
+    /*
+     * latin balance coding methods
+     * @param string - type of String
+     * @return return encoded collection
+    */
     public static func encode(string: String): ArrayList<String> {
         let result: ArrayList<String> = ArrayList<String>()
-        var str: String = CharsetLatinSimple.encode(string) |> collectString<String>(delimiter: " ")
+        let str: String = CharsetLatinSimple.encode(string) |> collectString<String>(delimiter: " ")
         if (str.size > 0) {
-            var words: Array<String> = regex_strip.matcher(str).split()
+            let words: Array<String> = regex_strip.matcher(str).split()
             for (word in words where word.size > 0) {
                 if (ThreadLocalFilter.get()?.contains(word) ?? false) {
                     continue
                 }
-                let wordRunes = word.toRuneArray()
+                let wordRunes: Array<Char> = word.toRuneArray()
                 var tmp: String = wordRunes[0].toString()
-                var code = soundex.get(tmp) ?? tmp
-                var previous = code
+                var code: String = soundex.get(tmp) ?? tmp
+                var previous: String = code
                 for (rune in wordRunes[1..]) {
                     tmp = rune.toString()
-                    let current = soundex.get(tmp) ?? tmp
+                    let current: String = soundex.get(tmp) ?? tmp
                     if (current != previous) {
                         code += current
                         previous = current

@@ -5,7 +5,7 @@
 package flexSearch4cj
 
 public class DocumentOptions {
-    // content中作为id的字段 默认使用字符串id
+    // The field as id in content, which is a unique identifier, defaults to string id
     var _id: String = "id"
     public mut prop id: String {
         get() {
@@ -16,7 +16,7 @@ public class DocumentOptions {
         }
     }
 
-    // content中作为tag的字段
+    // The tag field in content, which defaults to tag[], represents the JsonArray array
     var _tag: String = "tag[]"
     public mut prop tag: String {
         get() {
@@ -27,7 +27,7 @@ public class DocumentOptions {
         }
     }
 
-    // content中作为索引的字段 每个字段使用上下文默认的IndexOptions
+    // Fields in content that are used as indexes, each field uses the context default IndexOptions, which defaults to None
     var _index: ?Array<String> = None
     public mut prop index: ?Array<String> {
         get() {
@@ -38,7 +38,7 @@ public class DocumentOptions {
         }
     }
 
-    // content中作为数据的字段
+    // The content field is stored as data. When the details need to be displayed, the output result will contain the content stored in the store. The default value is None
     var _store: ?Array<String> = None
     public mut prop store: ?Array<String> {
         get() {
@@ -48,7 +48,7 @@ public class DocumentOptions {
             this._store = v
         }
     }
-
+    // A specific field or field in content, which defaults to None
     var _field: ?Array<String> = None
     public mut prop field: ?Array<String> {
         get() {
@@ -57,23 +57,5 @@ public class DocumentOptions {
         set(v) {
             this._field = v
         }
-    }
-}
-
-public type DocumentSearchResult = Array<ResultSet>
-public class ResultSet {
-    let field: String
-    let result: Array<ResultUnit>
-    public init(field: String, result: Array<ResultUnit>) {
-        this.field = field
-        this.result = result
-    }
-}
-public class ResultUnit {
-    let id: Array<String>
-    let doc: ?Any
-    public init(id: Array<String>, doc: ?Any) {
-        this.id = id
-        this.doc = doc
     }
 }

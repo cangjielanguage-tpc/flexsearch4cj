@@ -19,16 +19,22 @@ public open class CharsetLatinAdvanced {
         (Regex("(?!^[aeo])h(?!^[aeo])"), "")
     ]
 
-    public static var rtl: Bool = false
-    public static var tokenize: String = ""
+    public static let rtl: Bool = false
+    public static let tokenize: String = ""
+
+    /*
+     * latin advanced coding methods
+     * @param str1 - type of String
+     * @return return encoded collection
+    */
     public static func encode(str1: String): ArrayList<String> {
         encode(str1, false)
     }
     static func encode(str1: String, _skip_postprocessing: Bool): ArrayList<String> {
-        var res = str1
+        var res: String = str1
         let result: ArrayList<String> = ArrayList<String>()
         if (!res.isEmpty()) {
-            var arr = CharsetLatinBalance.encode(str1)
+            let arr: ArrayList<String> = CharsetLatinBalance.encode(str1)
             res = String.join(arr.toArray(), delimiter: " ")
             if (res.size > 2) {
                 res = replace(res, pairs)

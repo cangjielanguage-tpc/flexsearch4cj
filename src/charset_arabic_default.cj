@@ -10,10 +10,16 @@ public open class CharsetArabicDefault {
     static let regex: Regex = Regex("[\\x00-\\x7F]+")
     static let split: String = "\\s+"
 
-    public static var rtl: Bool = true
-    public static var tokenize: String = ""
+    public static let rtl: Bool = true
+    public static let tokenize: String = ""
+
+    /*
+     * Arabic coding methods
+     * @param str - type of String
+     * @return return encoded collection
+    */
     public static func encode(str: String): ArrayList<String> {
-        let res = pipeline(
+        let res: ArrayList<String> = pipeline(
             regex.matcher(str).replaceAll(" "),
             None,
             Regex(split),
