@@ -4,10 +4,10 @@
 package flexSearch4cj
 
 let EMPTY_STR: String = ""
-public class Boxdata <: ToString {
-    public var map: HashMap<String, Boxdata> = HashMap<String, Boxdata>()
-    public var arr: ArrayList<Boxdata> = ArrayList<Boxdata>()
-    public var str: String = EMPTY_STR
+class Boxdata <: ToString {
+    var map: HashMap<String, Boxdata> = HashMap<String, Boxdata>()
+    var arr: ArrayList<Boxdata> = ArrayList<Boxdata>()
+    var str: String = EMPTY_STR
     var ismap: Bool = false
     var isarr: Bool = false
     var isstr: Bool = false
@@ -119,7 +119,7 @@ public class Boxdata <: ToString {
         return isarr
     }
 
-    public prop size: Int64 {
+    prop size: Int64 {
         get() {
             if (ismap) {
                 return map.size
@@ -134,7 +134,7 @@ public class Boxdata <: ToString {
      * remove the element of index from boxdata.arr
      * @param str - Type of Int64
      */
-    public func remove(str: Int64): Unit {
+    func remove(str: Int64): Unit {
         if (isarr) {
             arr.remove(str)
         }
@@ -143,7 +143,7 @@ public class Boxdata <: ToString {
      * remove the element of str from boxdata.map
      * @param str - Type of String
      */
-    public func remove(str: String): Unit {
+    func remove(str: String): Unit {
         if (ismap) {
             map.remove(str)
         }
