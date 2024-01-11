@@ -8,7 +8,7 @@ let ThreadLocalMatcher: ThreadLocal<ArrayList<(String, String)>> = ThreadLocal()
 let ThreadLocalFilter: ThreadLocal<HashMap<String, Int>> = ThreadLocal()
 
 public class Index {
-    public var register: Boxdata
+    var register: Boxdata
     private var encode: EncodeFunc
     private var resolution: Int64
     private var tokenize: String
@@ -18,8 +18,8 @@ public class Index {
     public var fastupdate: Bool = false
     private var minlength: Int64
     private var boost: ?BoostFunc
-    public var map: Boxdata
-    public var ctx: Boxdata
+    var map: Boxdata
+    var ctx: Boxdata
     private var resolution_ctx: Int64 = -1
     private var rtl: Bool = false
     private var exportData = HashMap<String, Any>()
