@@ -424,22 +424,9 @@ public class Document {
         var arr: ArrayList<String> = res
         for (x in 0..arr.size) {
             let id: String = res[x]
-            arr[x] = ##"{"id":""## + id.toString() + ##"" "doc": "## + this.store.getOrThrow()[id.toString()].toString() + ##"}"##
+            arr[x] = ##"{"id":""## + id + ##"" "doc": "## + this.store.getOrThrow()[id].toString() + ##"}"##
         }
         return arr
-    }
-
-    protected func contain(id: String): Bool {
-        return this.register.contains(id)
-    }
-
-    protected func get(id: String): ArrayList<JsonValue> {
-        return this.store.getOrThrow()[id]
-    }
-
-    protected func set(id: String, data: ArrayList<JsonValue>): Document {
-        this.store.getOrThrow().put(id, data)
-        return this
     }
 
     /**
@@ -582,16 +569,16 @@ public class Document {
             case "tag" =>
                 this.tagindex = ((data.get("tag") ?? HashMap<String, ArrayList<String>>()) as HashMap<String, ArrayList<String>>).getOrThrow()
             case "reg" =>
-                this.fastupdate = false
-                this.register = (data.get("reg").getOrThrow() as Boxdata).getOrThrow()
                 var index: Index
                 for (i in 0..this.field.size) {
+                    this.fastupdate = false
+                    this.register = (data.get(this.field[i] + "." + id).getOrThrow() as Boxdata).getOrThrow()
                     index = this.index[this.field[i]]
-                    index.register = (data.get("reg").getOrThrow() as Boxdata).getOrThrow()
+                    index.register = (data.get(this.field[i] + "." + id).getOrThrow() as Boxdata).getOrThrow()
                     index.fastupdate = false
                 }
             case "store" =>
-                this.store = (data.get("store") as HashMap<String, ArrayList<JsonValue>>).getOrThrow()
+                this.store = (data["store"] as ?HashMap<String, ArrayList<JsonValue>>).getOrThrow()
             case _ =>
                 let keys: Array<String> = id.split(".")
                 let field: String = keys[0]
