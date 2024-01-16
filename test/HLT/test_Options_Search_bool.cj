@@ -8,7 +8,7 @@ public class TestIndex{
     func test_Options_Bool_01(): Unit {
         var options_Document=Preset.DEFAULT.getDocumentOptions()
         options_Document.document=getDocumentOption()
-        options_Document.encode=CharsetCjkDefault.encode
+        options_Document.encode=CharsetOptions.CjkDefault.encode
         var index02 = Document(options_Document)
         var docData=getDocDataCur()
         for (i in docData){

@@ -28,10 +28,7 @@ public class CommonTest {
 
     @TestCase
     public func CommonTest2(): Unit {
-        let src = CharsetArabicDefault.rtl
-        // CharsetArabicDefault.ec
-        // CharsetArabicDefault.regex
-        // CharsetArabicDefault.split
+        let src = CharsetOptions.AraDefault.rtl
         let str1 = ArabicDefaults.encodes("qwerttyu - -")
         @Assert(src, true)
         @Assert(str1.size, 2)
@@ -39,10 +36,8 @@ public class CommonTest {
 
     @TestCase
     public func CommonTest3(): Unit {
-        let src = CharsetCjkDefault.rtl
-        CharsetCjkDefault.tokenize
-        // CharsetCjkDefault.regex
-        // CharsetCjkDefault.ec
+        let src = CharsetOptions.CjkDefault.rtl
+        CharsetOptions.CjkDefault.tokenize
         let str1 = CjkDefault.encodes("qwerttyu - -666")
         @Assert(src, false)
         @Assert(str1.size, 0)
@@ -50,8 +45,8 @@ public class CommonTest {
 
     @TestCase
     public func CommonTest4(): Unit {
-        let src = CharsetCyrillicDefault.rtl
-        let src1 = CharsetCyrillicDefault.tokenize
+        let src = CharsetOptions.CyrDefault.rtl
+        let src1 = CharsetOptions.CyrDefault.tokenize
         let str1 = LangCyrillics.encodes("qwerttyu - -666 9999 9")
         @Assert(src, false)
         @Assert(src1, "")

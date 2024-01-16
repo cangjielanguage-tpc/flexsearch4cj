@@ -123,6 +123,14 @@ public class CacheClass{
  * 语言选项
  */
 public open class CharsetOptions {
+
+    /**
+     * 构造 CharsetOptions 
+     * 参数 encode - CharsetEncode, 分词方法
+     * 参数 rtl - CharsetRtl , 指定文字阅读方向
+     * 参数 tokenize - CharsetTokenize，分词模式
+     */
+    public init(encode: CharsetEncode, rtl: CharsetRtl, tokenize: CharsetTokenize)
     /**
      * 预设拉丁
      */
@@ -155,7 +163,26 @@ public open class CharsetOptions {
      * 预设阿拉伯
      */
     public static let AraDefault：CharsetOptions
+
+    /**
+     * 指定文字阅读方向,一般语言左到右（false），阿拉伯语右到左（true）
+     */
+    public mut prop rtl: CharsetRtl
+    /**
+     * 分词方法
+     **/
+    public mut prop encode: CharsetEncode
+    /**
+     * 分词模式
+     **/
+    public mut prop tokenize: CharsetTokenize
 }
+//可选编码模式
+public type CharsetEncode = (String) -> ArrayList<String>
+//指定文字阅读方向
+public type CharsetRtl = Bool
+//分词模式
+public type CharsetTokenize = String
 ```
 
 #### 1.3 LanguageOptions
@@ -512,7 +539,8 @@ public class Document {
     public func importDocument(id: String, data: HashMap<String, Any>): Unit
 
 }
-
+// 待追加的文档内容
+public type Content = JsonValue
 // 异步回调函数，适用于 add、append、update、remove 方法
 public type CallbackFunc = (Document) -> Unit
 // 异步回调函数，适用于 search 方法

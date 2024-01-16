@@ -8,7 +8,7 @@ public class TestIndex{
     func test_Options_Resolution_01(): Unit {
         var options_Document=Preset.DEFAULT.getDocumentOptions()
         options_Document.document=getDocumentOption()
-        options_Document.encode=CharsetCjkDefault.encode
+        options_Document.encode=CharsetOptions.CjkDefault.encode
         options_Document.matcher=Option<HashMap<String, String>>.Some(HashMap<String, String>([("key","value")]))
         options_Document.resolution=5
         var index02 = Document(options_Document)

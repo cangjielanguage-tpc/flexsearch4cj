@@ -10,7 +10,7 @@ public class TestIndex{
     func test_Options_Preset_Document_01(): Unit {
         var options_Document=Preset.DEFAULT.getDocumentOptions()
         options_Document.document=getDocumentOption()
-        options_Document.encode=CharsetCjkDefault.encode
+        options_Document.encode=CharsetOptions.CjkDefault.encode
         var index02 = Document(options_Document)
         var docData=getDocDataCur()
         for (i in docData){
@@ -23,7 +23,7 @@ public class TestIndex{
     func test_Options_Preset_Document_02(): Unit {
         var options_Document=Preset.MEMORY.getDocumentOptions()
         options_Document.document=getDocumentOption()
-        options_Document.encode=CharsetCjkDefault.encode
+        options_Document.encode=CharsetOptions.CjkDefault.encode
         var index02 = Document(options_Document)
         var docData=getDocDataCur()
         for (i in docData){
@@ -36,7 +36,7 @@ public class TestIndex{
     func test_Options_Preset_Document_03(): Unit {
         var options_Document=Preset.PERFORMANCE.getDocumentOptions()
         options_Document.document=getDocumentOption()
-        options_Document.encode=CharsetCjkDefault.encode
+        options_Document.encode=CharsetOptions.CjkDefault.encode
         var index02 = Document(options_Document)
         var docData=getDocDataCur()
         for (i in docData){
@@ -49,7 +49,7 @@ public class TestIndex{
     func test_Options_Preset_Document_04(): Unit {
         var options_Document=Preset.MATCH.getDocumentOptions()
         options_Document.document=getDocumentOption()
-        options_Document.encode=CharsetCjkDefault.encode
+        options_Document.encode=CharsetOptions.CjkDefault.encode
         var index02 = Document(options_Document)
         var docData=getDocDataCur()
         for (i in docData){
@@ -62,7 +62,7 @@ public class TestIndex{
     func test_Options_Preset_Document_05(): Unit {
         var options_Document=Preset.SCORE.getDocumentOptions()
         options_Document.document=getDocumentOption()
-        options_Document.encode=CharsetCjkDefault.encode
+        options_Document.encode=CharsetOptions.CjkDefault.encode
         var index02 = Document(options_Document)
         var docData=getDocDataCur()
         for (i in docData){

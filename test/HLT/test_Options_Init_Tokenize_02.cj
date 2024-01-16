@@ -11,7 +11,7 @@ public class TestIndex{
         var options_Document=Preset.DEFAULT.getDocumentOptions()
         options_Document.document=getDocumentOption()
         options_Document.tokenize="strict"
-        options_Document.encode=CharsetCjkDefault.encode
+        options_Document.encode=CharsetOptions.CjkDefault.encode
         var index02 = Document(options_Document)
         var docData=getDocDataCur()
         for (i in docData){
@@ -25,7 +25,7 @@ public class TestIndex{
         var options_Document=Preset.DEFAULT.getDocumentOptions()
         options_Document.document=getDocumentOption()
         options_Document.tokenize="forward"
-        options_Document.encode=CharsetCjkDefault.encode
+        options_Document.encode=CharsetOptions.CjkDefault.encode
         var index02 = Document(options_Document)
         var docData=getDocDataCur()
         for (i in docData){
@@ -39,7 +39,7 @@ public class TestIndex{
         var options_Document=Preset.DEFAULT.getDocumentOptions()
         options_Document.document=getDocumentOption()
         options_Document.tokenize="reverse"
-        options_Document.encode=CharsetCjkDefault.encode
+        options_Document.encode=CharsetOptions.CjkDefault.encode
         var index02 = Document(options_Document)
         var docData=getDocDataCur()
         for (i in docData){
@@ -53,7 +53,7 @@ public class TestIndex{
         var options_Document=Preset.DEFAULT.getDocumentOptions()
         options_Document.document=getDocumentOption()
         options_Document.tokenize="full"
-        options_Document.encode=CharsetCjkDefault.encode
+        options_Document.encode=CharsetOptions.CjkDefault.encode
         var index02 = Document(options_Document)
         var docData=getDocDataCur()
         for (i in docData){

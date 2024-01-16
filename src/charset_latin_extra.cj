@@ -11,15 +11,15 @@ public open class CharsetLatinExtra {
     static let prefix: String = "(?!\\b)"
     static let regex_vowel: Regex = Regex(prefix + "[aeo]")
 
-    public static let rtl: Bool = false
-    public static let tokenize: String = ""
+    protected static let rtl: Bool = false
+    protected static let tokenize: String = ""
 
     /*
      * latin extra coding methods
      * @param string - type of String
      * @return return encoded collection
     */
-    public static func encode(string: String): ArrayList<String> {
+    protected static func encode(string: String): ArrayList<String> {
         var str: String = string
         var buffer: StringBuilder = StringBuilder()
         if (!str.isEmpty()) {

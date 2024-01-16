@@ -19,7 +19,7 @@ public class TestIndex{
         var options_Document=Preset.DEFAULT.getDocumentOptions()
         options_Document.document=getDocumentOption()
         options_Document.optimize=true
-        options_Document.encode=CharsetCjkDefault.encode
+        options_Document.encode=CharsetOptions.CjkDefault.encode
         var index02 = Document(options_Document)
         var data01=JsonObject(HashMap<String,JsonValue>([
                                                            ("url",JsonString("url1")),

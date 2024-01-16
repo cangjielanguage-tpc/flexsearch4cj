@@ -3,25 +3,6 @@
  */
 package flexSearch4cj
 
-public type IndexArraySearchResult = Array<IndexResultSet>
-public class IndexResultSet {
-    let field: String
-    let result: Array<IndexResultUnit>
-    public init(field: String, result: Array<IndexResultUnit>) {
-        this.field = field
-        this.result = result
-    }
-}
-
-public class IndexResultUnit {
-    let id: Array<String>
-    let doc: ?Any
-    public init(id: Array<String>, doc: ?Any) {
-        this.id = id
-        this.doc = doc
-    }
-}
-
 public open class IndexSearchOptions {
     var _limit: Int64 = 100
     public mut prop limit: Int64 {
