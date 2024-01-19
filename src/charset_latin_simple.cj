@@ -57,15 +57,15 @@ public open class CharsetLatinSimple {
         (" & ", " and ")
     ]
 
-    public static let rtl: Bool = false
-    public static let tokenize: String = ""
+    protected static let rtl: Bool = false
+    protected static let tokenize: String = ""
 
     /*
      * latin simple coding methods
      * @param str - type of String
      * @return return encoded collection
     */
-    public static func encode(str: String): ArrayList<String> {
+    protected static func encode(str: String): ArrayList<String> {
         return pipeline(
             normalize(str).toAsciiLower(),
             None,

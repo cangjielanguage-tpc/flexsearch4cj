@@ -29,15 +29,15 @@ public open class CharsetLatinBalance {
         ]
     )
 
-    public static let rtl: Bool = false
-    public static let tokenize: String = ""
+    protected static let rtl: Bool = false
+    protected static let tokenize: String = ""
 
     /*
      * latin balance coding methods
      * @param string - type of String
      * @return return encoded collection
     */
-    public static func encode(string: String): ArrayList<String> {
+    protected static func encode(string: String): ArrayList<String> {
         let result: ArrayList<String> = ArrayList<String>()
         let str: String = CharsetLatinSimple.encode(string) |> collectString<String>(delimiter: " ")
         if (str.size > 0) {

@@ -63,7 +63,6 @@ public class TestsCaches {
         sppp.tokenize= "full"
         var res = Index(sppp)
         res.add("sad999999999999","外卖小房地产哥7万元小城买房")
-        var sw = ConfigClass()
         var sw6 = CharsetLatinAdvanced()
         var sw1 = CharsetLatinBalance()
         var scc  =LangExtras.encodes("")

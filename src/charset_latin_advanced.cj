@@ -19,15 +19,15 @@ public open class CharsetLatinAdvanced {
         (Regex("(?!^[aeo])h(?!^[aeo])"), "")
     ]
 
-    public static let rtl: Bool = false
-    public static let tokenize: String = ""
+    protected static let rtl: Bool = false
+    protected static let tokenize: String = ""
 
     /*
      * latin advanced coding methods
      * @param str1 - type of String
      * @return return encoded collection
     */
-    public static func encode(str1: String): ArrayList<String> {
+    protected static func encode(str1: String): ArrayList<String> {
         encode(str1, false)
     }
     static func encode(str1: String, _skip_postprocessing: Bool): ArrayList<String> {

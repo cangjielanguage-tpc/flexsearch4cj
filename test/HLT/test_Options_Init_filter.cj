@@ -9,7 +9,7 @@ public class TestIndex{
         var options_Document=Preset.DEFAULT.getDocumentOptions()
         options_Document.filter=Option<ArrayList<String>>.Some(ArrayList<String>(["地"]))
         options_Document.document=getDocumentOption()
-        options_Document.encode=CharsetCjkDefault.encode
+        options_Document.encode=CharsetOptions.CjkDefault.encode
         var index02 = Document(options_Document)
         var docData=getDocDataCur()
         for (i in docData){

@@ -9,7 +9,7 @@ public class TestIndex{
         var options_Document=Preset.DEFAULT.getDocumentOptions()
         options_Document.document=getDocumentOptionCur()
         options_Document.contextDepth=2
-        options_Document.encode=CharsetCjkDefault.encode
+        options_Document.encode=CharsetOptions.CjkDefault.encode
 
         var index02 = Document(options_Document)
         var title_content=HashMap<String,JsonValue>([("title01",JsonString("房地产")),("title02",JsonString("content02")),("title03",JsonString("content03"))])

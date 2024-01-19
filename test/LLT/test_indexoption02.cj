@@ -46,9 +46,6 @@ public class TestIndexs {
 
     @TestCase
     public func testIndexOptions04(): Unit {
-        var src1 = IndexResultUnit(Array<String>(), ArrayList<String>())
-        var sqq = Array<IndexResultUnit>(1,item:src1)
-        var src2 = IndexResultSet("66", sqq)
         var Searchs = IndexOptionsForDocumentSearch()
         var sc1 = DocumentOptions()
         sc1.id="999dsad"

@@ -16,7 +16,7 @@ public func getDocumentOptionDefault():IndexOptionsForDocumentSearch{
     option_Document_Index.tokenize="strict"
     option_Document_Index.cache=CacheClass(100)
     option_Document_Index.resolution=9
-    option_Document_Index.encode=CharsetCjkDefault.encode
+    option_Document_Index.encode=CharsetOptions.CjkDefault.encode
     option_Document_Index.optimize=true
     option_Document_Index.filter=ArrayList<String>(["的", "又", "及"])
     option_Document_Index.matcher=Option<HashMap<String, String>>.None

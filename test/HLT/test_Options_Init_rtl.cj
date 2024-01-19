@@ -19,7 +19,7 @@ public class TestIndex{
     func test_Options_rtl_02(): Unit {
         var options_Document=Preset.DEFAULT.getDocumentOptions()
         options_Document.document=getDocumentOption()
-        options_Document.encode=CharsetCjkDefault.encode
+        options_Document.encode=CharsetOptions.CjkDefault.encode
         options_Document.rtl=false
         var document01 = Document(options_Document)
         var data02=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url2")),

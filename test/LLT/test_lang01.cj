@@ -16,7 +16,7 @@ public class LangTest {
 
     @TestCase
     public func LangTest1(): Unit {
-        let res: ArrayList<String> = CharsetLatinAdvanced.encode("世界美妙，走向世界3.1415926")
+        let res: ArrayList<String> = CharsetOptions.Advanced.encode("世界美妙，走向世界3.1415926")
         @Assert(res.toString(), "[3, 1415926]")
     }
 }

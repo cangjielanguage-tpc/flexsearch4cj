@@ -7,7 +7,7 @@ public class TestIndex{
     @TestCase
     func test_Options_Encode_01(): Unit {
         var curOptions=Preset.DEFAULT.getIndexOptions()
-        curOptions.encode=CharsetArabicDefault.encode
+        curOptions.encode=CharsetOptions.AraDefault.encode
         var index01 = Index(curOptions)
         var target="السلام عليكم"
         index01.add("1", target)
@@ -20,7 +20,7 @@ public class TestIndex{
         var target="السلام عليكم"
         var options_Document=Preset.DEFAULT.getDocumentOptions()
         options_Document.document=getDocumentOption()
-        options_Document.encode=CharsetArabicDefault.encode
+        options_Document.encode=CharsetOptions.AraDefault.encode
         var index02 = Document(options_Document)
         var docData=getCur()
         for (i in docData){

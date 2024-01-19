@@ -8,7 +8,7 @@ public class TestIndex{
     func test_Options_Cache_01(): Unit {
         var curOptions=Preset.DEFAULT.getIndexOptions()
         curOptions.cache=CacheClass(100)
-        curOptions.encode=CharsetCjkDefault.encode
+        curOptions.encode=CharsetOptions.CjkDefault.encode
         var index01 = Index(curOptions)
         index01.add("0", "abc")
         var re_exp=ArrayList<String>()
@@ -19,7 +19,7 @@ public class TestIndex{
     func test_Options_Cache_02(): Unit {
         var options_Document=Preset.DEFAULT.getDocumentOptions()
         options_Document.document=getDocumentOption()
-        options_Document.encode=CharsetCjkDefault.encode
+        options_Document.encode=CharsetOptions.CjkDefault.encode
         var index02 = Document(options_Document)
         var docData=getDocDataCur()
         for (i in docData){
