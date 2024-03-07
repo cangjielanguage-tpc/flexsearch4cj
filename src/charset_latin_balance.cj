@@ -7,7 +7,7 @@ package flexSearch4cj
 from std import collection.*
 from std import regex.*
 
-public open class CharsetLatinBalance {
+class CharsetLatinBalance {
     private static let regex_strip: Regex = Regex("[^a-z0-9]+")
     private static var soundex: HashMap<String, String> = HashMap<String, String>(
         [

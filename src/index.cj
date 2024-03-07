@@ -470,19 +470,19 @@ public class Index {
             let keyword: String = keywords.getOrThrow()
             let swap: Bool = bidirectionals && (term > keyword)
             if (swap) {
-                arr = arr.getOrDefault(term) { => Boxdata("")}
+                arr =arr.getKeys(term)
             } else {
-                arr = arr.getOrDefault(keyword) { => Boxdata("")}
+                arr =arr.getKeys(keyword)
             }
             if (arr.get().size == 0) {
                 if (swap) {
-                    arr = arr.getOrDefault(keyword) { => Boxdata("")}
+                    arr =arr.getKeys(keyword)
                 } else {
-                    arr = arr.getOrDefault(term) { => Boxdata("")}
+                    arr =arr.getKeys(term)
                 }
             }
         } else {
-            arr = arr.getOrDefault(term) { => Boxdata("")}
+            arr =arr.getKeys(term)
         }
         return arr
     }
@@ -710,10 +710,8 @@ public class Index {
             case "cfg" => this.optimize = ((data.get(key) ?? false) as Bool).getOrThrow()
             case "reg" =>
                 this.fastupdate = false
-                let tmp: Boxdata = (data[key] as Boxdata).getOrThrow()
-                this.register.map = tmp.map
-                this.register.arr = tmp.arr
-                this.register.str = tmp.str
+                let tmp = (data[key] as Boxdata).getOrThrow()
+                this.register = tmp
             case "map" => 
                 this.map = (data[key] as Boxdata).getOrThrow()
             case "ctx" => this.ctx = (data[key] as Boxdata).getOrThrow()

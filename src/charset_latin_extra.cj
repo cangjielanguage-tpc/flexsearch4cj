@@ -7,7 +7,7 @@ package flexSearch4cj
 from std import collection.*
 from std import regex.*
 
-public open class CharsetLatinExtra {
+class CharsetLatinExtra {
     static let prefix: String = "(?!\\b)"
     static let regex_vowel: Regex = Regex(prefix + "[aeo]")
 

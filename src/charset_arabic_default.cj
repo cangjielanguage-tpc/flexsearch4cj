@@ -6,7 +6,7 @@ package flexSearch4cj
 
 from std import regex.*
 
-public open class CharsetArabicDefault {
+class CharsetArabicDefault {
     static let regex: Regex = Regex("[\\x00-\\x7F]+")
     static let split: String = "\\s+"
 

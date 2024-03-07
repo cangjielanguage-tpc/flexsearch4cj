@@ -7,7 +7,7 @@ package flexSearch4cj
 from std import collection.*
 from std import regex.*
 
-public open class CharsetLatinDefault {
+class CharsetLatinDefault {
     protected static var rtl: Bool = false
     protected static var tokenize: String = ""
 

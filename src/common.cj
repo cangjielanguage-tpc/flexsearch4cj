@@ -7,7 +7,7 @@ package flexSearch4cj
 from std import collection.*
 from encoding import json.*
 
-public open class Common {
+class Common {
 
     protected static func parseOption(value: ?Bool, default_value: Bool): Bool {
         if (let Some(v) <- value) {

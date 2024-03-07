@@ -6,7 +6,7 @@ package flexSearch4cj
 
 from std import regex.*
 
-public open class CharsetCjkDefault {
+class CharsetCjkDefault {
     static let regex: Regex = Regex("[\\x00-\\x7F]+")
 
     protected static let rtl: Bool = false
