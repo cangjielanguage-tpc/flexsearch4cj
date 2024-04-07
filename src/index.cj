@@ -329,7 +329,7 @@ public class Index {
             index = 1
         } else {
             if (length > 1) {
-                query.sortBy(
+                query.sortBy(stable: false, comparator:
                     {
                         rht: String, lht: String =>
                         if (rht.size < lht.size) {
@@ -339,8 +339,7 @@ public class Index {
                             return Ordering.GT
                         }
                         return Ordering.EQ
-                    },
-                    stable: true
+                    }
                 )
             }
         }
