@@ -286,24 +286,24 @@ public class Index {
     */
     public func search(querys!: String = "", options!: IndexSearchOptions = IndexSearchOptions()): ArrayList<String> {
         var result = ArrayList<ArrayList<ArrayList<String>>>()
-        var length: Int64 = 0
+        var length: Int64
         let suggest: Bool = ConfigClass.SUPPORT_SUGGESTION && options.suggest
         let offset: Int64 = options.offset
         var limit: Int64 = options.limit
-        var query: ArrayList<String> = ArrayList<String>(querys)
+        var query: ArrayList<String>
         if (!querys.isEmpty()) {
             query = this.encode(querys)
             length = query.size
             if (length > 1) {
-                var query_new: ArrayList<String> = ArrayList<String>()
-                var dupes: HashMap<String, Int64> = HashMap<String, Int64>()
+                var query_new: ArrayList<String> = ArrayList<String>(length)
+                var dupes: HashMap<String, Int64> = HashMap<String, Int64>(length)
                 var count = 0
                 var term: String = ""
                 for (i in 0..length) {
                     term = query[i]
                     if (!term.isEmpty() && (term.size >= this.minlength) && !dupes.contains(term)) {
                         if (!this.optimize && !suggest && !this.map.contains(term)) {
-                            return ArrayList<String>()
+                            return ArrayList<String>(1)
                         } else {
                             count++
                             query_new.append(term)
@@ -314,20 +314,22 @@ public class Index {
                 query = query_new
                 length = query_new.size
             }
-        }
-        if (length < 0) {
-            return ArrayList<String>()
+        } else {
+            length = 0
+            query = ArrayList<String>()
         }
         if (limit == 0) {
             limit = 100
         }
         var depthls: Bool = this.depth != 0 && (length > 1)
-        var index: Int64 = 0
-        var keyword: ?String = None
+        var index: Int64
+        var keyword: ?String
         if (depthls) {
             keyword = query[0]
             index = 1
         } else {
+            index = 0
+            keyword = None
             if (length > 1) {
                 query.sortBy(stable: false, comparator:
                     {
@@ -366,7 +368,7 @@ public class Index {
                         index = -1
                         continue
                     }
-                    return ArrayList<String>()
+                    return ArrayList<String>(1)
                 } else if (length_1 == 1) {
                     return single_result(result[0], limit, offset)
                 }
@@ -380,7 +382,6 @@ public class Index {
         offsets: Int64, single_term: Bool, term: String, keyword!: Option<String> = None): ?ArrayList<String> {
         var result: ArrayList<ArrayList<ArrayList<String>>> = results
         var offset: Int64 = offsets
-        var word_arr: ArrayList<ArrayList<String>> = ArrayList<ArrayList<String>>()
         var arr: Boxdata
         if (keyword.isSome()) {
             arr = this.ctx
@@ -401,6 +402,7 @@ public class Index {
             var size: Int64 = 0
             var tmp: Boxdata
             var len: Int64 = 0
+            var word_arr: ArrayList<ArrayList<String>> = ArrayList<ArrayList<String>>()
             for (x in 0..arr_len) {
                 tmp = arr[x]
                 if (tmp.size > 0) {
@@ -420,7 +422,7 @@ public class Index {
                         }
                     }
                     if (tmp.size > 0) {
-                        var tmparray: ArrayList<String> = ArrayList<String>()
+                        var tmparray: ArrayList<String> = ArrayList<String>(tmp.arr.size)
                         for (i in tmp.arr) {
                             tmparray.append(i.get())
                         }
@@ -446,7 +448,7 @@ public class Index {
         if (suggest) {
             return None
         }
-        return ArrayList<String>()
+        return ArrayList<String>(1)
     }
 
     private func single_result(result: ArrayList<ArrayList<String>>, limit: Int64, offset: Int64): ArrayList<String> {
