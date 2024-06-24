@@ -47,7 +47,11 @@ public class Index {
         this.minlength = options.minlength
         this.boost = options.boost
         this.optimize = options.optimize
-        this.resolution = options.resolution
+        this.resolution = if (options.resolution> 0) {
+            options.resolution
+        } else {
+            0
+        }
         this.resolution_ctx = options.contextResolution
         (this.map, this.ctx) = if (this.optimize) {
             (Boxdata(this.resolution) {_ => Boxdata("")}, Boxdata(this.resolution_ctx) {_ => Boxdata("")})
@@ -318,7 +322,7 @@ public class Index {
             length = 0
             query = ArrayList<String>()
         }
-        if (limit == 0) {
+        if (limit <= 0) {
             limit = 100
         }
         var depthls: Bool = this.depth != 0 && (length > 1)

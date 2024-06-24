@@ -34,7 +34,7 @@ public open class IndexOptions {
      **/
     public mut prop cache: CacheClass
     /**
-     * 指定文字阅读方向,一般语言左到右（false），阿拉伯语右到左（true）
+     * 指定添加数据的存储顺序，false(从左到右)，true(从右到左)
      * 默认 false
      */
     public mut prop rtl: Bool
@@ -45,11 +45,11 @@ public open class IndexOptions {
     public mut prop encode: EncodeFunc
     /**
      * 分词模式
-     * 默认 strict，可选项分词模式 "strict" | "forward" | "reverse" | "full"
+     * 默认 strict，添加所有数据索引，可选项分词模式 "strict" | "forward" | "reverse" | "full"，"forward" 是正向递增数据索引，"reverse" 反向递增数据索引，"full" 添加数据索引所有可能的组合
      **/
     public mut prop tokenize: String
     /**
-     * fastupdate
+     * 数据的快速更新
      * 默认 true
      **/
     public mut prop fastupdate: Bool
@@ -59,32 +59,32 @@ public open class IndexOptions {
      **/
     public mut prop minlength: Int64
     /**
-     * 启用后,会对索引使用内存优化的堆栈流
+     * 启用后,会对数据索引使用内存优化的堆栈流
      * 默认 true
      **/
     public mut prop optimize: Bool
     /**
-     * 设置评分
+     * 设置添加数据内部的存储空间
      * 默认 9
      **/
     public mut prop resolution: Int64
     /**
-     * 深度（上下文）
+     * 深度（上下文）数据的存储距离
      * 默认 1
      **/
     public mut prop contextDepth: Int64
     /**
-     * 上下文评分
+     * 上下文评分数据的存储距离
      * 默认 1
      **/
     public mut prop contextResolution: Int64
     /**
-     * 数据上下文双向设置（上下文）
+     * 是否使用数据上下文双向数据的存储
      * 默认 true
      **/
     public mut prop contextBidirectional: Bool
     /**
-     * 将内容索引到索引时使用的自定义提升函数。
+     * 将内容索引时使用的自定义增强函数
      * 默认 None
      **/
     public mut prop boost: ?BoostFunc
@@ -132,40 +132,40 @@ public open class CharsetOptions {
      */
     public init(encode: CharsetEncode, rtl: CharsetRtl, tokenize: CharsetTokenize)
     /**
-     * 预设拉丁
+     * 预设区分大小写编码
      */
     public static let Default：CharsetOptions
     /**
-     * 预设拉丁简单
+     * 预设区分大小写编码，字符集规范化
      */
     public static let Simple：CharsetOptions
     /**
-     * 预设拉丁平衡
+     * 预设区分大小写编码，字符集规范化，文字转换
      */
     public static let Balance：CharsetOptions
     /**
-     * 预设拉丁高级
+     * 预设区分大小写编码，字符集规范化，文字转换，pairs语音规范化
      */
     public static let Advanced：CharsetOptions
     /**
-     * 预设拉丁扩展
+     * 预设区分大小写编码，字符集规范化，文字转换，pairs语音规范化，Soundex转换
      */
     public static let Extra：CharsetOptions
     /**
-     * 预设东亚语系
+     * 阿拉伯字符集处理
      */
     public static let CjkDefault：CharsetOptions
     /**
-     * 预设西里尔
+     * 西里尔字符集处理
      */
     public static let CyrDefault：CharsetOptions
     /**
-     * 预设阿拉伯
+     * 阿拉伯字符集处理
      */
     public static let AraDefault：CharsetOptions
 
     /**
-     * 指定文字阅读方向,一般语言左到右（false），阿拉伯语右到左（true）
+     * 指定添加数据的存储顺序，false(从左到右)，true(从右到左)
      */
     public mut prop rtl: CharsetRtl
     /**
@@ -179,7 +179,7 @@ public open class CharsetOptions {
 }
 //可选编码模式
 public type CharsetEncode = (String) -> ArrayList<String>
-//指定文字阅读方向
+//指定文字方向
 public type CharsetRtl = Bool
 //分词模式
 public type CharsetTokenize = String
@@ -254,7 +254,7 @@ public class Index {
      * 添加数据
      * 
      * 参数 id - String,索引ID
-     * 参数 content - String,索引内容
+     * 参数 content - String,索引内容,符合正则的规则集
      * 
      * 返回值 Index - 返回Index对象
      */

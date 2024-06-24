@@ -328,7 +328,9 @@ public class Document {
             if (!_resolve.isEmpty()) {
                 res = _resolve[i]
             } else {
-                res = this.index[key].search(querys: query,  options: options)
+                if(this.index.contains(key)) {
+                    res = this.index[key].search(querys: query,  options: options)
+                }
             }
             len = res.size
             if (tag.isSome() && len > 0) {
