@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "flexsearch",
+    "type": "har",
+    "deviceTypes": [
+      "default"
+    ]
+  }
+}

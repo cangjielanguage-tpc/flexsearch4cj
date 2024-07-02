@@ -247,6 +247,8 @@ public class Index {
      * 参数 content - String,索引内容
      * 
      * 返回值 Index - 返回Index对象
+     *
+     * 异常 IllegalArgumentException：如果content为null(\0)字符，抛出异常
      */
     public func append(id: String, content: String): Index
 
@@ -254,9 +256,11 @@ public class Index {
      * 添加数据
      * 
      * 参数 id - String,索引ID
-     * 参数 content - String,索引内容,符合正则的规则集
+     * 参数 content - String,索引内容
      * 
      * 返回值 Index - 返回Index对象
+     *
+     * 异常 IllegalArgumentException：如果content为null(\0)字符，抛出异常
      */
     public func add(id: String, content: String): Index
 
@@ -305,6 +309,8 @@ public class Index {
      * 参数 content - String,索引内容
      * 参数 callback - ?callbackfunc,可参考具体回调函数类型
      * 返回值 Future<Index> 
+     *
+     * 异常 IllegalArgumentException：如果content为null(\0)字符，抛出异常
      */
     public func appendAsync(id: String, content: String, callback!: ?callbackfunc = None): Future<Index>
 
@@ -316,6 +322,8 @@ public class Index {
      * 参数 callback - ?callbackfunc,可参考具体回调函数类型
      * 
      * 返回值 Future<Index> 
+     *
+     * 异常 IllegalArgumentException：如果content为null(\0)字符，抛出异常
      */
     public func addAsync(id: String, content: String, callback!: ?callbackfunc = None): Future<Index>
 
@@ -418,7 +426,7 @@ public enum Preset {
 
 前置条件：NA
 场景：
-    支持 Document 多字段搜索索引搜索
+支持 Document 多字段搜索索引搜索
 约束：cangjie 语言传入的 data 数据使用 JsonValue 格式的值进行上下文传递，可作用于导入或导出
 性能： NA
 可靠性： NA

@@ -1,0 +1,38 @@
+/*
+ * @Copyright (c) Huawei Technologies Co., Ltd. 2023-2023. All rights reserved.
+ */
+
+package flexsearch
+
+public open class IndexSearchOptions {
+    var _limit: Int64 = 100
+    public mut prop limit: Int64 {
+        get() {
+            _limit
+        }
+        set(v) {
+            this._limit = v
+        }
+    }
+
+    var _offset: Int64 = 0
+    public mut prop offset: Int64 {
+        get() {
+            _offset
+        }
+        set(v) {
+            this._offset = v
+        }
+    }
+
+    var _suggest: Bool = false
+    public mut prop suggest: Bool {
+        get() {
+            _suggest
+        }
+        set(v) {
+            this._suggest = v
+        }
+    }
+
+}
