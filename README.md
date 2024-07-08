@@ -25,52 +25,41 @@ FlexSearch 是一个快速、零依赖的全文搜索库。 在原始搜索速�
 ### 源码目录
 
 ```shell
-.
-├── CHANGELOG.md
+├── AppScope
 ├── doc
+├── entry0
+│   └── src
+│       └── main 
+│           ├── cangjie
+│           │   └── src
+│           └──resources
+├── flexsearch
+│   └── src
+│       └── main
+│           ├── cangjie
+│           │   └── src
+│           └── resource
+├── hvigor
+├── CHANGELOG.md
 ├── LICENSE
-├── module.json
-├── module-lock.json
 ├── README.md
 ├── README.OpenSource
-├── src
-│   ├── boxdata.cj                   内部数据容器
-│   ├── cache.cj                     cache
-│   ├── charset_arabic_default.cj    阿拉伯语言选项
-│   ├── charset_cjk_default.cj       中日韩语言选项
-│   ├── charset_cyrillic_default.cj  西里尔语言选项
-│   ├── charset_latin_advanced.cj    拉丁语言选项
-│   ├── charset_latin_balance.cj     拉丁语言选项
-│   ├── charset_latin_default.cj     拉丁语言选项
-│   ├── charset_latin_extra.cj       拉丁语言选项
-│   ├── charset_latin_simple.cj      拉丁语言选项
-│   ├── charset_options.cj           语言选项
-│   ├── common.cj                    工具
-│   ├── config.cj                    选项配置文件
-│   ├── content.cj                   document数据结构
-│   ├── document.cj                  Document     
-│   ├── document_options.cj          Document             
-│   ├── document_search_options.cj   Document                    
-│   ├── flexSearch_pojo.cj           导入导出数据对象
-│   ├── index.cj                     IndexAPI
-│   ├── index_options.cj             Index选项
-│   ├── index_result.cj              Index搜索结果
-│   ├── intersect.cj                 SearchOptions中suggest的处理逻辑
-│   ├── lang.cj                      语言预处理
-│   ├── lang_at.cj                   语言预处理奥地利
-│   ├── lang_de.cj                   语言预处理德语
-│   ├── lang_en.cj                   语言预处理英语
-│   ├── lang_us.cj                   语言预处理英语
-│   └── type.cj                      类型注释
-└── test
-    ├── DOC                          文档示例
-    ├── HLT                          HLT用例
-    └── LLT                          LLT自测用例
 ```
 
-- `DOC` 存放本库使用文档
-- `src` 是库源码目录
-- `test` 是存放测试用例的文件夹，含有 DOC 功能示例、FUZZ 测试用例、HLT 测试用例、LLT 自测用例
+- `AppScope` 全局资源存放目录和应用全局信息配置目录
+- `doc` API文档和使用手册存放目录
+- `entry` 工程模块 - 编译生成一个HAP
+- `entry src` APP代码目录
+- `entry src main` APP项目目录
+- `entry src main cangjie` 仓颉UI页面目录
+- `entry src main resources` 资源文件目录
+- `flexsearch` 工程模块 - 编译生成一个har包
+- `flexsearch src` 模块代码目录
+- `flexsearch src main` 模块项目目录
+- `flexsearch src main cangjie` 仓颉代码目录
+- `flexsearch src main resources` 资源文件目录
+- `flexsearch src main cangjie src` 仓颉源码目录
+- `hvigor` 构建工具目录
 
 ### 接口说明
 
@@ -80,688 +69,314 @@ FlexSearch 是一个快速、零依赖的全文搜索库。 在原始搜索速�
 
 ### 编译构建
 
-#### linux环境编译
-
-编译描述和具体shell命令
-
-```shell
-cjpm build
-```
-
-#### Windows环境编译
-
-编译描述和具体cmd命令
-
-```cmd
-cjpm build
-```
-
-### 执行用例
-编译用例并执行，步骤如下：
-
-#### 1. 进入 test/ 目录下创建 tmp 文件夹，然后编译测试用例
-```shell
-cd test/
-mkdir tmp
-cjc -O2 --import-path xxxxx/build/release -L xxxxx/build/release/flexsearch4cj -l flexsearch4cj_flexsearch4cj test/LLT/test_latin01.cj -o test/tmp/test_latin01.cj.out --test
-```
-
-##### 1.1 具体说明
-
-- cjc命令, -O2表示开启优化
-```shell
-cjc -O2
-```
-- --import-path 导入 flexsearch4cj 库编译出来的库文件地址, 注意地址最后有".."
-- xxx 代表自己的工作目录，应替换成自己的实际工作目录
-- -L 导入库文件的完整路径
-- 导入多个库,每个库都需要--import-path和 -L
-
-```shell
---import-path xxxxx/build/release -L xxxxx/build/release/flexsearch4cj -l flexsearch4cj_flexsearch4cj
-```
-- -l 要导入的具体的包, 用"库名_包名",一般库文件生成时是"lib库名_包名.后缀"的格式
-- 导入一个库中有多个包时,用多个 -l
-
-- 测试用例的完整路径和用例中引入文件的完整路径
-- -o 用例编译后输出的位置和名称, .out结尾, 一般使用"用例名称.out"
-- --test 用例编译命令结尾
-```shell
-test/LLT/test_latin01.cj -o test/tmp/test_latin01.cj.out --test
-```
-
-#### 2. 把编译好的文件复制到 .out 文件下(test/tmp/) 
-- 把build/release/flexsearch4cj 目录中的文件都复制到 .out 文件位置(test/tmp/ 中)
-
-#### 3. 进入到.out文件位置，执行用例
-- 进入到.out文件位置执行用例
-```shell
-cd test/tmp
-```
-- windows系统打开cmd,输入.out文件完整名称即可执行
-```shell
-test_latin01.cj.out
-```
-- Linux系统使用 ./.out文件完整名称
-```shell
-./test_latin01.cj.out
-```
+DevEco Studio 编译构建
 
 ### 功能示例
 
 #### document 文档搜索索引
 
-##### document add 添加文档功能示例
-
 ```cangjie
-from flexSearch4cj import flexSearch4cj.*
-from std import unittest.*
-from std import unittest.testmacro.*
+from flexsearch import flexsearch.*
 from std import collection.*
-from encoding import json.*
-
-main() {
-    var doc = DocumentTestAddReadme()
-    doc.execute()
-    doc.printResult()
-    return 0
+var docdata=HashMap<String, HashMap<String, Any>>()
+public func callbackExportDocument(id: String, pojo: HashMap<String, Any>) :Unit{
+    docdata.put(id,pojo)
+    AppLog.error("export log please check key = ${id}")
 }
-
-@Test
-public class DocumentTestAddReadme {
-    var jv: JsonValue = JsonValue.fromStr(
-      ##"{
-        "id":"id0",
-        "tag":["tag1","tag2","tag3"],
-        "str1":"val1",
-        "arr2":["v21","v22","v23"],
-        "arr3":[
-          {"k3":"v31","k311":"v311"},
-          {"k3":"v32"},
-          {"k3":"v33"}
-        ],
-        "obj4":{
-          "k41":"v41",
-          "k42":"v42",
-          "obj43":{
-            "obj431":"v431",
-            "obj432":"v432",
-            "obj433":"v433"
-          }
+public class TestFuncDoc {
+    public func DocumentInit(): Document {
+        var documentOptions = DocumentOptions()
+        documentOptions.id="url"
+        documentOptions.tag="tag"
+        documentOptions.index=Array<String>(["title", "content"])
+        documentOptions.store=Array<String>(["url", "title"])
+        var options=Preset.DEFAULT.getDocumentOptions()
+        options.document=documentOptions
+        options.tokenize="strict"
+        options.cache=CacheClass(100)
+        options.resolution=9
+        options.contextDepth = 1
+        options.contextBidirectional = false
+        options.contextResolution = 1
+        options.optimize=true
+        options.encode=CharsetOptions.CjkDefault.encode
+        options.filter=ArrayList<String>(["的", "又", "及"])
+        options.matcher=Option<HashMap<String, String>>.None
+        options.stemmer=Option<HashMap<String, String>>.None
+        var document = Document(options)
+        for (i in 0..docs.size) {
+          document.add(docs[i])
         }
-      }"##)
-
-    @TestCase
-    public func test01(): Unit {
-        var flag = 0
-        var documentOption = DocumentOptions()
-        documentOption.id = "id"
-        documentOption.tag = "tag[]"
-        documentOption.index = ["str1","arr2[]"]
-        documentOption.store = ["arr3[]:k3","obj4:obj43:obj433"]
-        var search = IndexOptionsForDocumentSearch()
-        search.document = documentOption
-        var d: Document = Document(search)
-        try {
-          d.add(jv)
-        } catch(e: Exception) {
-          flag = 1
-        }
-        @Assert(flag, 0)
+        return document
     }
-}
-```
-
-执行结果如下：
-```shell
-[ PASSED ] CASE: testDocumentAdd01
-```
-
-##### document append 追加文档功能示例
-
-```cangjie
-from flexSearch4cj import flexSearch4cj.*
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import collection.*
-from encoding import json.*
-
-main() {
-    var doc = DocumentTestAppendReadme()
-    doc.execute()
-    doc.printResult()
-    return 0
-    return 0
-}
-
-@Test
-public class DocumentTestAppendReadme {
-    var jv: JsonValue = JsonValue.fromStr(
-      ##"{
-        "id":"id0",
-        "tag":["tag1","tag2","tag3"],
-        "str1":"val1",
-        "arr2":["v21","v22","v23"],
-        "arr3":[
-          {"k3":"v31","k311":"v311"},
-          {"k3":"v32"},
-          {"k3":"v33"}
-        ],
-        "obj4":{
-          "k41":"v41",
-          "k42":"v42",
-          "obj43":{
-            "obj431":"v431",
-            "obj432":"v432",
-            "obj433":"v433"
-          }
-        }
-      }"##)
-
-    var jvAppend: JsonValue = JsonValue.fromStr(
-      ##"{
-        "tag":["tag4"],
-        "str1":"val2",
-        "arr2":["v223"]
-      }"##)
-
-    @TestCase
-    public func testDocumentAppend01(): Unit {
-        var flag = 0
-        var documentOption = DocumentOptions()
-        documentOption.id = "id"
-        documentOption.tag = "tag[]"
-        documentOption.index = ["str1","arr2[]"]
-        documentOption.store = ["arr3[]:k3","obj4:obj43:obj433"]
-        var search = IndexOptionsForDocumentSearch()
-        search.document = documentOption
-        var d: Document = Document(search)
-        try {
-          d.add(jv)
-          d.append(jvAppend, id: "id")
-        } catch(e: Exception) {
-          flag = 1
-        }
-        @Assert(flag, 0)
+    public func getNoneDocument():Document{
+        var options=IndexOptionsForDocumentSearch()
+        var document = Document(options)
+        return document
     }
-}
-```
-
-执行结果如下：
-```shell
-[ PASSED ] CASE: testDocumentAppend01
-```
-
-##### document update 更新文档功能示例
-
-```cangjie
-from flexSearch4cj import flexSearch4cj.*
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import collection.*
-from encoding import json.*
-
-main() {
-    var doc = DocumentTestUpdateReadme()
-    doc.execute()
-    doc.printResult()
-    return 0
-}
-
-@Test
-public class DocumentTestUpdateReadme {
-    var jv: JsonValue = JsonValue.fromStr(
-      ##"{
-        "id":"id0",
-        "tag":["tag1","tag2","tag3"],
-        "str1":"val1",
-        "arr2":["v21","v22","v23"],
-        "arr3":[
-          {"k3":"v31","k311":"v311"},
-          {"k3":"v32"},
-          {"k3":"v33"}
-        ],
-        "obj4":{
-          "k41":"v41",
-          "k42":"v42",
-          "obj43":{
-            "obj431":"v431",
-            "obj432":"v432",
-            "obj433":"v433"
-          }
-        }
-      }"##)
-
-    var jvUpdate: JsonValue = JsonValue.fromStr(
-      ##"{
-        "tag":["tag4"],
-        "str1":"val2",
-        "arr2":["v223"]
-      }"##)
-
-    @TestCase
-    public func testDocumentUpdate01(): Unit {
-        var flag = 0
-        var documentOption = DocumentOptions()
-        documentOption.id = "id"
-        documentOption.tag = "tag[]"
-        documentOption.index = ["str1","arr2[]"]
-        documentOption.store = ["arr3[]:k3","obj4:obj43:obj433"]
-        var search = IndexOptionsForDocumentSearch()
-        search.document = documentOption
-        var d: Document = Document(search)
-        try {
-          d.add(jv)
-          d.update(jvUpdate, id: "id01")
-        } catch(e: Exception) {
-          flag = 1
-        }
-        @Assert(flag, 0)
+    public func oneFieldSearchTest(document: Document): ArrayList<ArrayList<String>>{
+        var options: SearchOptions = SearchOptions()
+        options.limit = 100
+        options.offset = 0
+        options.suggest = false
+        options.index = ArrayList<String>(["content"])
+        options.enrich = true
+        return document.search(query: "房地产", options: options)
     }
-}
-```
 
-执行结果如下：
-```shell
-[ PASSED ] CASE: testDocumentUpdate01
-```
+    public func oneFieldSearchAsyncTest(document: Document): Unit {
+        var options: SearchOptions = SearchOptions()
+        options.limit = 100
+        options.offset = 0
+        options.suggest = false
+        options.index = ArrayList<String>(["content"])
+        options.enrich = true
+        let result = document.searchAsync(query: "房地产", options: options)
+        AppLog.error("result = ${result.get()}")
+    }
 
-##### document remove 删除文档功能示例
+    public func multiFieldSearchTest(document: Document): ArrayList<ArrayList<String>>{
+        var options: SearchOptions = SearchOptions()
+        options.limit = 100
+        options.offset = 0
+        options.suggest = false
+        options.index = ArrayList<String>(["title", "content"])
+        options.enrich = false
+        options.bool = "or"
+        return document.search(query: "房地产", options: options)
+    }
 
-```cangjie
-from flexSearch4cj import flexSearch4cj.*
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import collection.*
-from encoding import json.*
-
-main() {
-    var doc = DocumentTestRemoveReadme()
-    doc.execute()
-    doc.printResult()
-    return 0
-}
-
-@Test
-public class DocumentTestRemoveReadme {
-    var jv: JsonValue = JsonValue.fromStr(
-      ##"{
-        "id":"id0",
-        "tag":["tag1","tag2","tag3"],
-        "str1":"val1",
-        "arr2":["v21","v22","v23"],
-        "arr3":[
-          {"k3":"v31","k311":"v311"},
-          {"k3":"v32"},
-          {"k3":"v33"}
-        ],
-        "obj4":{
-          "k41":"v41",
-          "k42":"v42",
-          "obj43":{
-            "obj431":"v431",
-            "obj432":"v432",
-            "obj433":"v433"
-          }
+    public func paginationQuery(document: Document, offset: Int64): String{
+        var options: SearchOptions = SearchOptions()
+        options.limit = 1
+        options.offset = offset
+        options.suggest = false
+        let src = document.search(query: "住房", options: options)
+        if (src.size == 0) {
+          return  "分页内容展示完毕"
         }
-      }"##)
+        return src.toString()
+    }
 
-    @TestCase
-    public func testDocumentRemove01(): Unit {
-        var flag = 0
-        var documentOption = DocumentOptions()
-        documentOption.id = "id"
-        documentOption.tag = "tag[]"
-        documentOption.index = ["str1","arr2[]"]
-        documentOption.store = ["arr3[]:k3","obj4:obj43:obj433"]
-        var search = IndexOptionsForDocumentSearch()
-        search.document = documentOption
-        var d: Document = Document(search)
-        try {
-          d.add(jv)
-          d.remove("id0")
-        } catch(e: Exception) {
-          flag = 1
+    public func searchByTag(document: Document): ArrayList<ArrayList<String>>{
+        var options: SearchOptions = SearchOptions()
+        options.tag = ["房产", "疫情"]
+        return document.search(query: "住房", options: options)
+    }
+
+    public func storeGetTest(): ArrayList<JsonObject>{
+        let stores: ArrayList<JsonObject> = ArrayList<JsonObject>()
+        for (i in 1..docs.size) {
+        	stores.append(docs[i])
         }
-        @Assert(flag, 0)
+        return stores
     }
-}
-```
 
-执行结果如下：
-```shell
-[ PASSED ] CASE: testDocumentRemove01
-```
-
-##### document search 搜索文档功能示例
-
-```cangjie
-// EXEC: cjc %import-path %L %l %f
-// EXEC: ./main
-
-from flexSearch4cj import flexSearch4cj.*
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import collection.*
-from encoding import json.*
-
-main() {
-    var doc = DocumentTestSearchReadme()
-    doc.execute()
-    doc.printResult()
-    return 0
-}
-
-@Test
-public class DocumentTestSearchReadme {
-
-    @TestCase
-    func testDocumentSearch01(): Unit {
-        var document = getSource()
-        var searchOption=SearchOptions()
-        searchOption.index=ArrayList<String>(["title","content"])
-        document.search(query:"房地产",options:searchOption)
+    public func storeSetTest(document: Document): JsonObject{
+        document.update(JsonObject(HashMap<String,JsonValue>([("url",JsonString("url1")),
+                                                   ("tag",JsonString("房产")),
+                                                   ("title",JsonString("title")),
+                                                   ("content",JsonString(""))
+                                                  ])))
+        return docs[0]
     }
-}
 
-public func getDocumentOption():DocumentOptions{
-    var option_Document=DocumentOptions()
-    option_Document.id="url"
-    option_Document.tag="tag"
-    option_Document.index=Array<String>(["title", "content"])
-    option_Document.store=Array<String>(["url", "title"])
-    return option_Document
-}
-
-
-public func getDocumentOptionDefault(): IndexOptionsForDocumentSearch{
-    var option_Document_Index=Preset.DEFAULT.getDocumentOptions()
-    option_Document_Index.tokenize="strict"
-    option_Document_Index.resolution=9
-    option_Document_Index.contextDepth = 1
-    option_Document_Index.optimize=true
-    option_Document_Index.encode=CharsetOptions.CjkDefault.encode
-    option_Document_Index.document=getDocumentOption()
-    return option_Document_Index
-}
-
-public func getSource(): Document {
-    var d: Document = Document(getDocumentOptionDefault())
-    var source = getDocData()
-    for (s in source) {
-      d.add(s)
+    public func appendTest(document: Document): ArrayList<ArrayList<String>>{
+        document.add(JsonObject(HashMap<String,JsonValue>([("url",JsonString("url15")),
+                                                   ("tag",JsonString("拼接")),
+                                                   ("title",JsonString("拼接前")),
+                                                   ("content",JsonString("这是拼接之前的值"))
+                                                  ])), id: "appendTest")
+        document.append(JsonObject(HashMap<String,JsonValue>([("url",JsonString("url11")),
+                                                   ("tag",JsonString("房产")),
+                                                   ("title",JsonString("我是尾接的标题")),
+                                                   ("content",JsonString("我是尾接的内容"))
+                                                  ])), id: "appendTest")
+        var options: SearchOptions = SearchOptions()
+        options.index = ArrayList<String>(["title", "content"])
+        options.enrich = true
+        let result: ArrayList<ArrayList<String>> = document.search(query: "尾接", options: options)
+        AppLog.error("append后search(尾接), result = ${result}")
+        return result
     }
-    return d
-}
 
-public func getDocData():Array<JsonObject>{
-  var data01=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url1")),
-                                                   ("tag",JsonString("房地产")),
-                                                   ("title",JsonString("外卖小房地产哥7万元小城买房")),
-                                                   ("content",JsonString("房地产一年前，李某在流浪吧详述了自己前往买房的经历，相比于一线城市的天价，5万一套房的叙说令一夜爆火。于是很多流浪的人也携带几万块现金，去往该地试图终结自己的流浪生涯"))
-                                                  ]))
-  var data02=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url2")),
+    public func removeTest(document: Document): Unit {
+        var options: SearchOptions = SearchOptions()
+        options.limit = 100
+        options.offset = 0
+        options.suggest = false
+        options.index = ArrayList<String>(["title", "content"])
+        options.enrich = true
+        options.bool = "or"
+        let res: ArrayList<ArrayList<String>> = document.search(query: "经济", options: options)
+        AppLog.error("removeAsync result please check [before deletion]: ${res}")
+        document.remove("url5")
+        let res1 = document.search(query: "经济", options: options)
+        AppLog.error("removeAsync result please check [after deletion]: ${res1}")
+        if (res1.size == 0) {
+        	AppLog.error("remove result please check [after deletion]: 已删除....")
+        }
+    }
+
+    public func updateTest(document: Document): Unit {
+        var options: SearchOptions = SearchOptions()
+        options.limit = 100
+        options.offset = 0
+        options.suggest = false
+        options.index = ArrayList<String>(["title", "content"])
+        options.enrich = false
+        options.bool = "or"
+        document.add(JsonObject(HashMap<String,JsonValue>([("url",JsonString("url55")),
+                                                   ("tag",JsonString("更新")),
+                                                   ("title",JsonString("更新前")),
+                                                   ("content",JsonString("这是更新之前的值"))
+                                                  ])), id: "updateTest")
+        document.update(JsonObject(HashMap<String,JsonValue>([("url",JsonString("url2")),
                                                    ("tag",JsonString("疫情")),
-                                                   ("title",JsonString("一对母子入境某地确诊")),
-                                                   ("content",JsonString("陈某，女，31岁，无业，入境前半年一直在某地区房地产居住生活，以居家为主，2-3天外出买菜一次。7月17日凌晨出现咽痛，无发热等其他症状..."))
-                                                  ]))
-  var data03=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url3")),
-                                                   ("tag",JsonString("民生")),
-                                                   ("title",JsonString("暴雨内涝")),
-                                                   ("content",JsonString("某地区多地出现暴雨到大暴雨，清江水位房地产暴涨，恩施城区内涝严重，民众财产受损。图为群众清理道路淤泥"))
-                                                  ]))
-  var data04=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url4")),
-                                                   ("tag",JsonString("房产")),
-                                                   ("title",JsonString("楼市新数据：金九不再 四季度或持续降温")),
-                                                   ("content",JsonString("周三公布的70个大中城市房价数据显示，一、二线房地产城市新建 ... 在3季度金融数据新闻发布会上还表示，部分金融机构对融资惯例规则存在..."))
-                                                  ]))
-  var data05=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url5")),
-                                                   ("tag",JsonString("经济")),
-                                                   ("title",JsonString("经济走向")),
-                                                   ("content",JsonString("把脉经济走向. By Reuters Staff. 2 Min Read."))
-                                                  ]))
-  var data06=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url6")),
-                                                   ("tag",JsonString("疫情")),
-                                                   ("title",JsonString("疫情波及8省份！加强针什么时候能打？疾控专家提醒冬季疫情 ...")),
-                                                   ("content",JsonString("大象新闻消息，仅三天时间，已经 ... 10月18日，当地新增房地产本土确诊病例6例，无症状感染者1..."))
-                                                  ]))
-  var data07=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url7")),
-                                                   ("tag",JsonString("疫情")),
-                                                   ("title",JsonString("新冠疫情：变种病毒在引发关注议会报告以应对 ...")),
-                                                   ("content",JsonString("消息人士向房地产有线电视新闻网记者透露，可能很快就会推荐40岁或40岁以上、此前曾接种过莫德纳或辉瑞疫苗的人员接种第三剂疫苗。"))
-                                                  ]))
-  var data08=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url8")),
-                                                   ("tag",JsonString("房产")),
-                                                   ("title",JsonString("新闻8点见丨一周内两度公开谈事件，释放哪些信息？_ ...")),
-                                                   ("content",JsonString("一家房地产公司，目前的主要风险是到期债务未能偿还，部分工地停工，已预售的房产按时交付有不确定性。总体而言，风险是个案风险。 易纲称，..."))
-                                                  ]))
-  var data09=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url9")),
-                                                   ("tag",JsonString("房产")),
-                                                   ("title",JsonString("征收房地产税计划试点城市")),
-                                                   ("content",JsonString("... 在房地产中；房地产价值的...。"))
-                                                  ]))
-  var data10=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url10")),
-                                                   ("tag",JsonString("房产")),
-                                                   ("title",JsonString("中国房地产发展")),
-                                                   ("content",JsonString("土地供应方面，保障住房..."))
-                                                  ]))
-  var data11=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url11")),
-                                                   ("tag",JsonString("民生")),
-                                                   ("title",JsonString("人才引进来技术留下来（一线探民生）--新闻报道")),
-                                                   ("content",JsonString("近年来，加强人才引进与培养：根据产业发展需求搭建平台，有针对性地引入高层次人才；在医疗、教育等民生领域进行组团式帮..."))
-                                                  ]))
-  return Array<JsonObject>([data01,data02,data03,data04,data05,data06,data07,data08,data09,data10,data11])
+                                                   ("title",JsonString("一对母子入境某地确诊,######### update以后的title #########")),
+                                                   ("content",JsonString("更新内容陈某，女，31岁，无业，入境前半年一直在某地区居住生活，以居家为主，2-3天外出买菜一次。7月17日凌晨出现咽痛，无发热等其他症状..."))
+                                                  ])), id: "updateTest")
+        let res = document.search(query: "更新内容", options: options)
+        AppLog.error("updateAsync result please check : ${res}")
+    }
+
+    public func searchCacheTest(document: Document): ArrayList<ArrayList<String>> {
+        return document.search(query: "住房")
+    }
+
+    public func exportTest(document: Document): Unit {
+        document.exportDocument(callbackExportDocument)
+    }
+
+    public func importTest(document: Document): Unit {
+        let document2 = DocumentInit()
+        for ((k, v) in docdata) {
+        	document2.importDocument(k,v)
+        }
+        var options: SearchOptions = SearchOptions()
+        options.limit = 100
+        options.offset = 0
+        options.suggest = false
+        options.index = ArrayList<String>(["title", "content"])
+        options.enrich = false
+        options.bool = "or"
+        let result = document2.search(query: "房地产", options: options)
+        AppLog.error("IMPORT log please check : ${result}")
+    }
 }
 ```
 
-执行结果如下：
-```shell
-[ PASSED ] CASE: testDocumentSearch01
-```
 
 #### Index 搜索索引
 
-##### Index add 添加数据功能示例
-
 ```cangjie
-from flexSearch4cj import flexSearch4cj.*
-from std import unittest.*
-from std import unittest.testmacro.*
+from flexsearch import flexsearch.*
 from std import collection.*
-from encoding import json.*
-
-main() {
-    var doc = IndexTestAddReadme()
-    doc.testIndexAdd01()
-    return 0
+var data=HashMap<String, Any>()
+public func callbackExportIndex(id: String, pojo: HashMap<String, Any>) :Unit{
+    data.put(id,pojo[id])
 }
-
-@Test
-public class IndexTestAddReadme {
-    @TestCase
-    public func testIndexAdd01(): Unit {
-        var flag = 0
-        var Indexs11 = IndexOptions()
-        Indexs11.fastupdate = false
-        let res = Index(Indexs11)
-        try {
-          res.add("1","a aa aaa")
-        } catch(e: Exception) {
-          flag = 1
+public class TestFuncIndex1 {
+    public func IndexInit(): Index {
+        var options=IndexOptions()
+        options.tokenize = "strict"
+        options.resolution = 1
+        options.contextDepth = 1
+        options.contextBidirectional = false
+        options.contextResolution = 1
+        options.optimize = false
+        options.encode = {str: String => ArrayList<String>(str.toAsciiLower())}
+        options.matcher = LangEN().matcher
+        options.stemmer = LangEN().stemmer
+        options.filter = LangEN().filter
+        var index = Index(options)
+        for (i in 0..indexData1.size) {
+          index.add(i.toString(), indexData1[i]);
         }
-        println(res.contain("1"))
-        @Assert(flag, 0)
+        return index
     }
-}
-
-```
-
-执行结果如下：
-```shell
-true
-```
-
-##### Index append 追加数据功能示例
-
-```cangjie
-from flexSearch4cj import flexSearch4cj.*
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import collection.*
-from encoding import json.*
-
-main() {
-    var doc = IndexTestappendReadme()
-    doc.testIndexappend01()
-    return 0
-}
-
-@Test
-public class IndexTestappendReadme {
-    @TestCase
-    public func testIndexappend01(): Unit {
-        var flag = 0
-        var Indexs11 = IndexOptions()
-        Indexs11.fastupdate = false
-        let res = Index(Indexs11)
+    public func getNoneIndex():Index{
+        var options=IndexOptions()
+        var index = Index(options)
+        return index
+    }
+    public func addIndex(index: Index): String{
         try {
-          res.append("外卖","外卖小房地产哥7万元小城买房")
-        } catch(e: Exception) {
-          flag = 1
+        	index.add("26","z zz zzz")
+            return "add index data of id 26 is success"
+        }catch (e: Exception) {
+        	return "add index data of id 26 is fail"
         }
-        println(res.contain("外卖"))
-        @Assert(flag, 0)
     }
-}
 
-```
-
-执行结果如下：
-```shell
-true
-```
-
-##### Index update 更新数据功能示例
-
-```cangjie
-from flexSearch4cj import flexSearch4cj.*
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import collection.*
-from encoding import json.*
-
-main() {
-    var doc = IndexTestupdateReadme()
-    doc.testIndexupdate01()
-    return 0
-}
-
-@Test
-public class IndexTestupdateReadme {
-    @TestCase
-    public func testIndexupdate01(): Unit {
-        var flag = 0
-        var Indexs11 = IndexOptions()
-        Indexs11.fastupdate = false
-        let res = Index(Indexs11)
-        res.append("1","a aa")
+    public func removeIndex(index: Index): String{
         try {
-          res.update("1","udpateIndex")
-        } catch(e: Exception) {
-          flag = 1
+            index.remove("0")
+            return "remove index data of id 0 is success"
+        }catch (e: Exception) {
+            return "remove index data of id 0 is fail"
         }
-        println(res.contain("1"))
-        @Assert(flag, 0)
     }
-}
-```
 
-执行结果如下：
-```shell
-true
-```
-
-##### Index remove 删除数据功能示例
-
-```cangjie
-from flexSearch4cj import flexSearch4cj.*
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import collection.*
-from encoding import json.*
-
-main() {
-    var doc = IndexTestremoveReadme()
-    doc.testIndexremove01()
-    return 0
-}
-
-@Test
-public class IndexTestremoveReadme {
-    @TestCase
-    public func testIndexremove01(): Unit {
-        var flag = 0
-        var Indexs11 = IndexOptions()
-        Indexs11.fastupdate = false
-        let res = Index(Indexs11)
-        res.add("1","a aa aaa")
+    public func updateIndex(index: Index): String{
         try {
-          res.remove("1")
-        } catch(e: Exception) {
-          flag = 1
+            index.update("1","updateIndex")
+            return "update index data of id 0 is success"
+        }catch (e: Exception) {
+            return "update index data of id 0 is fail"
         }
-        println(res.contain("1"))
-        @Assert(flag, 0)
     }
-}
 
-```
-
-执行结果如下：
-```shell
-false
-```
-
-##### Index search 搜索数据功能示例
-
-```cangjie
-from flexSearch4cj import flexSearch4cj.*
-from std import unittest.*
-from std import unittest.testmacro.*
-from std import collection.*
-from encoding import json.*
-
-main() {
-    var doc = IndexTestsearchReadme()
-    doc.testIndexsearch01()
-    return 0
-}
-
-@Test
-public class IndexTestsearchReadme {
-    @TestCase
-    public func testIndexsearch01(): Unit {
-        var flag = 0
-        var Indexs11 = IndexOptions()
-        Indexs11.fastupdate = false
-        let res = Index(Indexs11)
-        res.append("外卖","外卖小房地产哥7万元小城买房")
+    public func searchIndex(index: Index): String{
         try {
-            res.search(querys:"外卖")
-        } catch(e: Exception) {
-            flag = 1
+            var res = index.search(querys:"c")
+            return res.toString()
+        }catch (e: Exception) {
+            return "search index data of id 0 is fail"
         }
-        println(res.contain("外卖"))
-        @Assert(flag, 0)
     }
+
+    public func appendIndex(index: Index): String{
+        try {
+            index.append("52","model.appendIndex")
+            return "append index data of id 26 is success"
+        }catch (e: Exception) {
+            return "append index data of id 26 is fail"
+        }
+    }
+
+    public func exportIndex(index: Index): String{
+        try {
+            index.exportIndex(callbackExportIndex)
+            return "export async method result, exportIndex success"
+        }catch (e: Exception) {
+            return "export async method result, exportIndex fail"
+        }
+    }
+
+    public func importIndex(index: Index): String{
+        try {
+            index.importIndex("reg", data)
+            index.importIndex("cfg", data)
+            index.importIndex("map", data)
+            index.importIndex("ctx", data)
+            index.importIndex("oos", data)
+            return "import async method result importIndex success"
+        }catch (e: Exception) {
+            return "import async method result importIndex fail"
+        }
+    }
+
 }
-
 ```
 
-执行结果如下：
-```shell
-true
-```
+## 约束与限制
+
+在下述版本验证通过：
+
+    DevEco Studio: 5.0.3.400 
+    cangjie SDK: 0.5.5
+    Cangjie support Plugin: 0.5.5
 
 ## 开源协议
 
