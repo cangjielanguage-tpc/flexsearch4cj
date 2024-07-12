@@ -1,4 +1,107 @@
+/*
+ * @Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
+ */
+from flexsearch import flexsearch.*
+from std import time.*
+from std import collection.*
 from ohos import system_date_time.*
+var data=HashMap<String, Any>()
+public func callbackExportIndex(id: String, pojo: HashMap<String, Any>) :Unit{
+    data.put(id,pojo[id])
+}
+public class TestFuncIndex1 {
+    public func IndexInit(): Index {
+        var options=IndexOptions()
+        options.tokenize = "strict"
+        options.resolution = 1
+        options.contextDepth = 1
+        options.contextBidirectional = false
+        options.contextResolution = 1
+        options.optimize = false
+        options.encode = {str: String => ArrayList<String>(str.toAsciiLower())}
+        options.matcher = LangEN().matcher
+        options.stemmer = LangEN().stemmer
+        options.filter = LangEN().filter
+        var index = Index(options)
+        for (i in 0..indexData1.size) {
+          index.add(i.toString(), indexData1[i]);
+        }
+        return index
+    }
+    public func getNoneIndex():Index{
+        var options=IndexOptions()
+        var index = Index(options)
+        return index
+    }
+    public func addIndex(index: Index): String{
+        try {
+        	index.add("26","z zz zzz")
+            return "add index data of id 26 is success"
+        }catch (e: Exception) {
+        	return "add index data of id 26 is fail"
+        }
+    }
+
+    public func removeIndex(index: Index): String{
+        try {
+            index.remove("0")
+            return "remove index data of id 0 is success"
+        }catch (e: Exception) {
+            return "remove index data of id 0 is fail"
+        }
+    }
+
+    public func updateIndex(index: Index): String{
+        try {
+            index.update("1","updateIndex")
+            return "update index data of id 0 is success"
+        }catch (e: Exception) {
+            return "update index data of id 0 is fail"
+        }
+    }
+
+    public func searchIndex(index: Index): String{
+        try {
+            var res = index.search(querys:"c")
+            return res.toString()
+        }catch (e: Exception) {
+            return "search index data of id 0 is fail"
+        }
+    }
+
+    public func appendIndex(index: Index): String{
+        try {
+            index.append("52","model.appendIndex")
+            return "append index data of id 26 is success"
+        }catch (e: Exception) {
+            return "append index data of id 26 is fail"
+        }
+    }
+
+    public func exportIndex(index: Index): String{
+        try {
+            index.exportIndex(callbackExportIndex)
+            return "export async method result, exportIndex success"
+        }catch (e: Exception) {
+            return "export async method result, exportIndex fail"
+        }
+    }
+
+    public func importIndex(index: Index): String{
+        try {
+            index.importIndex("reg", data)
+            index.importIndex("cfg", data)
+            index.importIndex("map", data)
+            index.importIndex("ctx", data)
+            index.importIndex("oos", data)
+            return "import async method result importIndex success"
+        }catch (e: Exception) {
+            return "import async method result importIndex fail"
+        }
+    }
+
+}
+
 public class TestFuncIndex {
     public func IndexInit(): Index {
         var options=IndexOptions()
@@ -280,7 +383,6 @@ public class TestFuncIndex {
       }
     }
 }
-
 
 
 

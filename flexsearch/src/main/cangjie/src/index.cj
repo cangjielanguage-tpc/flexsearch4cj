@@ -1,7 +1,6 @@
 /*
- * @Copyright (c) Huawei Technologies Co., Ltd. 2023-2023. All rights reserved.
+ * @Copyright (c) Huawei Technologies Co., Ltd. 2023-2024. All rights reserved.
  */
-
 package flexsearch
 
 from std import regex.*
@@ -12,6 +11,8 @@ let ThreadLocalMatcher: ThreadLocal<ArrayList<(String, String)>> = ThreadLocal()
 let ThreadLocalFilter: ThreadLocal<HashMap<String, Int>> = ThreadLocal()
 
 public class Index {
+    var result: ArrayList<ArrayList<ArrayList<String>>> = ArrayList<ArrayList<ArrayList<String>>>()
+    var word_arr: ArrayList<ArrayList<String>> = ArrayList<ArrayList<String>>()
     var register: Boxdata
     private var encode: EncodeFunc
     private var resolution: Int64
@@ -297,7 +298,7 @@ public class Index {
     * Return value ArrayList<String> - Returns a collection of search contents
     */
     public func search(querys!: String = "", options!: IndexSearchOptions = IndexSearchOptions()): ArrayList<String> {
-        var result = ArrayList<ArrayList<ArrayList<String>>>()
+        this.result.clear()
         var length: Int64
         let suggest: Bool = ConfigClass.SUPPORT_SUGGESTION && options.suggest
         let offset: Int64 = options.offset
@@ -413,8 +414,8 @@ public class Index {
             }
             var size: Int64 = 0
             var tmp: Boxdata
-            var len: Int64 
-            var word_arr: ArrayList<ArrayList<String>> = ArrayList<ArrayList<String>>()
+            var len: Int64
+            word_arr.clear()
             for (x in 0..arr_len) {
                 tmp = arr[x]
                 if (tmp.size > 0) {
@@ -453,7 +454,7 @@ public class Index {
                 if (single_term) {
                     return single_result(word_arr, limit, 0)
                 }
-                result.append(word_arr)
+                result.append(word_arr.clone())
                 return None
             }
         }

@@ -1,6 +1,25 @@
-/**
- * Created on 2024/5/22
+/*
+ * @Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
  */
+var indexData1 =Array<String>([
+  "a", "a aa", "a aa aaa",
+  "b", "b bb", "b bb bbb",
+  "c", "c cc", "c cc ccc",
+  "d", "d dd", "d dd ddd",
+  "e", "e ee", "e ee eee",
+  "f", "f ff", "f ff fff",
+  "g", "g gg", "g gg ggg",
+  "h", "h hh", "h hh hhh",
+  "i", "i ii", "i ii iii",
+  "j", "j jj", "j jj jjj",
+  "k", "k kk", "k kk kkk",
+  "l", "l ll", "l ll lll",
+  "m", "m mm", "m mm mmm",
+  "n", "n nn", "n nn nnn",
+  "o", "o oo", "o oo ooo",
+  "p", "p pp", "p pp ppp",
+  "q", "q qq", "q qq qqq"
+])
 
 var indexData =Array<String>([
   "LIBRARY OF THE FUTURE (R) First Edition Ver",
