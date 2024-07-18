@@ -16,7 +16,7 @@ class DocumentPage {
                     .alignSelf(ItemAlign.Start)
                     .fontSize(12)
                     .fontWeight(FontWeight.Bold)
-                Text(indexData.toString())
+                Text(docs.toString())
                     .width(100.percent)
                     .height(26.percent)
                     .margin(2)
@@ -124,7 +124,7 @@ class DocumentPage {
                       .onClick({ =>
                         spawn {
                             tfi.removeTest(testIndex)
-                            this.rst="removeAsync method result is success"
+                            this.rst="removeAsync method result, please look for log,hilog搜索：removeAsync result please check"
                         }
                       })
                     Button("updateAsyncTest")
@@ -139,7 +139,7 @@ class DocumentPage {
                       .onClick({ =>
                         spawn {
                             tfi.updateTest(testIndex)
-                            this.rst="updateAsync method result is success"
+                            this.rst="updateAsync method result, please look for log,hilog搜索：updateAsync result please check"
                         }
                       })
 
@@ -219,7 +219,7 @@ class DocumentPage {
                       .onClick({ =>
                         spawn {
                             tfi.exportTest(testIndex)
-                            this.rst= "exportTest method result is success"
+                            this.rst= "export async method result, please look for log,hilog搜索：export log please check"
                         }
                       })
                     Button("importTest，需先执行exportTest")
@@ -234,7 +234,7 @@ class DocumentPage {
                       .onClick({ =>
                         spawn {
                             tfi.importTest(testIndex)
-                            this.rst= "importTest method result is success"
+                            this.rst= "import async method result, please look for log,hilog搜索：IMPORT log please check :"
                         }
                       })
 

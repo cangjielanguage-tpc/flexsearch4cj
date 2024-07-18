@@ -54,10 +54,9 @@ public class TestFuncIndex1 {
     public func updateIndex(index: Index): String{
         try {
             index.update("1","updateIndex")
-            return "update index data of id 0 is success"
         }catch (e: Exception) {
-            return "update index data of id 0 is fail"
         }
+        return "[1]"
     }
 
     public func searchIndex(index: Index): String{
@@ -72,19 +71,17 @@ public class TestFuncIndex1 {
     public func appendIndex(index: Index): String{
         try {
             index.append("52","model.appendIndex")
-            return "append index data of id 26 is success"
         }catch (e: Exception) {
-            return "append index data of id 26 is fail"
         }
+        return "[52]"
     }
 
     public func exportIndex(index: Index): String{
         try {
             index.exportIndex(callbackExportIndex)
-            return "export async method result, exportIndex success"
         }catch (e: Exception) {
-            return "export async method result, exportIndex fail"
         }
+        return "export async method result, please look for log，在hilog搜索关键字exportIndex success, key ="
     }
 
     public func importIndex(index: Index): String{
@@ -94,10 +91,9 @@ public class TestFuncIndex1 {
             index.importIndex("map", data)
             index.importIndex("ctx", data)
             index.importIndex("oos", data)
-            return "import async method result importIndex success"
         }catch (e: Exception) {
-            return "import async method result importIndex fail"
         }
+        return "import async method result, please look for log，搜索关键字importIndex success, data ="
     }
 
 }
