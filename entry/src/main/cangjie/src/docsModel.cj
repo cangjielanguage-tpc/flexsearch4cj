@@ -84,7 +84,7 @@ public class TestFuncDoc {
     public func searchByTag(document: Document): ArrayList<ArrayList<String>>{
         var options: SearchOptions = SearchOptions()
         options.tag = ["房产", "疫情"]
-        return document.search(query: "住房", options: options)
+        return document.search(options: options)
     }
 
     public func storeGetTest(): ArrayList<JsonObject>{

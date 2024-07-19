@@ -7,7 +7,7 @@ from ohos import router.Router
 class MyView {
     func render() {
         Flex( FlexParams(direction: FlexDirection.FlexColumn, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Start )) {
-          Button("demo for Index Page")
+          Button("demo for {@code Index}")
             .size( width: 300, height: 36)
             .margin( top: 20, right: 6, bottom: 0, left: 6 )
             .fontColor(Color.WHITE)
@@ -21,7 +21,7 @@ class MyView {
             .onClick({ =>
               Router.push(url: "IndexPage")
             })
-        Button("demo for Document Page")
+        Button("demo for {@code Document}")
             .size( width: 300, height: 36)
             .margin( top: 20, right: 6, bottom: 0, left: 6 )
             .fontColor(Color.WHITE)
