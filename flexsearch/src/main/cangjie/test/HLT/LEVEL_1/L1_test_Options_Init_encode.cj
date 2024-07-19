@@ -1,11 +1,11 @@
 // 3rd_party_lib:flexSearch4cj/build/flexSearch4cj
 // 3rd_party_lib_ohos:flexSearch4cj/build/aarch64-linux-ohos/flexSearch4cj
-// dependence: fixSearch_common_Values.cj
+// dependence: ../flexSearch_common_Values.cj
 
 @Test
 public class TestIndex{
     @TestCase
-    func test_Options_Encode_01(): Unit {
+    func L1_0_test_Options_Encode_01(): Unit {
         var curOptions=Preset.DEFAULT.getIndexOptions()
         curOptions.encode=CharsetOptions.AraDefault.encode
         var index01 = Index(curOptions)
@@ -16,7 +16,7 @@ public class TestIndex{
         @Assert(re,re_exp)
     }
     @TestCase
-    func test_Options_Encode_02(): Unit {
+    func L1_0_test_Options_Encode_02(): Unit {
         var target="السلام عليكم"
         var options_Document=Preset.DEFAULT.getDocumentOptions()
         options_Document.document=getDocumentOption()

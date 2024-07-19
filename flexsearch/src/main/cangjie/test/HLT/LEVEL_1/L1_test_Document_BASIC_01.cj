@@ -1,6 +1,6 @@
-// 3rd_party_lib:flexSearch4cj/build/flexSearch4cj
+// 3rd_party_lib:flexSearch4cj/build/flexSearch4cj/
 // 3rd_party_lib_ohos:flexSearch4cj/build/aarch64-linux-ohos/flexSearch4cj
-// dependence: fixSearch_common_Values.cj
+// dependence: ../flexSearch_common_Values.cj
 
 @Test
 public class TestDocument{
@@ -17,7 +17,7 @@ public class TestDocument{
         }
     }
     @TestCase
-    func test_Document_Basic_01(): Unit {
+    func L1_0_test_Document_Basic_01(): Unit {
          var searchOption=SearchOptions()
          searchOption.index=ArrayList<String>(["content"])
          var re= documentIndex01.search(query:"房地产",options:searchOption)
@@ -26,7 +26,7 @@ public class TestDocument{
     }
 
     @TestCase
-    func test_Document_Basic_02(): Unit {
+    func L1_0_test_Document_Basic_02(): Unit {
         var searchOption=SearchOptions()
         searchOption.index=ArrayList<String>(["title","content"])
         var re= documentIndex01.search(query:"房地产",options:searchOption)
@@ -37,7 +37,7 @@ public class TestDocument{
         @Assert(re,re_exp)
     }
     @TestCase
-    func test_Document_Basic_03(): Unit {
+    func L1_0_test_Document_Basic_03(): Unit {
         var searchOption=SearchOptions()
         searchOption.tag=Option<Array<String>>.Some(Array<String>(["房产","疫情"]))
         var re= documentIndex01.search(options:searchOption)
@@ -49,7 +49,7 @@ public class TestDocument{
     }
 
     @TestCase
-    func test_Document_Basic_04(): Unit {
+    func L1_0_test_Document_Basic_04(): Unit {
         var searchOption=SearchOptions()
         searchOption.limit=3
         searchOption.offset=0
@@ -77,7 +77,7 @@ public class TestDocument{
     }
 
     @TestCase
-    func test_Document_Basic_05(): Unit {
+    func L1_0_test_Document_Basic_05(): Unit {
         var re=documentIndex01.search(query:"经济")
         var re_exp=ArrayList<ArrayList<String>>([
                                                     ArrayList<String>(["{\"field\":\"title\",\"result\": [url5]}"]),
@@ -90,7 +90,7 @@ public class TestDocument{
         @Assert(re,re_exp)
     }
     @TestCase
-    func test_Document_Basic_06(): Unit {
+    func L1_0_test_Document_Basic_06(): Unit {
         var target=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url55")),
                                                    ("tag",JsonString("更新")),
                                                    ("title",JsonString("更新前")),
@@ -110,7 +110,7 @@ public class TestDocument{
     }
 
     @TestCase
-    func test_Document_Basic_07(): Unit {
+    func L1_0_test_Document_Basic_07(): Unit {
         var target=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url15")),
                                                        ("tag",JsonString("拼接")),
                                                        ("title",JsonString("拼接前")),
@@ -134,7 +134,7 @@ public class TestDocument{
         @Assert(re,re_exp)
     }
     @TestCase
-    func test_Document_Basic_08(): Unit {
+    func L1_0_test_Document_Basic_08(): Unit {
         var target=JsonObject(HashMap<String,JsonValue>([("url",JsonString("url15")),
                                                        ("tag",JsonString("拼接")),
                                                        ("title",JsonString("拼接前")),

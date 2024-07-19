@@ -1,12 +1,12 @@
 // 3rd_party_lib:flexSearch4cj/build/flexSearch4cj
 // 3rd_party_lib_ohos:flexSearch4cj/build/aarch64-linux-ohos/flexSearch4cj
-// dependence: fixSearch_common_Values.cj
+// dependence: ../flexSearch_common_Values.cj
 
 @Test
 public class TestIndex{
     var target="addIndex"
     @TestCase
-    func test_Options_Index_Tokenize_01(): Unit {
+    func L1_0_test_Options_Index_Tokenize_01(): Unit {
         var curOptions=Preset.DEFAULT.getIndexOptions()
         curOptions.tokenize="strict"
         var index01 = Index(curOptions)
@@ -17,7 +17,7 @@ public class TestIndex{
         @Assert(re,re_exp)
     }
     @TestCase
-    func test_Options_Index_Tokenize_02(): Unit {
+    func L1_0_test_Options_Index_Tokenize_02(): Unit {
         var curOptions=Preset.DEFAULT.getIndexOptions()
         curOptions.tokenize="forward"
         var index01 = Index(curOptions)
@@ -28,7 +28,7 @@ public class TestIndex{
         @Assert(re,re_exp)
     }
     @TestCase
-    func test_Options_Index_Tokenize_03(): Unit {
+    func L1_0_test_Options_Index_Tokenize_03(): Unit {
         var curOptions=Preset.DEFAULT.getIndexOptions()
         curOptions.tokenize="reverse"
         var index01 = Index(curOptions)
@@ -39,7 +39,7 @@ public class TestIndex{
         @Assert(re,re_exp)
     }
     @TestCase
-    func test_Options_Index_Tokenize_04(): Unit {
+    func L1_0_test_Options_Index_Tokenize_04(): Unit {
         var curOptions=Preset.DEFAULT.getIndexOptions()
         curOptions.tokenize="full"
         var index01 = Index(curOptions)

@@ -1,11 +1,11 @@
 // 3rd_party_lib:flexSearch4cj/build/flexSearch4cj
 // 3rd_party_lib_ohos:flexSearch4cj/build/aarch64-linux-ohos/flexSearch4cj
-// dependence: fixSearch_common_Values.cj
+// dependence: ../flexSearch_common_Values.cj
 
 @Test
 public class TestIndex{
     @TestCase
-    func test_Options_Bool_01(): Unit {
+    func L1_0_test_Options_Bool_01(): Unit {
         var options_Document=Preset.DEFAULT.getDocumentOptions()
         options_Document.document=getDocumentOption()
         options_Document.encode=CharsetOptions.CjkDefault.encode

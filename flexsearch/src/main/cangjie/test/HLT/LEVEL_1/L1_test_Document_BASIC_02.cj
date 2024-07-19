@@ -1,6 +1,6 @@
 // 3rd_party_lib:flexSearch4cj/build/flexSearch4cj
 // 3rd_party_lib_ohos:flexSearch4cj/build/aarch64-linux-ohos/flexSearch4cj
-// dependence: fixSearch_common_Values.cj
+// dependence: ../flexSearch_common_Values.cj
 
 var data=HashMap<String, Any>()
 @Test
@@ -18,7 +18,7 @@ public class TestDocument{
         }
     }
     @TestCase
-    func test_Document_Basic_import_export_01(): Unit {
+    func L1_0_test_Document_Basic_import_export_01(): Unit {
         var searchOption=SearchOptions()
         searchOption.index=ArrayList<String>(["content"])
         var re= documentIndex01.search(query:"房地产",options:searchOption)
@@ -37,7 +37,7 @@ public class TestDocument{
         @Assert(re_new,re_exp_new)
     }
     @TestCase
-    func test_Document_Basic_import_export_02(): Unit {
+    func L1_0_test_Document_Basic_import_export_02(): Unit {
         var searchOption=SearchOptions()
         searchOption.index=ArrayList<String>(["title"])
         var re= documentIndex01.search(query:"房地产",options:searchOption)

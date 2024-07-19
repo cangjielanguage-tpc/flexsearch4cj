@@ -1,15 +1,15 @@
 // 3rd_party_lib:flexSearch4cj/build/flexSearch4cj
 // 3rd_party_lib_ohos:flexSearch4cj/build/aarch64-linux-ohos/flexSearch4cj
-// dependence: fixSearch_common_Values.cj
+// dependence: ../flexSearch_common_Values.cj
 
 @Test
 public class TestIndex{
     @TestCase
-    func test_Options_filter_01(): Unit {
+    func L1_0_test_Options_contextBidirectional_01(): Unit {
         var options_Document=Preset.DEFAULT.getDocumentOptions()
-        options_Document.filter=Option<ArrayList<String>>.Some(ArrayList<String>(["地"]))
         options_Document.document=getDocumentOption()
         options_Document.encode=CharsetOptions.CjkDefault.encode
+        options_Document.contextBidirectional=false
         var index02 = Document(options_Document)
         var docData=getDocDataCur()
         for (i in docData){
