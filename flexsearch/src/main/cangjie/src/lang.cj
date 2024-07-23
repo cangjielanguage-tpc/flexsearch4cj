@@ -4,8 +4,8 @@
 
 package flexsearch
 
-from std import regex.*
-
+import std.regex.*
+import std.collection.*
 let regex_whitespace: Regex = Regex("[CPSZp\\{\\}]+")
 let regex_normalize: Regex = Regex("[\u{0300}-\u{036f}]")
 
@@ -50,7 +50,7 @@ func pipeline(
 
 func normalize(str: String): String {
     // regex_normalize.matcher(str).replaceAll("") // cangjie regex for unicode is bad
-    let arr: Array<Char> = str.toRuneArray() |> filter<Rune> {
+    let arr: Array<Rune> = str.toRuneArray() |> filter<Rune> {
         r =>
         let unicode: UInt32 = UInt32(r)
         unicode < 0x0300 || unicode > 0x036f
@@ -75,7 +75,7 @@ func replace(str: String, replaceGroup: Iterable<(String, String)>): String {
 }
 
 func collapse(str: String): String {
-    let arr: Array<Char> = str.toRuneArray()
+    let arr: Array<Rune> = str.toRuneArray()
     if (arr.size <= 1) {
         return str
     }

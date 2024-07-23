@@ -4,8 +4,8 @@
 
 package flexsearch
 
-from std import regex.*
-
+import std.regex.*
+import std.collection.*
 class CharsetCjkDefault {
     static let regex: Regex = Regex("[\\x00-\\x7F]+")
 

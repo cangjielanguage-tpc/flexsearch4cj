@@ -4,8 +4,8 @@
 
 package flexsearch
 
-from std import collection.*
-from std import regex.*
+import std.collection.*
+import std.regex.*
 
 class CharsetLatinExtra {
     static let prefix: String = "(?!\\b)"

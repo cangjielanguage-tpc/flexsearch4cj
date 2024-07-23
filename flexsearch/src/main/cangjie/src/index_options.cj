@@ -4,7 +4,8 @@
 
 package flexsearch
 
-from encoding import json.*
+import encoding.json.*
+import std.collection.*
 
 public open class IndexOptions {
     var _cache: CacheClass = CacheClass(-1)

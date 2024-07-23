@@ -4,8 +4,8 @@
 
 package flexsearch
 
-from std import collection.*
-from std import regex.*
+import std.collection.*
+import std.regex.*
 
 class CharsetLatinBalance {
     private static let regex_strip: Regex = Regex("[^a-z0-9]+")
@@ -46,7 +46,7 @@ class CharsetLatinBalance {
                 if (ThreadLocalFilter.get()?.contains(word) ?? false) {
                     continue
                 }
-                let wordRunes: Array<Char> = word.toRuneArray()
+                let wordRunes: Array<Rune> = word.toRuneArray()
                 var tmp: String = wordRunes[0].toString()
                 var code: String = soundex.get(tmp) ?? tmp
                 var previous: String = code

@@ -3,7 +3,7 @@
  */
 
 package flexsearch
-
+import std.collection.*
 let EMPTY_STR: String = ""
 enum myBox {
     MAP(HashMap<String, Boxdata>) |
@@ -250,12 +250,18 @@ class Boxdata <: ToString {
     public func toString(): String {
         match (this.my) {
             case MAP(map) => 
-                let str: String = map |> collection.map<(String, Boxdata), String> {kv => "\"${kv[0]}\":${kv[1]}"} |>
-                collectString<String>(delimiter: ",")
+                var buffer = ArrayList<String>()
+                for ((k,v) in map) {
+                    buffer.append("\"${k}\":${v}")
+                }
+                let str: String = collectString<String>(delimiter:",")(buffer)
                 return "{${str}}"
             case ARR(arr) => 
-                let str: String = arr |> collection.map<Boxdata, String> {data => data.toString()} |> collectString<String>(
-                delimiter: ",")
+                var buffer = ArrayList<String>()
+                for (data in arr) {
+                    buffer.append(data.toString())
+                }
+                let str: String = collectString<String>(delimiter:",")(buffer)
                 return "[${str}]"
             case STR(str) => return str
         }

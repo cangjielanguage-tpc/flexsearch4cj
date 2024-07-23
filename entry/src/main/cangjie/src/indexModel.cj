@@ -1,10 +1,11 @@
 /*
  * @Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
  */
-from flexsearch import flexsearch.*
-from std import time.*
-from std import collection.*
-from ohos import system_date_time.*
+package ohos_app_cangjie_entry
+import flexsearch.*
+import std.time.*
+import std.collection.*
+import ohos.system_date_time.*
 var data=HashMap<String, Any>()
 public func callbackExportIndex(id: String, pojo: HashMap<String, Any>) :Unit{
     data.put(id,pojo[id])

@@ -1,28 +1,31 @@
 /*
  * @Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
  */
-from ohos import component.Row
-from ohos import component.Button
-from ohos import component.Text
-from ohos import component.Flex
-from ohos import component.CustomView
-from ohos import component.FlexParams
-from ohos import component.FlexDirection
-from ohos import component.ItemAlign
-from ohos import component.FlexAlign
-from ohos import component.FontWeight
-from ohos import component.TextOverflow
-from ohos import component.BorderStyle
-from ohos import component.loadNativeView
-from ohos import component.CJEntry
-from ohos import base.LengthProp
-from ohos import base.Color
-from ohos import state_macro_manage.Entry
-from ohos import state_macro_manage.Component
-from ohos import state_macro_manage.State
-from ohos import state_manage.ObservedProperty
-from ohos import state_manage.SubscriberManager
-
+package ohos_app_cangjie_entry
+import ohos.component.Row
+import ohos.component.Button
+import ohos.component.Text
+import ohos.component.Flex
+import ohos.component.CustomView
+import ohos.component.FlexParams
+import ohos.component.FlexDirection
+import ohos.component.ItemAlign
+import ohos.component.FlexAlign
+import ohos.component.FontWeight
+import ohos.component.TextOverflow
+import ohos.component.BorderStyle
+import ohos.component.loadNativeView
+import ohos.component.CJEntry
+import ohos.base.LengthProp
+import ohos.base.Color
+import ohos.state_macro_manage.Entry
+import ohos.state_macro_manage.Component
+import ohos.state_macro_manage.State
+import ohos.state_macro_manage.r
+import ohos.state_manage.ObservedProperty
+import ohos.state_manage.SubscriberManager
+import ohos.component.Alignment
+import flexsearch.*
 @Entry
 @Component
 class IndexPage {
@@ -31,8 +34,8 @@ class IndexPage {
     var testIndex: Index = tfi.getNoneIndex()
     @State var hint_init: String = "请完成初始化"
 
-    func render() {
-        Flex(FlexParams(direction: FlexDirection.FlexColumn, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Start)) {
+    func build() {
+        Flex(FlexParams(direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Start)) {
             Text("文档数据：")
                 .alignSelf(ItemAlign.Start)
                 .fontSize(12)

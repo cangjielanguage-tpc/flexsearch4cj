@@ -2,7 +2,7 @@
  * @Copyright (c) Huawei Technologies Co., Ltd. 2023-2024. All rights reserved.
  */
 package flexsearch
-
+import std.collection.*
 public class SearchOptions <: IndexSearchOptions {
     // A method used to extract a specific field from a query result. The output result may contain multiple fields, any one or more of which can be extracted. The default value is None
     var _pluck: ?ArrayList<String> = None
