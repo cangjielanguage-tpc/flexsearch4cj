@@ -1,9 +1,9 @@
-from std import collection.*
-from std import regex.*
-from std import math.*
-from encoding import json.*
-from flexSearch4cj import flexSearch4cj.*
-from encoding import json.*
+import std.collection.*
+import std.regex.*
+import std.math.*
+import encoding.json.*
+import flexSearch4cj.flexsearch.*
+
 
 //默认Index选项
 public func getIndexOptionDefault():IndexOptions{

@@ -1,6 +1,6 @@
 // 3rd_party_lib:flexSearch4cj/build/flexSearch4cj
 // 3rd_party_lib_ohos:flexSearch4cj/build/aarch64-linux-ohos/flexSearch4cj
-// dependence: fixSearch_common_Values.cj
+// dependence: ../flexSearch_common_Values.cj
 
 var data=HashMap<String, Any>()
 @Test
@@ -11,7 +11,7 @@ public class TestIndex{
         index01 = Index(curOptions);
     }
     @TestCase
-    func test_Index_Basic_import_export_01(): Unit {
+    func L1_0_test_Index_Basic_import_export_01(): Unit {
         let index01 = Index(curOptions)
         let indexNew=Index(curOptions)
         index01.add("add01","content01")
