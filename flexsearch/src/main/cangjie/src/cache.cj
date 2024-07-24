@@ -4,8 +4,8 @@
 
 package flexsearch
 
-from std import regex.*
-
+import std.regex.*
+import std.collection.*
 public open class CacheClass {
 
     private let cache = HashMap<String, String>()

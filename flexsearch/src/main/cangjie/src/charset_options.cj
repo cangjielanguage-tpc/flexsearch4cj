@@ -3,7 +3,7 @@
  */
 
 package flexsearch
-
+import std.collection.*
 public type CharsetEncode = (String) -> ArrayList<String>
 public type CharsetRtl = Bool
 public type CharsetTokenize = String

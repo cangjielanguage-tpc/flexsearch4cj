@@ -3,8 +3,9 @@
  */
 package flexsearch
 
-from std import regex.*
-from std import math.*
+import std.collection.*
+import std.regex.*
+import std.math.*
 
 let ThreadLocalStemmer: ThreadLocal<ArrayList<(String, String)>> = ThreadLocal()
 let ThreadLocalMatcher: ThreadLocal<ArrayList<(String, String)>> = ThreadLocal()

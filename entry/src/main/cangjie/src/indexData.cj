@@ -1,6 +1,7 @@
 /*
  * @Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
  */
+package ohos_app_cangjie_entry
 var indexData1 =Array<String>([
   "a", "a aa", "a aa aaa",
   "b", "b bb", "b bb bbb",

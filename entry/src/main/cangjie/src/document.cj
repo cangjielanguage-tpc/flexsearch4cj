@@ -1,7 +1,31 @@
 /*
  * @Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
  */
-
+package ohos_app_cangjie_entry
+import ohos.component.Row
+import ohos.component.Button
+import ohos.component.Text
+import ohos.component.Flex
+import ohos.component.CustomView
+import ohos.component.FlexParams
+import ohos.component.FlexDirection
+import ohos.component.ItemAlign
+import ohos.component.FlexAlign
+import ohos.component.FontWeight
+import ohos.component.TextOverflow
+import ohos.component.BorderStyle
+import ohos.component.loadNativeView
+import ohos.component.CJEntry
+import ohos.base.LengthProp
+import ohos.base.Color
+import ohos.state_macro_manage.Entry
+import ohos.state_macro_manage.Component
+import ohos.state_macro_manage.State
+import ohos.state_macro_manage.r
+import ohos.state_manage.ObservedProperty
+import ohos.state_manage.SubscriberManager
+import ohos.component.Alignment
+import flexsearch.*
 @Entry
 @Component
 class DocumentPage {
@@ -10,8 +34,8 @@ class DocumentPage {
     @State var pageNo: Int64  = 0
     var tfi: TestFuncDoc = TestFuncDoc()
     var testIndex: Document = tfi.getNoneDocument()
-    func render() {
-            Flex(FlexParams(direction: FlexDirection.FlexColumn, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Start)) {
+    func build() {
+            Flex(FlexParams(direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Start)) {
                 Text("文档数据：")
                     .alignSelf(ItemAlign.Start)
                     .fontSize(12)

@@ -4,8 +4,8 @@
 
 package flexsearch
 
-from std import regex.*
-
+import std.regex.*
+import std.collection.*
 class CharsetArabicDefault {
     static let regex: Regex = Regex("[\\x00-\\x7F]+")
     static let split: String = "\\s+"

@@ -1,28 +1,30 @@
 /*
  * @Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
  */
-from ohos import base.LengthProp
-from ohos import component.Column
-from ohos import component.Button
-from ohos import component.Text
-from ohos import component.Flex
-from ohos import component.FlexParams
-from ohos import component.Scroller
-from ohos import component.CustomView
-from ohos import component.FlexDirection
-from ohos import component.ItemAlign
-from ohos import component.FlexAlign
-from ohos import component.Alignment
-from ohos import component.Row
-from ohos import component.ScrollDirection
-from ohos import component.loadNativeView
-from ohos import component.CJEntry
-from ohos import component.Scroll
-from ohos import state_macro_manage.Entry
-from ohos import state_macro_manage.Component
-from ohos import state_macro_manage.State
-from ohos import state_manage.ObservedProperty
-from ohos import state_manage.SubscriberManager
+package ohos_app_cangjie_entry
+import ohos.base.LengthProp
+import ohos.component.Column
+import ohos.component.Button
+import ohos.component.Text
+import ohos.component.Flex
+import ohos.component.FlexParams
+import ohos.component.Scroller
+import ohos.component.CustomView
+import ohos.component.FlexDirection
+import ohos.component.ItemAlign
+import ohos.component.FlexAlign
+import ohos.component.Alignment
+import ohos.component.Row
+import ohos.component.ScrollDirection
+import ohos.component.loadNativeView
+import ohos.component.CJEntry
+import ohos.component.Scroll
+import ohos.state_macro_manage.Entry
+import ohos.state_macro_manage.Component
+import ohos.state_macro_manage.State
+import ohos.state_manage.ObservedProperty
+import ohos.state_manage.SubscriberManager
+import flexsearch.*
 @Entry
 @Component
 class PerformancePage {
@@ -32,8 +34,8 @@ class PerformancePage {
     var tfi: TestFuncIndex = TestFuncIndex()
     var testIndex:Index = tfi.getNoneIndex()
 
-    func render() {
-        Flex(FlexParams(direction: FlexDirection.FlexColumn, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Start)) {
+    func build() {
+        Flex(FlexParams(direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Start)) {
                 Text(hint_init).fontSize(20).align(Alignment.Start).padding(10)
                 Row() {
                     Button("初始化").width(80.percent).fontSize(20).onClick({ =>

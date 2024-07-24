@@ -4,6 +4,9 @@
 
 package flexsearch
 
+import std.collection.*
+import encoding.json.*
+
 public type Content = JsonValue
 
 type ID = String

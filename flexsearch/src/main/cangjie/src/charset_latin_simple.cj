@@ -4,9 +4,9 @@
 
 package flexsearch
 
-from std import collection.*
-from std import regex.*
-from std import format.*
+import std.collection.*
+import std.regex.*
+import std.format.*
 
 class CharsetLatinSimple {
     private static let pairs: Array<(Regex, String)> = [

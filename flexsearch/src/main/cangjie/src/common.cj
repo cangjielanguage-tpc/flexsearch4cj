@@ -4,8 +4,8 @@
 
 package flexsearch
 
-from std import collection.*
-from encoding import json.*
+import std.collection.*
+import encoding.json.*
 
 class Common {
 

@@ -3,7 +3,8 @@
  */
 
 package flexsearch
-
+import std.collection.*
+import encoding.json.*
 public class Document {
 
     private var tree: ArrayList<String>

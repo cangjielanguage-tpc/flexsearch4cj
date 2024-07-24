@@ -4,8 +4,8 @@
 
 package flexsearch
 
-from std import collection.*
-from std import regex.*
+import std.collection.*
+import std.regex.*
 
 class CharsetLatinDefault {
     protected static var rtl: Bool = false

@@ -14,3 +14,7 @@
 **/*.cj.macrocall
 **/ability_mainability_entry.cj
 **/module_**_entry.cj
+/entry/src/main/cangjie/cjpm.lock
+/entry/oh-package-lock.json5
+/oh-package-lock.json5
+/flexsearch/src/main/cangjie/cjpm.lock

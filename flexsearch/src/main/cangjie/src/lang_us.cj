@@ -4,7 +4,7 @@
 
 package flexsearch
 
-from std import collection.*
+import std.collection.*
 
 public class LangUS <: LanguageOptions {
     static let _filter: ArrayList<String> = ArrayList([

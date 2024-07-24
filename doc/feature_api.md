@@ -30,7 +30,7 @@ public type BoostFunc = (ArrayList<String>, String, Int64) -> Float64
  */
 public open class IndexOptions {
     /**
-     * 根据缓存对象的limit,确定是否使用缓存
+     * 设置缓存大小
      **/
     public mut prop cache: CacheClass
     /**

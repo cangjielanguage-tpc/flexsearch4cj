@@ -3,7 +3,7 @@
  */
 
 package flexsearch
-
+import std.collection.*
 class Intersect {
 
     protected static func intersectUnion(mandatory: ArrayList<String>, arrays: ArrayList<ArrayList<String>>): ArrayList<String> {

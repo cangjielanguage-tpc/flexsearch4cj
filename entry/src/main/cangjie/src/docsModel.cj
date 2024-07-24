@@ -1,6 +1,10 @@
 /*
  * @Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
  */
+package ohos_app_cangjie_entry
+import std.collection.*
+import flexsearch.*
+import encoding.json.*
 var docdata=HashMap<String, HashMap<String, Any>>()
 public func callbackExportDocument(id: String, pojo: HashMap<String, Any>) :Unit{
     docdata.put(id,pojo)
