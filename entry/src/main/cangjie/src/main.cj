@@ -26,6 +26,7 @@ import ohos.state_macro_manage.r
 import ohos.state_manage.ObservedProperty
 import ohos.state_manage.SubscriberManager
 import ohos.component.Alignment
+internal import ohos.state_manage.LocalStorage
 @Entry
 @Component
 class MyView {
